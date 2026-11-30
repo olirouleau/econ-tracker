@@ -90,7 +90,7 @@ indicators:
   # Inflation
   - {id: ca_cpi, country: CA, category: Inflation, name: CPI (headline), source: statcan, series: 41690973, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", release: CPI,
      signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
-  - {id: ca_cpi_trim, country: CA, category: Inflation, name: CPI-trim (BoC core), source: statcan, series: null, table: 18-10-0256-01, freq: M, transform: level, units: "% y/y", release: CPI,
+  - {id: ca_cpi_trim, country: CA, category: Inflation, name: CPI-trim (BoC core), source: statcan, series: 108785715, table: 18-10-0256-01, freq: M, transform: level, units: "% y/y", release: CPI,
      signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
   - {id: ca_cpi_median, country: CA, category: Inflation, name: CPI-median (BoC core), source: statcan, series: 108785714, table: 18-10-0256-01, freq: M, transform: level, units: "% y/y", release: CPI,
      signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}

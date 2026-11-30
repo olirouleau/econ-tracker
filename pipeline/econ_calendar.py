@@ -24,7 +24,6 @@ US_RELEASE_RULES = [
     ("employment situation", "08:30", 3),
     ("gross domestic product", "08:30", 3),
     ("personal income", "08:30", 3),
-    ("fomc", "14:00", 3),
     ("producer price index", "08:30", 2),
     ("retail", "08:30", 2),
     ("new residential construction", "08:30", 2),
@@ -203,7 +202,9 @@ def us_groups(cfg):
     """Group FRED indicators by the release they're published in."""
     groups = {}
     for ind in cfg["indicators"]:
-        if ind["source"] != "fred" or not ind.get("series"):
+        # Daily series (policy rate, yields) are updated every business day, so FRED's
+        # release dates for them aren't events. FOMC meetings come from the Fed's calendar.
+        if ind["source"] != "fred" or not ind.get("series") or ind["freq"] == "D":
             continue
         try:
             rel = sources.fred_series_release(ind["series"])
@@ -212,8 +213,6 @@ def us_groups(cfg):
             continue
         name = rel["name"].lower()
         if any(s in name for s in SKIP_RELEASES):
-            continue
-        if ind["freq"] == "D" and "fomc" not in name:
             continue
         g = groups.setdefault(rel["id"], {"country": "US", "release_id": rel["id"], "fred_name": rel["name"],
                                           "name": ind.get("release") or rel["name"], "indicators": [],

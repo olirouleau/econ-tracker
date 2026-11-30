@@ -1,0 +1,39 @@
+name: Update economic data
+
+on:
+  schedule:
+    # Times are UTC. Most US & Canadian releases land at 8:30 ET (12:30/13:30 UTC),
+    # some at 10:00 ET; the late run catches anything published in the afternoon.
+    - cron: "45 12 * * 1-5"
+    - cron: "45 13 * * 1-5"
+    - cron: "30 15 * * 1-5"
+    - cron: "0 21 * * 1-5"
+  workflow_dispatch: {}        # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch data and build JSON
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python pipeline/build.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --staged --quiet || (git commit -m "Data update $(date -u +'%Y-%m-%d %H:%M UTC')" && git push)

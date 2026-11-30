@@ -121,12 +121,43 @@ ca_jobs:
   metric: change
   units: k
   decimals: 1
-  source_note: Statistics Canada Labour Force Survey, seasonally adjusted, thousands of people employed.
+  source_note: Statistics Canada Labour Force Survey (tables 14-10-0355-01 and 14-10-0287-01), seasonally adjusted, thousands of people employed. The Labour Force Survey is a sample survey, so small monthly changes, especially by province or industry, may not be statistically significant.
   groups:
+    - name: Sectors
+      items:
+        - {id: ca_jobs_goods, name: Goods-producing sector, source: statcan, series: 2057604, table: 14-10-0355-01}
+        - {id: ca_jobs_services, name: Services-producing sector, source: statcan, series: 2057610, table: 14-10-0355-01}
     - name: Industries
-      items: []         # filled in after the vector lookup
+      items:
+        - {id: ca_jobs_agri, name: Agriculture, source: statcan, series: 2057605, table: 14-10-0355-01}
+        - {id: ca_jobs_resources, name: "Forestry, fishing, mining, oil and gas", source: statcan, series: 2057606, table: 14-10-0355-01}
+        - {id: ca_jobs_utilities, name: Utilities, source: statcan, series: 2057607, table: 14-10-0355-01}
+        - {id: ca_jobs_construction, name: Construction, source: statcan, series: 2057608, table: 14-10-0355-01}
+        - {id: ca_jobs_manufacturing, name: Manufacturing, source: statcan, series: 2057609, table: 14-10-0355-01}
+        - {id: ca_jobs_wholesale, name: Wholesale trade, source: statcan, series: 1643071240, table: 14-10-0355-01}
+        - {id: ca_jobs_retail, name: Retail trade, source: statcan, series: 1643071246, table: 14-10-0355-01}
+        - {id: ca_jobs_transport, name: Transportation and warehousing, source: statcan, series: 2057612, table: 14-10-0355-01}
+        - {id: ca_jobs_finance, name: "Finance, insurance and real estate", source: statcan, series: 2057613, table: 14-10-0355-01}
+        - {id: ca_jobs_professional, name: "Professional, scientific and technical services", source: statcan, series: 2057614, table: 14-10-0355-01}
+        - {id: ca_jobs_business, name: "Business, building and other support services", source: statcan, series: 2057615, table: 14-10-0355-01}
+        - {id: ca_jobs_education, name: Educational services, source: statcan, series: 2057616, table: 14-10-0355-01}
+        - {id: ca_jobs_health, name: Health care and social assistance, source: statcan, series: 2057617, table: 14-10-0355-01}
+        - {id: ca_jobs_info, name: "Information, culture and recreation", source: statcan, series: 2057618, table: 14-10-0355-01}
+        - {id: ca_jobs_accommodation, name: Accommodation and food services, source: statcan, series: 2057619, table: 14-10-0355-01}
+        - {id: ca_jobs_other, name: Other services, source: statcan, series: 2057620, table: 14-10-0355-01}
+        - {id: ca_jobs_public, name: Public administration, source: statcan, series: 2057621, table: 14-10-0355-01}
     - name: Provinces
-      items: []
+      items:
+        - {id: ca_jobs_nl, name: Newfoundland and Labrador, source: statcan, series: 2063000, table: 14-10-0287-01}
+        - {id: ca_jobs_pe, name: Prince Edward Island, source: statcan, series: 2063189, table: 14-10-0287-01}
+        - {id: ca_jobs_ns, name: Nova Scotia, source: statcan, series: 2063378, table: 14-10-0287-01}
+        - {id: ca_jobs_nb, name: New Brunswick, source: statcan, series: 2063567, table: 14-10-0287-01}
+        - {id: ca_jobs_qc, name: Quebec, source: statcan, series: 2063756, table: 14-10-0287-01}
+        - {id: ca_jobs_on, name: Ontario, source: statcan, series: 2063945, table: 14-10-0287-01}
+        - {id: ca_jobs_mb, name: Manitoba, source: statcan, series: 2064134, table: 14-10-0287-01}
+        - {id: ca_jobs_sk, name: Saskatchewan, source: statcan, series: 2064323, table: 14-10-0287-01}
+        - {id: ca_jobs_ab, name: Alberta, source: statcan, series: 2064512, table: 14-10-0287-01}
+        - {id: ca_jobs_bc, name: British Columbia, source: statcan, series: 2064701, table: 14-10-0287-01}
 
 ca_unrate_prov:
   title: Unemployment rate by province
@@ -137,4 +168,14 @@ ca_unrate_prov:
   source_note: Statistics Canada Labour Force Survey, table 14-10-0287-01, seasonally adjusted.
   groups:
     - name: Provinces
-      items: []         # filled in after the vector lookup
+      items:
+        - {id: ca_unrate_nl, name: Newfoundland and Labrador, source: statcan, series: 2063004, table: 14-10-0287-01}
+        - {id: ca_unrate_pe, name: Prince Edward Island, source: statcan, series: 2063193, table: 14-10-0287-01}
+        - {id: ca_unrate_ns, name: Nova Scotia, source: statcan, series: 2063382, table: 14-10-0287-01}
+        - {id: ca_unrate_nb, name: New Brunswick, source: statcan, series: 2063571, table: 14-10-0287-01}
+        - {id: ca_unrate_qc, name: Quebec, source: statcan, series: 2063760, table: 14-10-0287-01}
+        - {id: ca_unrate_on, name: Ontario, source: statcan, series: 2063949, table: 14-10-0287-01}
+        - {id: ca_unrate_mb, name: Manitoba, source: statcan, series: 2064138, table: 14-10-0287-01}
+        - {id: ca_unrate_sk, name: Saskatchewan, source: statcan, series: 2064327, table: 14-10-0287-01}
+        - {id: ca_unrate_ab, name: Alberta, source: statcan, series: 2064516, table: 14-10-0287-01}
+        - {id: ca_unrate_bc, name: British Columbia, source: statcan, series: 2064705, table: 14-10-0287-01}

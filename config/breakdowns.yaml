@@ -21,7 +21,7 @@ us_cpi:
         - {id: us_cpi_core_goods, name: Core goods, source: fred, series: CUSR0000SACL1E}
         - {id: us_cpi_shelter, name: Shelter, source: fred, series: CUSR0000SAH1}
         - {id: us_cpi_core_services, name: Services excluding energy, source: fred, series: CUSR0000SASLE}
-        - {id: us_cpi_supercore, name: "Services excluding energy and shelter (supercore)", source: fred, series: CUSR0000SASL2RS}
+        - {id: us_cpi_svc_ex_rent, name: Services excluding rent of shelter, source: fred, series: CUSR0000SASL2RS}
     - name: Details
       items:
         - {id: us_cpi_food_home, name: Food at home, source: fred, series: CUSR0000SAF11}
@@ -39,12 +39,45 @@ us_cpi:
 ca_cpi:
   title: What's driving Canadian inflation
   show_on: [ca_cpi, ca_cpi_trim, ca_cpi_median]
-  mom: false            # table 18-10-0004-01 is not seasonally adjusted
+  mom: false            # table 18-10-0004-01 is not seasonally adjusted, so m/m would mislead
   source_note: Statistics Canada table 18-10-0004-01, not seasonally adjusted.
   groups:
     - name: Major components
-      items: []         # filled in after the vector lookup
-    - name: Special aggregates
-      items: []
-    - name: Provinces
-      items: []
+      items:
+        - {id: ca_cpi_food, name: Food, source: statcan, series: 41690974, table: 18-10-0004-01}
+        - {id: ca_cpi_shelter, name: Shelter, source: statcan, series: 41691050, table: 18-10-0004-01}
+        - {id: ca_cpi_household, name: "Household operations, furnishings and equipment", source: statcan, series: 41691067, table: 18-10-0004-01}
+        - {id: ca_cpi_clothing, name: Clothing and footwear, source: statcan, series: 41691108, table: 18-10-0004-01}
+        - {id: ca_cpi_transport, name: Transportation, source: statcan, series: 41691128, table: 18-10-0004-01}
+        - {id: ca_cpi_health, name: Health and personal care, source: statcan, series: 41691153, table: 18-10-0004-01}
+        - {id: ca_cpi_recreation, name: "Recreation, education and reading", source: statcan, series: 41691170, table: 18-10-0004-01}
+        - {id: ca_cpi_alcohol, name: "Alcohol, tobacco and cannabis", source: statcan, series: 41691206, table: 18-10-0004-01}
+    - name: Aggregates
+      items:
+        - {id: ca_cpi_core, name: All-items excluding food and energy, source: statcan, series: 41691233, table: 18-10-0004-01}
+        - {id: ca_cpi_energy, name: Energy, source: statcan, series: 41691239, table: 18-10-0004-01}
+        - {id: ca_cpi_goods, name: Goods, source: statcan, series: 41691222, table: 18-10-0004-01}
+        - {id: ca_cpi_services, name: Services, source: statcan, series: 41691230, table: 18-10-0004-01}
+    - name: Details
+      items:
+        - {id: ca_cpi_gasoline, name: Gasoline, source: statcan, series: 41691136, table: 18-10-0004-01}
+        - {id: ca_cpi_electricity, name: Electricity, source: statcan, series: 41691063, table: 18-10-0004-01}
+        - {id: ca_cpi_food_stores, name: Food purchased from stores, source: statcan, series: 41690975, table: 18-10-0004-01}
+        - {id: ca_cpi_restaurants, name: Food purchased from restaurants, source: statcan, series: 41691046, table: 18-10-0004-01}
+        - {id: ca_cpi_rent, name: Rent, source: statcan, series: 41691052, table: 18-10-0004-01}
+        - {id: ca_cpi_mortgage, name: Mortgage interest cost, source: statcan, series: 41691056, table: 18-10-0004-01}
+    - name: Provinces and territories
+      items:
+        - {id: ca_cpi_nl, name: Newfoundland and Labrador, source: statcan, series: 41691244, table: 18-10-0004-01}
+        - {id: ca_cpi_pe, name: Prince Edward Island, source: statcan, series: 41691379, table: 18-10-0004-01}
+        - {id: ca_cpi_ns, name: Nova Scotia, source: statcan, series: 41691513, table: 18-10-0004-01}
+        - {id: ca_cpi_nb, name: New Brunswick, source: statcan, series: 41691648, table: 18-10-0004-01}
+        - {id: ca_cpi_qc, name: Quebec, source: statcan, series: 41691783, table: 18-10-0004-01}
+        - {id: ca_cpi_on, name: Ontario, source: statcan, series: 41691919, table: 18-10-0004-01}
+        - {id: ca_cpi_mb, name: Manitoba, source: statcan, series: 41692055, table: 18-10-0004-01}
+        - {id: ca_cpi_sk, name: Saskatchewan, source: statcan, series: 41692191, table: 18-10-0004-01}
+        - {id: ca_cpi_ab, name: Alberta, source: statcan, series: 41692327, table: 18-10-0004-01}
+        - {id: ca_cpi_bc, name: British Columbia, source: statcan, series: 41692462, table: 18-10-0004-01}
+        - {id: ca_cpi_yt, name: "Whitehorse, Yukon", source: statcan, series: 41692598, table: 18-10-0004-01}
+        - {id: ca_cpi_nt, name: "Yellowknife, Northwest Territories", source: statcan, series: 41692722, table: 18-10-0004-01}
+        - {id: ca_cpi_nu, name: "Iqaluit, Nunavut", source: statcan, series: 41713432, table: 18-10-0004-01}

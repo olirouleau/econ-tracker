@@ -7,9 +7,9 @@
    "red": 6
   },
   "CA": {
-   "score": 65,
-   "green": 6,
-   "amber": 5,
+   "score": 69,
+   "green": 7,
+   "amber": 4,
    "red": 2
   }
  },
@@ -27,6 +27,9 @@
    "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
    "source_title": "Real Gross Domestic Product",
    "last_updated": "2026-11-25 07:55:45-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green between 1.5 and 3.5, amber between 0 and 5, red otherwise.",
    "date": "2026-07-01",
    "value": 4.3,
    "prior_date": "2026-04-01",
@@ -113,6 +116,9 @@
    "source_url": "https://fred.stlouisfed.org/series/RSAFS",
    "source_title": "Advance Retail Sales: Retail Trade and Food Services",
    "last_updated": "2026-11-17 07:36:38-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green between 0.2 and 1.5, amber between -0.3 and 3, red otherwise.",
    "date": "2026-10-01",
    "value": 0.2,
    "prior_date": "2026-09-01",
@@ -279,6 +285,9 @@
    "source_url": "https://fred.stlouisfed.org/series/HOUST",
    "source_title": "New Privately-Owned Housing Units Started: Total Units",
    "last_updated": "2026-11-18 07:33:35-06",
+   "decimals": 0,
+   "note": null,
+   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when rising, amber when roughly flat (within 20), red when moving the wrong way.",
    "date": "2026-10-01",
    "value": 1309.0,
    "prior_date": "2026-09-01",
@@ -445,6 +454,9 @@
    "source_url": "https://fred.stlouisfed.org/series/UMCSENT",
    "source_title": "University of Michigan: Consumer Sentiment",
    "last_updated": "2026-11-20 10:33:19-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when rising, amber when roughly flat (within 2), red when moving the wrong way.",
    "date": "2026-10-01",
    "value": 48.0,
    "prior_date": "2026-09-01",
@@ -611,6 +623,9 @@
    "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
    "source_title": "All Employees, Total Nonfarm",
    "last_updated": "2026-11-06 09:43:20-06",
+   "decimals": 0,
+   "note": null,
+   "signal_rule": "Green above 100, amber above 0, red otherwise.",
    "date": "2026-10-01",
    "value": 165.0,
    "prior_date": "2026-09-01",
@@ -777,6 +792,9 @@
    "source_url": "https://fred.stlouisfed.org/series/UNRATE",
    "source_title": "Unemployment Rate",
    "last_updated": "2026-11-06 09:43:15-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when falling, amber when roughly flat (within 0.1), red when moving the wrong way.",
    "date": "2026-10-01",
    "value": 4.1,
    "prior_date": "2026-09-01",
@@ -943,6 +961,9 @@
    "source_url": "https://fred.stlouisfed.org/series/CES0500000003",
    "source_title": "Average Hourly Earnings of All Employees, Total Private",
    "last_updated": "2026-11-06 09:42:53-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green between 3 and 4.5, amber between 2 and 5.5, red otherwise.",
    "date": "2026-10-01",
    "value": 3.1,
    "prior_date": "2026-09-01",
@@ -1109,6 +1130,9 @@
    "source_url": "https://fred.stlouisfed.org/series/JTSJOL",
    "source_title": "Job Openings: Total Nonfarm",
    "last_updated": "2026-11-03 09:10:46-06",
+   "decimals": 0,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
    "date": "2026-09-01",
    "value": 7523.0,
    "prior_date": "2026-08-01",
@@ -1275,6 +1299,9 @@
    "source_url": "https://fred.stlouisfed.org/series/ICSA",
    "source_title": "Initial Claims",
    "last_updated": "2026-11-25 07:34:05-06",
+   "decimals": 0,
+   "note": null,
+   "signal_rule": "Compares the average of the last 4 weeks with the 26 before. Green when falling, amber when roughly flat (within 5000), red when moving the wrong way.",
    "date": "2026-11-21",
    "value": 189000.0,
    "prior_date": "2026-11-14",
@@ -1505,6 +1532,9 @@
    "source_url": null,
    "source_title": "Derived: sahm of us_unrate",
    "last_updated": null,
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "Green below 0.3, amber between 0.3 and 0.5, red otherwise.",
    "date": "2026-10-01",
    "value": 0.0,
    "prior_date": "2026-09-01",
@@ -1671,17 +1701,16 @@
    "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
    "source_title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
    "last_updated": "2026-11-10 08:12:46-06",
-   "date": "2026-09-01",
-   "value": 3.7,
-   "prior_date": "2026-08-01",
-   "prior_value": 3.4,
-   "change": 0.4,
+   "decimals": 1,
+   "note": "The source has no value for Oct 2025, so year-over-year figures that compare against it use an estimate from the neighbouring months.",
+   "signal_rule": "Green within 0.5 points of the 2.0% target, amber within 1.0, red beyond that.",
+   "date": "2026-10-01",
+   "value": 3.9,
+   "prior_date": "2026-09-01",
+   "prior_value": 3.7,
+   "change": 0.2,
    "year_ago_value": 3.0,
    "spark": [
-    [
-     "2023-09-01",
-     3.7
-    ],
     [
      "2023-10-01",
      3.3
@@ -1821,6 +1850,10 @@
     [
      "2026-09-01",
      3.7
+    ],
+    [
+     "2026-10-01",
+     3.9
     ]
    ]
   },
@@ -1837,17 +1870,16 @@
    "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
    "source_title": "Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average",
    "last_updated": "2026-11-10 08:13:38-06",
-   "date": "2026-09-01",
-   "value": 2.6,
-   "prior_date": "2026-08-01",
-   "prior_value": 2.4,
-   "change": 0.1,
+   "decimals": 1,
+   "note": "The source has no value for Oct 2025, so year-over-year figures that compare against it use an estimate from the neighbouring months.",
+   "signal_rule": "Green within 0.5 points of the 2.0% target, amber within 1.0, red beyond that.",
+   "date": "2026-10-01",
+   "value": 2.8,
+   "prior_date": "2026-09-01",
+   "prior_value": 2.6,
+   "change": 0.2,
    "year_ago_value": 3.0,
    "spark": [
-    [
-     "2023-09-01",
-     4.1
-    ],
     [
      "2023-10-01",
      4.0
@@ -1987,6 +2019,10 @@
     [
      "2026-09-01",
      2.6
+    ],
+    [
+     "2026-10-01",
+     2.8
     ]
    ]
   },
@@ -2003,6 +2039,9 @@
    "source_url": "https://fred.stlouisfed.org/series/PCEPI",
    "source_title": "Personal Consumption Expenditures: Chain-type Price Index",
    "last_updated": "2026-11-25 07:42:50-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2.0% target, amber within 1.0, red beyond that.",
    "date": "2026-10-01",
    "value": 3.8,
    "prior_date": "2026-09-01",
@@ -2169,6 +2208,9 @@
    "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
    "source_title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
    "last_updated": "2026-11-25 07:42:53-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2.0% target, amber within 1.0, red beyond that.",
    "date": "2026-10-01",
    "value": 3.3,
    "prior_date": "2026-09-01",
@@ -2335,6 +2377,9 @@
    "source_url": "https://fred.stlouisfed.org/series/PPIFIS",
    "source_title": "Producer Price Index by Commodity: Final Demand",
    "last_updated": "2026-11-13 09:20:45-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 1.0 points of the 2.0% target, amber within 2.5, red beyond that.",
    "date": "2026-10-01",
    "value": 6.5,
    "prior_date": "2026-09-01",
@@ -2501,6 +2546,9 @@
    "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
    "source_title": "Federal Funds Target Range - Upper Limit",
    "last_updated": "2026-11-30 07:01:38-06",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
    "date": "2026-11-30",
    "value": 4.0,
    "prior_date": "2026-11-29",
@@ -2735,6 +2783,9 @@
    "source_url": "https://fred.stlouisfed.org/series/DGS2",
    "source_title": "Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity, Quoted on an Investment Basis",
    "last_updated": "2026-11-27 15:16:35-06",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
    "date": "2026-11-25",
    "value": 4.61,
    "prior_date": "2026-11-24",
@@ -2969,6 +3020,9 @@
    "source_url": "https://fred.stlouisfed.org/series/DGS10",
    "source_title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",
    "last_updated": "2026-11-27 15:16:44-06",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
    "date": "2026-11-25",
    "value": 4.85,
    "prior_date": "2026-11-24",
@@ -3203,6 +3257,9 @@
    "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
    "source_title": "10-Year Treasury Constant Maturity Minus 2-Year Treasury Constant Maturity",
    "last_updated": "2026-11-27 16:04:36-06",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "Green above 0.25, amber between 0 and 0.25, red otherwise.",
    "date": "2026-11-27",
    "value": 0.25,
    "prior_date": "2026-11-25",
@@ -3432,81 +3489,84 @@
    "units": "% q/q ann.",
    "freq": "Q",
    "release": "GDP (quarterly)",
-   "signal": "amber",
+   "signal": "green",
    "source": "statcan",
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401",
-   "source_title": "v1594571783 (from full table 36-10-0104-01)",
+   "source_title": "Statistics Canada, table 36-10-0104-01 (v62305752)",
    "last_updated": null,
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green between 1.5 and 3.5, amber between 0 and 5, red otherwise.",
    "date": "2026-04-01",
-   "value": 0.8,
+   "value": 3.3,
    "prior_date": "2026-01-01",
-   "prior_value": 0.1,
-   "change": 0.7,
-   "year_ago_value": -0.2,
+   "prior_value": 0.3,
+   "change": 3.0,
+   "year_ago_value": -1.0,
    "spark": [
     [
      "2022-07-01",
-     0.8
+     3.3
     ],
     [
      "2022-10-01",
-     0.1
+     0.3
     ],
     [
      "2023-01-01",
-     1.1
+     4.3
     ],
     [
      "2023-04-01",
-     0.2
+     0.6
     ],
     [
      "2023-07-01",
-     0.1
+     0.2
     ],
     [
      "2023-10-01",
-     0.1
+     0.2
     ],
     [
      "2024-01-01",
-     0.7
+     2.9
     ],
     [
      "2024-04-01",
-     0.8
+     3.3
     ],
     [
      "2024-07-01",
-     0.8
+     3.3
     ],
     [
      "2024-10-01",
-     0.7
+     2.8
     ],
     [
      "2025-01-01",
-     0.7
+     2.9
     ],
     [
      "2025-04-01",
-     -0.2
+     -1.0
     ],
     [
      "2025-07-01",
-     0.5
+     1.9
     ],
     [
      "2025-10-01",
-     -0.2
+     -1.0
     ],
     [
      "2026-01-01",
-     0.1
+     0.3
     ],
     [
      "2026-04-01",
-     0.8
+     3.3
     ]
    ]
   },
@@ -3514,15 +3574,18 @@
    "id": "ca_gdp_m",
    "country": "CA",
    "category": "Growth",
-   "name": "Real GDP (monthly",
+   "name": "Real GDP (monthly, by industry)",
    "units": "% m/m",
    "freq": "M",
    "release": "GDP by industry",
    "signal": "amber",
    "source": "statcan",
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401",
-   "source_title": "v65201210 (from full table 36-10-0434-01)",
+   "source_title": "Statistics Canada, table 36-10-0434-01 (v65201210)",
    "last_updated": null,
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "Green between 0.1 and 1, amber between -0.1 and 2, red otherwise.",
    "date": "2026-08-01",
    "value": -0.01,
    "prior_date": "2026-07-01",
@@ -3689,6 +3752,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010005601",
    "source_title": "Canada;Retail trade;Total retail sales;Seasonally adjusted",
    "last_updated": "2026-11-20T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green between 0.2 and 1.5, amber between -0.3 and 3, red otherwise.",
    "date": "2026-09-01",
    "value": 0.8,
    "prior_date": "2026-08-01",
@@ -3855,6 +3921,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015801",
    "source_title": "Canada",
    "last_updated": "2026-11-18T08:30",
+   "decimals": 0,
+   "note": null,
+   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when rising, amber when roughly flat (within 10), red when moving the wrong way.",
    "date": "2026-10-01",
    "value": 245.0,
    "prior_date": "2026-09-01",
@@ -4021,6 +4090,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
    "source_title": "Canada;Employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
    "last_updated": "2026-11-06T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green above 10, amber below 200, red otherwise.",
    "date": "2026-10-01",
    "value": -4.7,
    "prior_date": "2026-09-01",
@@ -4187,6 +4259,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
    "source_title": "Canada;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
    "last_updated": "2026-11-06T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when falling, amber when roughly flat (within 0.1), red when moving the wrong way.",
    "date": "2026-10-01",
    "value": 6.7,
    "prior_date": "2026-09-01",
@@ -4353,6 +4428,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006301",
    "source_title": "Canada;Average hourly wage rate;Both full- and part-time employees;Total employees, all industries;Total - Gender;15 years and over",
    "last_updated": "2026-11-06T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green between 3 and 4.5, amber between 2 and 5.5, red otherwise.",
    "date": "2026-10-01",
    "value": 2.2,
    "prior_date": "2026-09-01",
@@ -4519,6 +4597,9 @@
    "source_url": null,
    "source_title": "Derived: sahm of ca_unrate",
    "last_updated": null,
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "Green below 0.3, amber between 0.3 and 0.5, red otherwise.",
    "date": "2026-10-01",
    "value": 0.1,
    "prior_date": "2026-09-01",
@@ -4685,6 +4766,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
    "source_title": "Canada;All-items",
    "last_updated": "2026-11-16T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2.0% target, amber within 1.0, red beyond that.",
    "date": "2026-10-01",
    "value": 3.1,
    "prior_date": "2026-09-01",
@@ -4851,6 +4935,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
    "source_title": "Canada;Measure of core inflation based on a trimmed mean approach, CPI-trim (year-over-year percent change)",
    "last_updated": "2026-11-16T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2.0% target, amber within 1.0, red beyond that.",
    "date": "2026-10-01",
    "value": 1.8,
    "prior_date": "2026-09-01",
@@ -5017,6 +5104,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
    "source_title": "Canada;Measure of core inflation based on a weighted median approach, CPI-median (year-over-year percent change)",
    "last_updated": "2026-11-16T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2.0% target, amber within 1.0, red beyond that.",
    "date": "2026-10-01",
    "value": 2.0,
    "prior_date": "2026-09-01",
@@ -5183,6 +5273,9 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810026601",
    "source_title": "Canada;Total, Industrial product price index (IPPI)",
    "last_updated": "2026-11-19T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 1.0 points of the 2.0% target, amber within 2.5, red beyond that.",
    "date": "2026-10-01",
    "value": 12.6,
    "prior_date": "2026-09-01",
@@ -5349,6 +5442,9 @@
    "source_url": "https://www.bankofcanada.ca/valet/observations/V39079/json",
    "source_title": "Target for the overnight rate (business daily)",
    "last_updated": "2026-11-26",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
    "date": "2026-11-26",
    "value": 2.5,
    "prior_date": "2026-11-25",
@@ -5583,6 +5679,9 @@
    "source_url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/json",
    "source_title": "Benchmark bond yield, 2-year",
    "last_updated": "2026-11-26",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
    "date": "2026-11-26",
    "value": 3.23,
    "prior_date": "2026-11-25",
@@ -5817,6 +5916,9 @@
    "source_url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json",
    "source_title": "Benchmark bond yield, 10-year",
    "last_updated": "2026-11-26",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
    "date": "2026-11-26",
    "value": 3.64,
    "prior_date": "2026-11-25",
@@ -6051,6 +6153,9 @@
    "source_url": null,
    "source_title": "Derived: spread of ca_10y, ca_2y",
    "last_updated": null,
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "Green above 0.25, amber between 0 and 0.25, red otherwise.",
    "date": "2026-11-26",
    "value": 0.41,
    "prior_date": "2026-11-25",
@@ -6275,5 +6380,5 @@
  ],
  "errors": [],
  "unmapped": [],
- "generated_at": "2026-11-30T13:11:08+00:00"
+ "generated_at": "2026-11-30T13:24:34+00:00"
 }

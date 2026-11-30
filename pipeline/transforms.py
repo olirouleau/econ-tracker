@@ -29,16 +29,32 @@ def value_at_or_before(points, target_iso):
 
 
 # ------------------------------ transforms ---------------------------------
-def apply_transform(points, transform, freq):
+def _shift_month(iso, k):
+    d = _d(iso)
+    m = d.month - 1 + k
+    return date(d.year + m // 12, m % 12 + 1, 1).isoformat()
+
+
+def apply_transform(points, transform, freq, estimated=None):
+    """`estimated` (optional set) collects base dates that had to be interpolated."""
     if transform in (None, "level"):
         return list(points)
     out = []
     if transform == "yoy":
         lookup = dict(points)
         for i, (dt, v) in enumerate(points):
-            prev = lookup.get(_year_earlier(dt))
+            base = _year_earlier(dt)
+            prev = lookup.get(base)
+            if prev is None and freq == "M" and points[0][0] < base:
+                # A month the source never published (e.g. US CPI, Oct 2025 shutdown):
+                # estimate it as the geometric mean of the neighbouring months.
+                a, c = lookup.get(_shift_month(base, -1)), lookup.get(_shift_month(base, 1))
+                if a and c:
+                    prev = (a * c) ** 0.5
+                    if estimated is not None:
+                        estimated.add(base)
             if prev is None and freq in ("W", "D"):
-                hit = value_at_or_before(points[:i], _year_earlier(dt))
+                hit = value_at_or_before(points[:i], base)
                 prev = hit[1] if hit else None
             if prev:
                 out.append((dt, (v / prev - 1) * 100))
@@ -72,6 +88,29 @@ def derive(formula, inputs):
 
 
 # -------------------------------- signals ----------------------------------
+PERIOD_WORD = {"M": "months", "Q": "quarters", "W": "weeks", "D": "days"}
+
+
+def describe_rule(rule, freq):
+    """Plain-language explanation of a signal rule, shown in the dashboard."""
+    if not rule:
+        return "No health rule: shown for context."
+    k = rule["type"]
+    if k == "target":
+        return (f"Green within {rule['green']} points of the {rule['target']}% target, "
+                f"amber within {rule['amber']}, red beyond that.")
+    if k == "range":
+        (g0, g1), (a0, a1) = rule["green"], rule["amber"]
+        g = f"below {g1}" if g0 <= -10 else f"above {g0}" if g1 >= 10 else f"between {g0} and {g1}"
+        a = f"below {a1}" if a0 <= -10 else f"above {a0}" if a1 >= 10 else f"between {a0} and {a1}"
+        return f"Green {g}, amber {a}, red otherwise."
+    if k == "trend":
+        w = PERIOD_WORD.get(freq, "periods")
+        better = "rising" if rule["good"] == "up" else "falling"
+        return (f"Compares the average of the last {rule.get('short', 3)} {w} with the "
+                f"{rule.get('long', 12)} before. Green when {better}, amber when roughly flat "
+                f"(within {rule.get('tol', 0)}), red when moving the wrong way.")
+    return ""
 def compute_signal(points, rule):
     """Return 'green' | 'amber' | 'red' | None."""
     if not rule or not points:

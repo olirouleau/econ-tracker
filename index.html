@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>US & Canada economy tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4F6F7; --surface: #FFFFFF; --ink: #16212B; --muted: #5B6875; --faint: #8A96A1;
+  --rule: #DCE2E6; --hover: #EBEFF2;
+  --good: #1E8667; --watch: #B7790A; --stress: #BC3B2A; --none: #A9B3BC;
+  --focus: #2F5FB3; --line: #2C3E50;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12191F; --surface: #19222A; --ink: #E4E9ED; --muted: #9AA6B1; --faint: #6F7C88;
+    --rule: #2A353F; --hover: #212C35;
+    --good: #3DB38C; --watch: #E0A63A; --stress: #E8705A; --none: #56626D;
+    --focus: #7FA6EE; --line: #C9D3DB;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12191F; --surface: #19222A; --ink: #E4E9ED; --muted: #9AA6B1; --faint: #6F7C88;
+  --rule: #2A353F; --hover: #212C35;
+  --good: #3DB38C; --watch: #E0A63A; --stress: #E8705A; --none: #56626D;
+  --focus: #7FA6EE; --line: #C9D3DB;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+/* ---------- header ---------- */
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 24px; padding: 36px 0 8px; }
+h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
+.updated { color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- signal strips (the hero) ---------- */
+.strips { margin: 28px 0 12px; display: grid; gap: 22px; }
+.strip { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; }
+.strip-name { font-weight: 600; font-size: 1.05rem; line-height: 1.2; }
+.strip-score { display: block; font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; }
+.strip-score small { font-size: 0.85rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+.blocks { display: flex; flex-wrap: wrap; gap: 14px; }
+.group { display: flex; flex-direction: column; gap: 6px; }
+.group-cells { display: flex; gap: 4px; }
+.group-label { font-size: 0.75rem; color: var(--muted); }
+.cell { width: 34px; height: 44px; border: 0; border-radius: 4px; cursor: pointer; padding: 0;
+  background: var(--none); }
+.cell.good { background: var(--good); } .cell.watch { background: var(--watch); } .cell.stress { background: var(--stress); }
+.cell:hover { filter: brightness(1.12); }
+.strip-counts { grid-column: 2; color: var(--muted); font-size: 0.85rem; margin-top: -8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 0.82rem;
+  padding: 14px 0 6px; border-bottom: 1px solid var(--rule); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; background: var(--none); }
+.dot.good { background: var(--good); } .dot.watch { background: var(--watch); } .dot.stress { background: var(--stress); }
+
+/* ---------- themed sections ---------- */
+section.theme { padding: 30px 0 10px; }
+h2 { font-size: 1.2rem; margin: 0 0 12px; letter-spacing: -0.01em; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.country-head { font-size: 0.8rem; color: var(--muted); padding: 0 0 6px; border-bottom: 1px solid var(--rule); }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 14px minmax(0, 1fr) 100px 112px; align-items: center; gap: 12px;
+  width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule);
+  padding: 11px 6px; cursor: pointer; }
+.row:hover { background: var(--hover); }
+.row-name { font-weight: 500; line-height: 1.25; }
+.row-date { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; margin-top: 2px; }
+.row-val { text-align: right; line-height: 1.15; }
+.row-val b { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+.row-val .units { display: block; color: var(--muted); font-size: 0.75rem; }
+.row-chg { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+.spark { width: 100px; height: 30px; display: block; }
+.empty-col { color: var(--faint); font-size: 0.85rem; padding: 12px 6px; }
+
+footer { color: var(--muted); font-size: 0.82rem; padding: 36px 0 48px; border-top: 1px solid var(--rule); margin-top: 32px; }
+footer p { margin: 0 0 6px; max-width: 75ch; }
+footer a { color: inherit; }
+.status { padding: 60px 0; color: var(--muted); }
+.status strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+/* ---------- detail dialog ---------- */
+dialog { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 1px solid var(--rule);
+  border-radius: 8px; padding: 0; background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: rgba(10, 16, 22, 0.55); }
+.d-inner { padding: 24px 28px 28px; }
+.d-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.d-country { color: var(--muted); font-size: 0.85rem; }
+.d-title { font-size: 1.45rem; margin: 2px 0 0; letter-spacing: -0.015em; line-height: 1.2; }
+.close { border: 1px solid var(--rule); background: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.close:hover { background: var(--hover); }
+.d-main { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 28px; margin: 18px 0 14px; }
+.d-value { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.d-value small { font-size: 0.95rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { color: var(--muted); font-size: 0.78rem; }
+.stats dd { margin: 0; font-weight: 600; }
+.signal-box { display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border-radius: 6px;
+  background: var(--paper); font-size: 0.88rem; margin-bottom: 18px; }
+.signal-box .dot { transform: translateY(1px); }
+.ranges { display: flex; gap: 4px; margin-bottom: 8px; }
+.ranges button { border: 1px solid var(--rule); background: none; border-radius: 5px; padding: 3px 10px;
+  font-size: 0.8rem; cursor: pointer; color: var(--muted); }
+.ranges button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chart { position: relative; }
+.chart svg { width: 100%; height: 300px; display: block; overflow: visible; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .zero { stroke: var(--faint); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.chart .series { fill: none; stroke: var(--line); stroke-width: 1.8; stroke-linejoin: round; }
+.chart .cross { stroke: var(--faint); stroke-width: 1; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: var(--surface);
+  font-size: 0.78rem; padding: 4px 8px; border-radius: 4px; white-space: nowrap; transform: translateX(-50%); display: none; }
+.note { font-size: 0.85rem; color: var(--muted); margin: 14px 0 0; max-width: 75ch; }
+.src { font-size: 0.85rem; margin-top: 14px; color: var(--muted); }
+.src a { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .pair { grid-template-columns: 1fr; gap: 22px; }
+  .strip { grid-template-columns: 1fr; gap: 10px; }
+  .strip-counts { grid-column: 1; margin-top: -4px; }
+  .cell { width: 26px; height: 36px; }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 0 14px; }
+  .row { grid-template-columns: 12px minmax(0, 1fr) auto; }
+  .row .spark-cell { display: none; }
+  .d-inner { padding: 18px 16px 22px; }
+  .chart svg { height: 240px; }
+  .cell { width: 22px; height: 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: rise 160ms ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>US & Canada economy</h1>
+    <div class="updated" id="updated"></div>
+  </header>
+  <main id="app"><div class="status">Loading the latest prints…</div></main>
+  <footer>
+    <p>Health score: the share of an economy’s indicators in good shape, counting green as 1, amber as ½ and red as 0. Indicators without a rule are shown for context only.</p>
+    <p>Sources: <a href="https://fred.stlouisfed.org/">FRED, Federal Reserve Bank of St. Louis</a>, <a href="https://www150.statcan.gc.ca/">Statistics Canada</a> and the <a href="https://www.bankofcanada.ca/valet/docs">Bank of Canada</a>. Data refreshes automatically after each weekday release window.</p>
+  </footer>
+</div>
+
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+
+<script>
+const COUNTRIES = [["US", "United States"], ["CA", "Canada"]];
+const THEMES = ["Growth", "Labour", "Inflation", "Consumer", "Policy & Markets"];
+const SIGNAL_CLASS = { green: "good", amber: "watch", red: "stress" };
+const SIGNAL_WORD = { green: "Healthy", amber: "Watch", red: "Under stress" };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const seriesCache = {};
+let cards = [];
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function parseISO(s) { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d || 1)); }
+function fmtDate(iso, freq, short) {
+  const d = parseISO(iso), y = d.getUTCFullYear(), m = d.getUTCMonth();
+  if (freq === "Q") return short ? `Q${Math.floor(m / 3) + 1}` : `Q${Math.floor(m / 3) + 1} ${y}`;
+  if (freq === "M") return short ? MONTHS[m] : `${MONTHS[m]} ${y}`;
+  return short ? `${MONTHS[m]} ${d.getUTCDate()}` : `${MONTHS[m]} ${d.getUTCDate()}, ${y}`;
+}
+function signed(c) { return /m\/m|q\/q/.test(c.units); }
+function fmtNum(v, dec, withSign) {
+  if (v === null || v === undefined) return "–";
+  const r = Number(Number(v).toFixed(dec)) || 0;   // avoids "−0.0"
+  const s = r.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return (withSign && r > 0 ? "+" : "") + s.replace("-", "−");
+}
+function fmtChange(c) {
+  if (c.change === null || c.change === undefined) return "";
+  const word = c.freq === "D" || c.freq === "W" ? "from" : "vs";
+  return `${fmtNum(c.change, c.decimals, true)} ${word} ${fmtDate(c.prior_date, c.freq, true)}`;
+}
+
+function sparkSVG(c) {
+  const pts = c.spark.filter(p => p[1] !== null);
+  if (pts.length < 2) return "";
+  const W = 100, H = 30, pad = 3, vals = pts.map(p => p[1]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const xy = pts.map((p, i) => [pad + i * (W - 2 * pad) / (pts.length - 1), H - pad - (p[1] - lo) / span * (H - 2 * pad)]);
+  const last = xy[xy.length - 1];
+  const col = c.signal ? `var(--${SIGNAL_CLASS[c.signal]})` : "var(--line)";
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <polyline fill="none" stroke="var(--faint)" stroke-width="1.4" stroke-linejoin="round" points="${xy.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ")}"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${col}"/></svg>`;
+}
+
+function rowHTML(c) {
+  const cls = SIGNAL_CLASS[c.signal] || "";
+  const label = `${c.name}, ${fmtNum(c.value, c.decimals, signed(c))} ${c.units}, ${fmtDate(c.date, c.freq)}. ${SIGNAL_WORD[c.signal] || "No health rule"}`;
+  return `<li><button class="row" data-id="${c.id}" aria-label="${esc(label)}">
+    <span class="dot ${cls}"></span>
+    <span class="row-name">${esc(c.name)}<span class="row-date">${fmtDate(c.date, c.freq)}</span></span>
+    <span class="spark-cell">${sparkSVG(c)}</span>
+    <span class="row-val"><b>${fmtNum(c.value, c.decimals, signed(c))}</b><span class="units">${esc(c.units)}</span>
+      <span class="row-chg">${esc(fmtChange(c))}</span></span>
+  </button></li>`;
+}
+
+function stripHTML(code, name, health) {
+  const groups = THEMES.map(t => {
+    const items = cards.filter(c => c.country === code && c.category === t && c.signal);
+    if (!items.length) return "";
+    return `<div class="group"><div class="group-cells">${items.map(c =>
+      `<button class="cell ${SIGNAL_CLASS[c.signal]}" data-id="${c.id}" title="${esc(c.name)}: ${SIGNAL_WORD[c.signal]}"
+        aria-label="${esc(c.name)}: ${SIGNAL_WORD[c.signal]}"></button>`).join("")}</div>
+      <span class="group-label">${t}</span></div>`;
+  }).join("");
+  const h = health || {};
+  return `<div class="strip">
+    <div><span class="strip-name">${name}</span>
+      <span class="strip-score">${h.score ?? "–"}<small>/ 100</small></span></div>
+    <div class="blocks">${groups}</div>
+    <div class="strip-counts">${h.green ?? 0} healthy, ${h.amber ?? 0} to watch, ${h.red ?? 0} under stress</div>
+  </div>`;
+}
+
+function render(data) {
+  cards = data.cards.map(c => ({ ...c, decimals: c.decimals ?? 1 }));
+  if (data.generated_at) {
+    const g = new Date(data.generated_at);
+    $("#updated").textContent = "Data checked " + g.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  }
+  const strips = COUNTRIES.map(([code, name]) => stripHTML(code, name, data.health[code])).join("");
+  const legend = `<div class="legend"><span><i class="dot good"></i>Healthy</span><span><i class="dot watch"></i>Watch</span>
+    <span><i class="dot stress"></i>Under stress</span><span><i class="dot"></i>Context only</span>
+    <span>Select any indicator for its full history.</span></div>`;
+  const themes = THEMES.map(t => {
+    const cols = COUNTRIES.map(([code, name]) => {
+      const items = cards.filter(c => c.country === code && c.category === t);
+      return `<div><div class="country-head">${name}</div>${items.length
+        ? `<ul class="rows">${items.map(rowHTML).join("")}</ul>` : `<div class="empty-col">No indicators yet.</div>`}</div>`;
+    }).join("");
+    return `<section class="theme"><h2>${t}</h2><div class="pair">${cols}</div></section>`;
+  }).join("");
+  const errs = data.errors && data.errors.length
+    ? `<p class="note">Not refreshed in the last run: ${data.errors.map(e => esc(e.id)).join(", ")}. Showing the last good data where available.</p>` : "";
+  $("#app").innerHTML = `<div class="strips">${strips}</div>${legend}${errs}${themes}`;
+  $("#app").addEventListener("click", e => {
+    const b = e.target.closest("[data-id]");
+    if (b) location.hash = b.dataset.id;
+  });
+  openFromHash();
+}
+
+/* ---------- detail view ---------- */
+async function loadSeries(id) {
+  if (!seriesCache[id]) {
+    const r = await fetch(`data/series/${id}.json?v=${Date.now()}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    seriesCache[id] = (await r.json()).points;
+  }
+  return seriesCache[id];
+}
+
+function defaultRange(freq) { return freq === "D" || freq === "W" ? "2Y" : "10Y"; }
+
+function drawChart(el, pts, c, range) {
+  const years = { "2Y": 2, "5Y": 5, "10Y": 10 }[range];
+  let data = pts;
+  if (years) {
+    const end = parseISO(pts[pts.length - 1][0]);
+    const start = new Date(end); start.setUTCFullYear(end.getUTCFullYear() - years);
+    data = pts.filter(p => parseISO(p[0]) >= start);
+  }
+  if (data.length < 2) { el.innerHTML = `<p class="note">Not enough history to chart.</p>`; return; }
+  const W = el.clientWidth || 800, H = el.clientWidth < 500 ? 240 : 300;
+  const m = { l: 48, r: 12, t: 12, b: 26 };
+  const xs = data.map(p => parseISO(p[0]).getTime()), ys = data.map(p => p[1]);
+  let lo = Math.min(...ys), hi = Math.max(...ys);
+  const padY = (hi - lo) * 0.08 || Math.abs(hi) * 0.05 || 1; lo -= padY; hi += padY;
+  const x = t => m.l + (t - xs[0]) / (xs[xs.length - 1] - xs[0]) * (W - m.l - m.r);
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  // y ticks
+  const step = niceStep((hi - lo) / 5), ticks = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(+v.toFixed(10));
+  const dec = step < 1 ? (step < 0.1 ? 2 : 1) : 0;
+  // x ticks: years
+  const y0 = new Date(xs[0]).getUTCFullYear(), y1 = new Date(xs[xs.length - 1]).getUTCFullYear();
+  const every = Math.max(1, Math.ceil((y1 - y0 + 1) / (W < 500 ? 4 : 8)));
+  const xt = []; for (let yr = y0 + 1; yr <= y1; yr += every) xt.push(yr);
+  const path = data.map((p, i) => `${i ? "L" : "M"}${x(xs[i]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.name)} history chart">
+    ${ticks.map(v => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/>
+      <text class="axis" x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmtNum(v, dec)}</text>`).join("")}
+    ${lo < 0 && hi > 0 ? `<line class="zero" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>` : ""}
+    ${xt.map(yr => { const t = Date.UTC(yr, 0, 1); return `<text class="axis" x="${x(t)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }).join("")}
+    <path class="series" d="${path}"/>
+    <line class="cross" y1="${m.t}" y2="${H - m.b}" x1="0" x2="0" visibility="hidden"/>
+    <circle class="hov" r="3.5" cx="0" cy="0" fill="var(--line)" visibility="hidden"/>
+    <rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent"/>
+  </svg><div class="tip"></div>`;
+  const svg = $("svg", el), tip = $(".tip", el), cross = $(".cross", el), dot = $(".hov", el);
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+    const t = xs[0] + (px * W / r.width - m.l) / (W - m.l - m.r) * (xs[xs.length - 1] - xs[0]);
+    let i = 0, best = Infinity; xs.forEach((v, k) => { const dd = Math.abs(v - t); if (dd < best) { best = dd; i = k; } });
+    const cx = x(xs[i]), cy = y(data[i][1]);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx);
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
+    dot.setAttribute("visibility", "visible"); cross.setAttribute("visibility", "visible");
+    tip.style.display = "block"; tip.style.left = (cx * r.width / W) + "px";
+    tip.textContent = `${fmtDate(data[i][0], c.freq)}: ${fmtNum(data[i][1], c.decimals)} ${c.units}`;
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+}
+
+async function openDetail(id) {
+  const c = cards.find(k => k.id === id), dlg = $("#detail");
+  if (!c) return;
+  const cls = SIGNAL_CLASS[c.signal] || "";
+  const country = COUNTRIES.find(k => k[0] === c.country)[1];
+  dlg.innerHTML = `<div class="d-inner">
+    <div class="d-head"><div><div class="d-country">${country}, ${c.category}</div>
+      <h3 class="d-title" id="d-title">${esc(c.name)}</h3></div>
+      <button class="close" type="button">Close</button></div>
+    <div class="d-main">
+      <div class="d-value">${fmtNum(c.value, c.decimals, signed(c))}<small>${esc(c.units)}, ${fmtDate(c.date, c.freq)}</small></div>
+      <dl class="stats">
+        <div><dt>Previous (${fmtDate(c.prior_date, c.freq, true)})</dt><dd>${fmtNum(c.prior_value, c.decimals, signed(c))}</dd></div>
+        <div><dt>A year earlier</dt><dd>${fmtNum(c.year_ago_value, c.decimals, signed(c))}</dd></div>
+        <div id="d-hilo"></div>
+      </dl></div>
+    <div class="signal-box"><span class="dot ${cls}"></span><span><b>${SIGNAL_WORD[c.signal] || "Context only"}.</b> ${esc(c.signal_rule || "")}</span></div>
+    <div class="ranges" role="group" aria-label="Chart range">${["2Y", "5Y", "10Y", "All"].map(r =>
+      `<button type="button" data-range="${r}">${r}</button>`).join("")}</div>
+    <div class="chart" id="d-chart"><p class="note">Loading history…</p></div>
+    ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+    <div class="src">Source: ${c.source_url ? `<a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_title || c.source)}</a>` : esc(c.source_title || c.source)}${c.release ? `. Release: ${esc(c.release)}` : ""}.</div>
+  </div>`;
+  if (!dlg.open) dlg.showModal();
+  $(".close", dlg).addEventListener("click", () => dlg.close());
+  try {
+    const pts = await loadSeries(id);
+    const last10 = pts.filter(p => parseISO(p[0]) >= new Date(parseISO(c.date).getTime() - 10 * 365.25 * 864e5)).map(p => p[1]);
+    $("#d-hilo").innerHTML = `<dt>10-year range</dt><dd>${fmtNum(Math.min(...last10), c.decimals)} to ${fmtNum(Math.max(...last10), c.decimals)}</dd>`;
+    const chart = $("#d-chart");
+    const setRange = r => {
+      dlg.querySelectorAll("[data-range]").forEach(b => b.setAttribute("aria-pressed", b.dataset.range === r));
+      drawChart(chart, pts, c, r);
+    };
+    dlg.querySelectorAll("[data-range]").forEach(b => b.addEventListener("click", () => setRange(b.dataset.range)));
+    setRange(defaultRange(c.freq));
+  } catch (e) {
+    $("#d-chart").innerHTML = `<p class="note">History for this indicator couldn’t be loaded (${esc(e.message)}). The latest values above are still current.</p>`;
+  }
+}
+
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && cards.some(c => c.id === id)) openDetail(id);
+  else if ($("#detail").open) $("#detail").close();
+}
+window.addEventListener("hashchange", openFromHash);
+$("#detail").addEventListener("close", () => {
+  if (location.hash) history.pushState("", document.title, location.pathname + location.search);
+});
+$("#detail").addEventListener("click", e => { if (e.target.id === "detail") e.target.close(); });
+
+fetch(`data/latest.json?v=${Date.now()}`)
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(render)
+  .catch(err => {
+    $("#app").innerHTML = `<div class="status"><strong>The data file didn’t load (${esc(err.message)}).</strong>
+      Open this page from its GitHub Pages address rather than as a file on your computer, and check that data/latest.json exists in the repository.</div>`;
+  });
+</script>
+</body>
+</html>

@@ -91,7 +91,7 @@ def statcan_from_table_csv(vector_id, table):
     if not points:
         raise RuntimeError(f"{target} not found in table {table}")
     points.sort()
-    meta = {"title": f"{target} (from full table {table})", "product_id": pid,
+    meta = {"title": f"Statistics Canada, table {table} ({target})", "product_id": pid,
             "last_updated": None,
             "url": f"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={pid}01"}
     return points, meta

@@ -68,9 +68,9 @@ indicators:
 
   # -------------------------------- CANADA ---------------------------------
   # Growth
-  - {id: ca_gdp, country: CA, category: Growth, name: Real GDP (quarterly), source: statcan, series: 1594571783, table: 36-10-0104-01, freq: Q, transform: level, units: "% q/q ann.", release: GDP (quarterly),
+  - {id: ca_gdp, country: CA, category: Growth, name: Real GDP (quarterly), source: statcan, series: 62305752, table: 36-10-0104-01, freq: Q, transform: qoq_ann, units: "% q/q ann.", release: GDP (quarterly),
      signal: {type: range, green: [1.5, 3.5], amber: [0, 5]}}
-  - {id: ca_gdp_m, country: CA, category: Growth, name: Real GDP (monthly, by industry), source: statcan, series: 65201210, table: 36-10-0434-01, freq: M, transform: mom, units: "% m/m", decimals: 2, release: GDP by industry,
+  - {id: ca_gdp_m, country: CA, category: Growth, name: "Real GDP (monthly, by industry)", source: statcan, series: 65201210, table: 36-10-0434-01, freq: M, transform: mom, units: "% m/m", decimals: 2, release: GDP by industry,
      signal: {type: range, green: [0.1, 1], amber: [-0.1, 2]}}
   - {id: ca_retail, country: CA, category: Consumer, name: Retail sales, source: statcan, series: 1446859483, table: 20-10-0056-01, freq: M, transform: mom, units: "% m/m", release: Retail Trade,
      signal: {type: range, green: [0.2, 1.5], amber: [-0.3, 3]}}

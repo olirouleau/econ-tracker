@@ -52,7 +52,12 @@ def build(cfg, fetch=fetch_raw):
             continue
         try:
             raw, meta = fetch(ind, years)
-            display[ind["id"]] = T.apply_transform(raw, ind.get("transform"), ind["freq"])
+            estimated = set()
+            display[ind["id"]] = T.apply_transform(raw, ind.get("transform"), ind["freq"], estimated)
+            if estimated:
+                months = ", ".join(date.fromisoformat(d).strftime("%b %Y") for d in sorted(estimated))
+                meta["note"] = (f"The source has no value for {months}, so year-over-year figures "
+                                f"that compare against it use an estimate from the neighbouring months.")
             metas[ind["id"]] = meta
             print(f"  ok   {ind['id']:<16} {len(raw)} obs, latest {raw[-1][0] if raw else '-'}")
         except Exception as e:  # one bad series must not kill the run
@@ -85,6 +90,8 @@ def build(cfg, fetch=fetch_raw):
             "release": ind.get("release"), "signal": signal,
             "source": ind["source"], "source_url": meta.get("url"),
             "source_title": meta.get("title"), "last_updated": meta.get("last_updated"),
+            "decimals": dec, "note": meta.get("note"),
+            "signal_rule": T.describe_rule(ind.get("signal"), ind["freq"]),
             **T.summarize(pts, ind["freq"], dec),
         })
         by_country.setdefault(ind["country"], []).append(signal)

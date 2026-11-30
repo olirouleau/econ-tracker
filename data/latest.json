@@ -6380,5 +6380,12 @@
  ],
  "errors": [],
  "unmapped": [],
- "generated_at": "2026-11-30T14:06:46+00:00"
+ "breakdowns": {
+  "us_cpi": "us_cpi",
+  "us_core_cpi": "us_cpi",
+  "ca_cpi": "ca_cpi",
+  "ca_cpi_trim": "ca_cpi",
+  "ca_cpi_median": "ca_cpi"
+ },
+ "generated_at": "2026-11-30T14:28:45+00:00"
 }

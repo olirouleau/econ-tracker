@@ -41,9 +41,9 @@ indicators:
   - {id: us_core_pce_3m, subcategory: momentum, country: US, name: Core PCE 3-month annualized, source: fred, series: PCEPILFE, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
   - {id: us_core_pce_6m, subcategory: momentum, country: US, name: Core PCE 6-month annualized, source: fred, series: PCEPILFE, freq: M, transform: ann6, units: "% 6m ann.", decimals: 1,
      signal: {type: target, target: 2.0, green: 0.75, amber: 1.5}}
-  - {id: ca_cpi_sa_3m, subcategory: momentum, country: CA, name: CPI 3-month annualized (SA), source: statcan, series: null, table: 18-10-0006-01, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
-  - {id: ca_core_sa_3m, subcategory: momentum, country: CA, name: CPI ex food & energy 3-month annualized (SA), source: statcan, series: null, table: 18-10-0006-01, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
-  - {id: ca_core_sa_6m, subcategory: momentum, country: CA, name: CPI ex food & energy 6-month annualized (SA), source: statcan, series: null, table: 18-10-0006-01, freq: M, transform: ann6, units: "% 6m ann.", decimals: 1,
+  - {id: ca_cpi_sa_3m, subcategory: momentum, country: CA, name: CPI 3-month annualized (SA), source: statcan, series: 41690914, table: 18-10-0006-01, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
+  - {id: ca_core_sa_3m, subcategory: momentum, country: CA, name: CPI ex food & energy 3-month annualized (SA), source: statcan, series: 41690924, table: 18-10-0006-01, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
+  - {id: ca_core_sa_6m, subcategory: momentum, country: CA, name: CPI ex food & energy 6-month annualized (SA), source: statcan, series: 41690924, table: 18-10-0006-01, freq: M, transform: ann6, units: "% 6m ann.", decimals: 1,
      signal: {type: target, target: 2.0, green: 0.75, amber: 1.5}}
 
   # Breadth: share of CPI components running above 3% y/y (calculated from the CPI breakdowns)

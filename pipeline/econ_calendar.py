@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
+import schedules
 import sources
 
 ET = ZoneInfo("America/New_York")
@@ -32,6 +33,17 @@ US_RELEASE_RULES = [
     ("surveys of consumers", "10:00", 1),
 ]
 SKIP_RELEASES = ("h.15", "interest rate spreads", "selected interest rates")
+
+# StatCan release title (exact, reference period removed) -> (calendar name, indicators, importance)
+CA_RELEASES = [
+    ("Labour Force Survey", "Labour Force Survey", ["ca_employment", "ca_unrate", "ca_wages"], 3),
+    ("Consumer Price Index", "CPI", ["ca_cpi", "ca_cpi_trim", "ca_cpi_median"], 3),
+    ("Gross domestic product, income and expenditure", "GDP (quarterly)", ["ca_gdp"], 3),
+    ("Gross domestic product by industry", "GDP by industry (monthly)", ["ca_gdp_m"], 2),
+    ("Retail trade", "Retail Trade", ["ca_retail"], 2),
+    ("Industrial product and raw materials price indexes", "Industrial product prices", ["ca_ippi"], 1),
+]
+CA_SCHEDULE_FILE = ROOT / "data" / "ca_schedule.json"
 
 
 def _rule(release_name):
@@ -71,14 +83,68 @@ def _round(v, dec):
     return None if v is None else round(v, dec) + 0.0
 
 
-def build_events(group, dates, cards, series, today):
-    """group: dict(country, name, time_et, importance, indicators[list of ids], source_url)."""
+def _refper_label(refper):
+    """'third quarter 2026' -> 'Q3 2026'; 'November 2026' -> 'Nov 2026'."""
+    if not refper:
+        return None
+    q = {"first": 1, "second": 2, "third": 3, "fourth": 4}
+    m = __import__("re").match(r"(first|second|third|fourth) quarter (\d{4})", refper.lower())
+    if m:
+        return f"Q{q[m.group(1)]} {m.group(2)}"
+    try:
+        return datetime.strptime(refper, "%B %Y").strftime("%b %Y")
+    except ValueError:
+        return refper
+
+
+def build_events(group, dates, cards, series, today, periods=None):
+    """group: dict(country, name, time_et, importance, indicators[list of ids], source_url).
+    periods: optional {date: label} from the publisher's own schedule."""
     ids = [i for i in group["indicators"] if i in cards]
     if not ids:
         return []
+    if cards[ids[0]]["freq"] == "D":
+        return _rate_decision_events(group, dates, ids, cards, series, today, periods or {})
+    events = _period_events(group, dates, ids, cards, series, today)
+    pts, dec = series.get(ids[0], []), cards[ids[0]].get("decimals", 1)
+    for ev in events:
+        expected = (periods or {}).get(ev["date"])
+        if not expected:
+            continue
+        if ev["status"] == "released" and ev.get("period") != expected:
+            # The publisher says this release covers `expected`, but our data doesn't have it yet.
+            ev.update(status="pending", actual=None, previous=_round(pts[-1][1], dec) if pts else None)
+        if ev["status"] != "released":
+            ev["period"] = expected
+    return events
+
+
+def _rate_decision_events(group, dates, ids, cards, series, today, periods):
+    """For policy rates: 'previous' is the rate before the decision, 'actual' the rate after."""
+    pts, dec = series.get(ids[0], []), cards[ids[0]].get("decimals", 2)
+    out = []
+    for d in dates:
+        ev = _base_event(group, d, ids, cards)
+        before = [v for t, v in pts if t < d]
+        after = [v for t, v in pts if t >= d]
+        prev = before[-1] if before else None
+        if d <= today.isoformat() and after:
+            ev.update(status="released", actual=_round(after[0], dec), previous=_round(prev, dec))
+        elif d <= today.isoformat():
+            ev.update(status="pending", actual=None, previous=_round(pts[-1][1], dec) if pts else None)
+        else:
+            nxt = d == min([x for x in dates if x > today.isoformat()] or [d])
+            ev.update(status="upcoming", actual=None, previous=_round(pts[-1][1], dec) if pts and nxt else None)
+        ev["period"] = periods.get(d)
+        out.append(ev)
+    return out
+
+
+def _period_events(group, dates, ids, cards, series, today):
     primary = cards[ids[0]]
     pts = series.get(ids[0], [])
     dec, freq = primary.get("decimals", 1), primary["freq"]
+    dates = sorted(set(dates))
     lu = (primary.get("last_updated") or "")[:10]
 
     past = [d for d in dates if d <= today.isoformat()]
@@ -181,6 +247,61 @@ def manual_events(cards, series, today):
     return out
 
 
+def _load_json(path, default):
+    try:
+        import json
+        return json.loads(path.read_text())
+    except Exception:
+        return default
+
+
+def canada_events(cards, series, today, errors):
+    """StatCan publishes ~2 weeks ahead, so every schedule seen is kept (pruned after 45 days)
+    in data/ca_schedule.json; that way recent releases stay on the calendar."""
+    import json
+    known = {(e["date"], e["title"]): e for e in _load_json(CA_SCHEDULE_FILE, {}).get("entries", [])}
+    try:
+        for e in schedules.statcan_schedule():
+            known[(e["date"], e["title"])] = e
+    except Exception as ex:
+        errors.append({"source": "Statistics Canada schedule", "error": str(ex)[:200]})
+    cutoff = (today - timedelta(days=45)).isoformat()
+    entries = sorted((e for e in known.values() if e["date"] >= cutoff), key=lambda e: (e["date"], e["title"]))
+    CA_SCHEDULE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    CA_SCHEDULE_FILE.write_text(json.dumps({"entries": entries}, indent=1))
+
+    events = []
+    for title, name, ids, imp in CA_RELEASES:
+        hits = [e for e in entries if e["title"].lower() == title.lower()]
+        if not hits:
+            continue
+        g = {"country": "CA", "name": name, "time_et": "08:30", "importance": imp, "indicators": ids,
+             "source_url": schedules.STATCAN_URL}
+        periods = {e["date"]: _refper_label(e["refper"]) for e in hits}
+        events += build_events(g, list(periods), cards, series, today, periods)
+    return events
+
+
+def central_bank_events(cards, series, today, errors, start, end):
+    events = []
+    try:
+        boc = [b for b in schedules.boc_rate_dates() if start <= b["date"] <= end]
+        g = {"country": "CA", "name": "BoC rate decision", "time_et": "09:45", "importance": 3,
+             "indicators": ["ca_policy"], "source_url": schedules.BOC_URL}
+        events += build_events(g, [b["date"] for b in boc], cards, series, today,
+                               {b["date"]: "with Monetary Policy Report" for b in boc if b["mpr"]})
+    except Exception as ex:
+        errors.append({"source": "Bank of Canada schedule", "error": str(ex)[:200]})
+    try:
+        fomc = [d for d in schedules.fomc_dates() if start <= d <= end]
+        g = {"country": "US", "name": "FOMC rate decision", "time_et": "14:00", "importance": 3,
+             "indicators": ["us_policy"], "source_url": schedules.FED_URL}
+        events += build_events(g, fomc, cards, series, today)
+    except Exception as ex:
+        errors.append({"source": "Federal Reserve calendar", "error": str(ex)[:200]})
+    return events
+
+
 def build(cfg, latest, series, today=None):
     today = today or datetime.now(ET).date()
     start = (today - timedelta(days=LOOKBACK_DAYS)).isoformat()
@@ -195,8 +316,23 @@ def build(cfg, latest, series, today=None):
         except Exception as e:
             errors.append({"source": g["name"], "error": str(e)[:200]})
     try:
+        events += canada_events(cards, series, today, errors)
+    except Exception as e:
+        errors.append({"source": "Canadian calendar", "error": str(e)[:200]})
+    events += central_bank_events(cards, series, today, errors, start, end)
+    try:
         events += manual_events(cards, series, today)
     except Exception as e:
         errors.append({"source": "calendar_manual.yaml", "error": str(e)[:200]})
+    # The same event can come from two sources (e.g. FOMC from FRED and from the Fed): keep the first.
+    seen, unique = set(), []
+    for e in events:
+        key = (e["country"], e.get("primary") or e["name"], e["date"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(e)
+    events = unique
+    for e in errors:
+        print(f"  calendar warning: {e['source']}: {e['error']}")
     events.sort(key=lambda e: (e["date"], e.get("time_et") or "99:99", -e["importance"], e["name"]))
     return {"today": today.isoformat(), "events": events, "errors": errors}

@@ -570,7 +570,7 @@ function renderCalendar() {
       <label class="check"><input type="checkbox" id="key-only" ${calState.key ? "checked" : ""}> Key releases only</label>
     </div>
     <p class="tz-note">Times shown in your time zone (${esc(tzName())}). Select an event to see its history.
-      ${noCA ? "Canadian release dates aren’t connected yet." : ""}</p>
+      ${noCA ? "Canadian release dates aren’t available right now." : calState.country !== "US" ? "Statistics Canada announces its release dates about two weeks ahead, so later Canadian dates fill in as they’re announced." : ""}</p>
     ${body || `<div class="cal-empty">No releases in this period. Try a wider range or another country.</div>`}`;
   box.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
     calState[b.dataset.k] = b.dataset.v; renderCalendar();

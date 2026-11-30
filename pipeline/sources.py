@@ -54,6 +54,25 @@ def fred_info(series_id):
             "frequency": s.get("frequency"), "last_updated": s.get("last_updated")}
 
 
+def fred_series_release(series_id):
+    """The FRED release (e.g. 'Consumer Price Index') a series is published in."""
+    params = {"series_id": series_id, "api_key": _fred_key(), "file_type": "json"}
+    r = _session.get(FRED_BASE + "series/release", params=params, timeout=TIMEOUT)
+    r.raise_for_status()
+    rel = r.json()["releases"][0]
+    return {"id": rel["id"], "name": rel["name"], "link": rel.get("link")}
+
+
+def fred_release_dates(release_id, start, end):
+    """Past and scheduled release dates between start and end (ISO dates)."""
+    params = {"release_id": release_id, "api_key": _fred_key(), "file_type": "json",
+              "realtime_start": start, "realtime_end": end, "sort_order": "asc",
+              "include_release_dates_with_no_data": "true", "limit": 1000}
+    r = _session.get(FRED_BASE + "release/dates", params=params, timeout=TIMEOUT)
+    r.raise_for_status()
+    return sorted({d["date"] for d in r.json().get("release_dates", [])})
+
+
 # ----------------------------- Statistics Canada ---------------------------
 def statcan_series(vector_id, latest_n, table=None):
     """Fetch one StatCan vector; fall back to the full-table CSV if the API refuses."""

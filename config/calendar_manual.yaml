@@ -1,0 +1,6 @@
+# Extra calendar events that no data source publishes in a machine-readable way.
+# Each entry: {date: YYYY-MM-DD, time_et: "HH:MM", country: US|CA, name: ..., importance: 1-3,
+#              indicators: [indicator ids from indicators.yaml]}
+# Example:
+#   - {date: 2026-12-09, time_et: "09:45", country: CA, name: BoC rate decision, importance: 3, indicators: [ca_policy]}
+events: []

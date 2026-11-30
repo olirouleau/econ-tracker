@@ -60,7 +60,7 @@ indicators:
      signal: {type: target, target: 2.0, green: 1.0, amber: 2.5}}
 
   # Policy & markets
-  - {id: us_policy, country: US, category: Policy & Markets, name: Fed funds target (upper), source: fred, series: DFEDTARU, freq: D, transform: level, units: "%", decimals: 2, release: FOMC}
+  - {id: us_policy, country: US, category: Policy & Markets, name: Fed funds target (upper), source: fred, series: DFEDTARU, freq: D, transform: level, units: "%", decimals: 2, release: FOMC rate decision}
   - {id: us_2y, country: US, category: Policy & Markets, name: 2-year Treasury yield, source: fred, series: DGS2, freq: D, transform: level, units: "%", decimals: 2}
   - {id: us_10y, country: US, category: Policy & Markets, name: 10-year Treasury yield, source: fred, series: DGS10, freq: D, transform: level, units: "%", decimals: 2}
   - {id: us_curve, country: US, category: Policy & Markets, name: Yield curve (10y-2y), source: fred, series: T10Y2Y, freq: D, transform: level, units: "pp", decimals: 2,

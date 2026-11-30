@@ -128,6 +128,14 @@ def main():
     changed = write_if_changed(DATA / "latest.json", latest, stamp_key="generated_at")
     for sid, pts in series.items():
         changed |= write_if_changed(DATA / "series" / f"{sid}.json", {"id": sid, "points": pts})
+    try:
+        import econ_calendar
+        print("Building calendar...")
+        cal = econ_calendar.build(cfg, latest, {k: [tuple(p) for p in v] for k, v in series.items()})
+        changed |= write_if_changed(DATA / "calendar.json", cal, stamp_key="generated_at")
+        print(f"  {len(cal['events'])} calendar events, {len(cal['errors'])} calendar errors")
+    except Exception as e:  # the calendar must never block the data update
+        print(f"  Calendar failed: {e}")
     print(f"\n{len(latest['cards'])} cards built, {len(latest['errors'])} errors, "
           f"{len(latest['unmapped'])} unmapped. Files changed: {changed}")
     print("Health:", latest["health"])

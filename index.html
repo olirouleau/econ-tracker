@@ -91,6 +91,62 @@ h2 { font-size: 1.2rem; margin: 0 0 12px; letter-spacing: -0.01em; }
 .spark { width: 100px; height: 30px; display: block; }
 .empty-col { color: var(--faint); font-size: 0.85rem; padding: 12px 6px; }
 
+/* ---------- view switch ---------- */
+.head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+nav.views { display: flex; gap: 4px; }
+nav.views a { padding: 5px 12px; border-radius: 6px; text-decoration: none; color: var(--muted); font-weight: 500; }
+nav.views a:hover { background: var(--hover); color: var(--ink); }
+nav.views a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+[hidden] { display: none !important; }
+
+/* ---------- coming up (overview) ---------- */
+.soon { padding: 26px 0 4px; }
+.soon-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.soon-head a { color: var(--ink); font-size: 0.88rem; }
+.soon-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 0 32px; }
+.soon-item { display: grid; grid-template-columns: 152px 30px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%;
+  text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 9px 4px; cursor: pointer; }
+.soon-item:hover { background: var(--hover); }
+.soon-when { color: var(--muted); font-size: 0.82rem; }
+.soon-name { font-weight: 500; }
+.soon-name small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.chip { font-size: 0.7rem; font-weight: 600; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px;
+  color: var(--muted); text-align: center; letter-spacing: 0.02em; }
+
+/* ---------- calendar view ---------- */
+.cal-controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; padding: 26px 0 6px; }
+.seg { display: flex; gap: 4px; flex-wrap: wrap; }
+.seg button { border: 1px solid var(--rule); background: none; border-radius: 6px; padding: 4px 11px; font-size: 0.85rem;
+  cursor: pointer; color: var(--muted); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.check { display: inline-flex; gap: 7px; align-items: center; font-size: 0.88rem; color: var(--muted); cursor: pointer; }
+.tz-note { color: var(--muted); font-size: 0.82rem; margin: 6px 0 0; }
+.day { font-size: 1rem; margin: 26px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--ink); display: flex; gap: 10px; align-items: baseline; }
+.day span { font-size: 0.78rem; font-weight: 600; color: var(--paper); background: var(--ink); border-radius: 4px; padding: 1px 6px; }
+table.cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cal th { text-align: left; font-size: 0.75rem; font-weight: 500; color: var(--muted); padding: 8px 8px 6px; border-bottom: 1px solid var(--rule); }
+.cal td { padding: 10px 8px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.cal tr.past td { color: var(--muted); }
+.cal .num { text-align: right; white-space: nowrap; width: 92px; }
+.cal .t { width: 82px; white-space: nowrap; }
+.cal .ctry { width: 72px; }
+.cal .imp { width: 96px; }
+.ev-btn { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-weight: 500; color: var(--ink); }
+.ev-btn:hover { text-decoration: underline; }
+.ev-name { font-weight: 500; color: var(--ink); }
+.ev-period { color: var(--muted); font-size: 0.85rem; margin-left: 6px; }
+.ev-also { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+.actual { font-weight: 700; color: var(--ink); }
+.due { font-size: 0.78rem; color: var(--watch); }
+.bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
+.bars i { width: 5px; border-radius: 1px; background: var(--rule); }
+.bars i:nth-child(1) { height: 6px; } .bars i:nth-child(2) { height: 10px; } .bars i:nth-child(3) { height: 14px; }
+.bars i.on { background: var(--ink); }
+.bars.hi i.on { background: var(--stress); }
+.cal-empty { color: var(--muted); padding: 30px 0; }
+
 footer { color: var(--muted); font-size: 0.82rem; padding: 36px 0 48px; border-top: 1px solid var(--rule); margin-top: 32px; }
 footer p { margin: 0 0 6px; max-width: 75ch; }
 footer a { color: inherit; }
@@ -134,6 +190,16 @@ dialog::backdrop { background: rgba(10, 16, 22, 0.55); }
 .src { font-size: 0.85rem; margin-top: 14px; color: var(--muted); }
 .src a { color: var(--ink); }
 
+@media (max-width: 700px) {
+  .cal thead { display: none; }
+  .cal tr { display: grid; grid-template-columns: 70px 40px 1fr auto; grid-template-areas: "t c e i" ". . a p";
+    border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  .cal td { border: 0; padding: 2px 4px; width: auto !important; }
+  .cal td.t { grid-area: t; } .cal td.ctry { grid-area: c; } .cal td.ev { grid-area: e; } .cal td.imp { grid-area: i; }
+  .cal td.act { grid-area: a; text-align: left; } .cal td.prev { grid-area: p; }
+  .cal td.act::before { content: "Actual "; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+  .cal td.prev::before { content: "Previous "; color: var(--muted); font-size: 0.75rem; }
+}
 @media (max-width: 860px) {
   .pair { grid-template-columns: 1fr; gap: 22px; }
   .strip { grid-template-columns: 1fr; gap: 10px; }
@@ -157,12 +223,20 @@ dialog::backdrop { background: rgba(10, 16, 22, 0.55); }
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>US & Canada economy</h1>
+    <div class="head-left">
+      <h1>US & Canada economy</h1>
+      <nav class="views" aria-label="Views">
+        <a href="#" data-view="overview" aria-current="page">Overview</a>
+        <a href="#calendar" data-view="calendar">Calendar</a>
+      </nav>
+    </div>
     <div class="updated" id="updated"></div>
   </header>
   <main id="app"><div class="status">Loading the latest prints…</div></main>
+  <section id="calview" hidden aria-label="Release calendar"></section>
   <footer>
     <p>Health score: the share of an economy’s indicators in good shape, counting green as 1, amber as ½ and red as 0. Indicators without a rule are shown for context only.</p>
+    <p>Release times come from each agency’s published schedule and can change. Consensus forecasts aren’t included: they come from paid data vendors.</p>
     <p>Sources: <a href="https://fred.stlouisfed.org/">FRED, Federal Reserve Bank of St. Louis</a>, <a href="https://www150.statcan.gc.ca/">Statistics Canada</a> and the <a href="https://www.bankofcanada.ca/valet/docs">Bank of Canada</a>. Data refreshes automatically after each weekday release window.</p>
   </footer>
 </div>
@@ -264,13 +338,13 @@ function render(data) {
   }).join("");
   const errs = data.errors && data.errors.length
     ? `<p class="note">Not refreshed in the last run: ${data.errors.map(e => esc(e.id)).join(", ")}. Showing the last good data where available.</p>` : "";
-  $("#app").innerHTML = `<div class="strips">${strips}</div>${legend}${errs}${themes}`;
-  $("#app").addEventListener("click", e => {
-    const b = e.target.closest("[data-id]");
-    if (b) location.hash = b.dataset.id;
-  });
-  openFromHash();
+  $("#app").innerHTML = `<div class="strips">${strips}</div>${legend}${errs}<div id="soon"></div>${themes}`;
+  renderSoon();
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-id]");
+  if (b && b.dataset.id) { e.preventDefault(); location.hash = b.dataset.id; }
+});
 
 /* ---------- detail view ---------- */
 async function loadSeries(id) {
@@ -380,20 +454,154 @@ async function openDetail(id) {
   }
 }
 
-function openFromHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (id && cards.some(c => c.id === id)) openDetail(id);
-  else if ($("#detail").open) $("#detail").close();
+let view = "overview";
+function setView(v) {
+  view = v;
+  $("#app").hidden = v !== "overview";
+  $("#calview").hidden = v !== "calendar";
+  document.querySelectorAll("nav.views a").forEach(a =>
+    a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = v === "calendar" ? "Release calendar, US & Canada" : "US & Canada economy tracker";
+  if (v === "calendar") renderCalendar();
+  window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", openFromHash);
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && cards.some(c => c.id === h)) { openDetail(h); return; }   // detail opens over the current view
+  setView(h === "calendar" ? "calendar" : "overview");
+  if ($("#detail").open) $("#detail").close();
+}
+window.addEventListener("hashchange", route);
 $("#detail").addEventListener("close", () => {
-  if (location.hash) history.pushState("", document.title, location.pathname + location.search);
+  const back = view === "calendar" ? "#calendar" : location.pathname + location.search;
+  if (location.hash !== (view === "calendar" ? "#calendar" : "")) history.replaceState(null, "", back);
 });
+document.querySelectorAll("nav.views a").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  if (a.dataset.view === "calendar") location.hash = "calendar";
+  else { history.pushState(null, "", location.pathname + location.search); route(); }
+}));
+
+/* ---------- release calendar ---------- */
+let calendar = null, calError = null;
+const calState = { range: "next30", country: "all", key: false };
+const DAY_MS = 864e5;
+
+function evTime(ev) { return ev.when_utc ? new Date(ev.when_utc) : parseLocalDate(ev.date); }
+function parseLocalDate(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+function localDayKey(ev) {
+  const t = evTime(ev);
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+}
+function fmtTime(ev) { return ev.when_utc ? evTime(ev).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "All day"; }
+function tzName() {
+  const p = new Intl.DateTimeFormat(undefined, { timeZoneName: "short" }).formatToParts(new Date());
+  return (p.find(x => x.type === "timeZoneName") || {}).value || "local time";
+}
+function shortVal(v, ev) {
+  if (v === null || v === undefined) return "–";
+  const u = ev.units || "", n = fmtNum(v, ev.decimals ?? 1, /m\/m|q\/q/.test(u));
+  if (u.startsWith("%")) return n + "%";
+  if (u.startsWith("k")) return n + "k";
+  return n;
+}
+function importanceBars(n) {
+  const word = ["", "Low", "Medium", "High"][n] || "Low";
+  return `<span class="bars ${n === 3 ? "hi" : ""}" role="img" aria-label="${word} importance" title="${word} importance">
+    ${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+}
+function startOfWeek(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function rangeBounds(r) {
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (r === "recent") return [new Date(today - 14 * DAY_MS), now];
+  if (r === "week") { const s = startOfWeek(today); return [s, new Date(+s + 7 * DAY_MS)]; }
+  if (r === "nextweek") { const s = new Date(+startOfWeek(today) + 7 * DAY_MS); return [s, new Date(+s + 7 * DAY_MS)]; }
+  if (r === "all") return [today, new Date(+today + 400 * DAY_MS)];
+  return [today, new Date(+today + 31 * DAY_MS)];
+}
+function filteredEvents() {
+  const [lo, hi] = rangeBounds(calState.range);
+  return calendar.events.filter(ev => {
+    const t = evTime(ev);
+    return t >= lo && t < hi && (calState.country === "all" || ev.country === calState.country) && (!calState.key || ev.importance >= 3);
+  });
+}
+function valueCells(ev) {
+  const past = evTime(ev) <= new Date();
+  let act = "–";
+  if (ev.status === "released") act = `<span class="actual">${shortVal(ev.actual, ev)}</span>`;
+  else if (ev.status === "pending" || (past && ev.status === "upcoming")) act = `<span class="due">Awaiting data</span>`;
+  return `<td class="num act">${act}</td><td class="num prev">${shortVal(ev.previous, ev)}</td>`;
+}
+function eventRow(ev) {
+  const past = evTime(ev) <= new Date();
+  const name = ev.primary ? `<button class="ev-btn" data-id="${ev.primary}">${esc(ev.name)}</button>` : `<span class="ev-name">${esc(ev.name)}</span>`;
+  const also = ev.also && ev.also.length ? `<span class="ev-also">Also: ${ev.also.map(a => esc(a.name)).join(", ")}</span>` : "";
+  return `<tr class="${past ? "past" : ""}">
+    <td class="t">${fmtTime(ev)}</td><td class="ctry"><span class="chip">${ev.country}</span></td>
+    <td class="ev">${name}${ev.period ? `<span class="ev-period">${esc(ev.period)}</span>` : ""}${also}</td>
+    <td class="imp">${importanceBars(ev.importance)}</td>${valueCells(ev)}</tr>`;
+}
+function renderCalendar() {
+  const box = $("#calview");
+  if (!calendar) {
+    box.innerHTML = `<div class="status"><strong>${calError ? "The calendar file didn’t load." : "Loading the calendar…"}</strong>
+      ${calError ? "It’s created by the data update. Run “Update economic data” once, then reload this page." : ""}</div>`;
+    return;
+  }
+  const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v, l]) =>
+    `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${calState[key] === v}">${l}</button>`).join("")}</div>`;
+  const evs = filteredEvents();
+  const days = {};
+  evs.forEach(ev => (days[localDayKey(ev)] ||= []).push(ev));
+  const todayKey = localDayKey({ date: new Date().toISOString().slice(0, 10), when_utc: new Date().toISOString() });
+  const noCA = !calendar.events.some(e => e.country === "CA") && calState.country !== "US";
+  const body = Object.keys(days).sort().map(k => {
+    const d = parseLocalDate(k);
+    const label = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    return `<h3 class="day">${label}${k === todayKey ? "<span>Today</span>" : ""}</h3>
+      <table class="cal"><thead><tr><th class="t">Time</th><th class="ctry">Country</th><th>Event</th><th class="imp">Importance</th>
+      <th class="num">Actual</th><th class="num">Previous</th></tr></thead>
+      <tbody>${days[k].map(eventRow).join("")}</tbody></table>`;
+  }).join("");
+  box.innerHTML = `<div class="cal-controls">
+      ${seg("range", [["recent", "Recent"], ["week", "This week"], ["nextweek", "Next week"], ["next30", "Next 30 days"], ["all", "All upcoming"]])}
+      ${seg("country", [["all", "All"], ["US", "United States"], ["CA", "Canada"]])}
+      <label class="check"><input type="checkbox" id="key-only" ${calState.key ? "checked" : ""}> Key releases only</label>
+    </div>
+    <p class="tz-note">Times shown in your time zone (${esc(tzName())}). Select an event to see its history.
+      ${noCA ? "Canadian release dates aren’t connected yet." : ""}</p>
+    ${body || `<div class="cal-empty">No releases in this period. Try a wider range or another country.</div>`}`;
+  box.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    calState[b.dataset.k] = b.dataset.v; renderCalendar();
+  }));
+  $("#key-only", box).addEventListener("change", e => { calState.key = e.target.checked; renderCalendar(); });
+}
+function renderSoon() {
+  const box = $("#soon");
+  if (!box || !calendar) return;
+  const now = new Date();
+  const next = calendar.events.filter(ev => evTime(ev) > now).slice(0, 6);
+  if (!next.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<section class="soon"><div class="soon-head"><h2>Coming up</h2><a href="#calendar">Full calendar</a></div>
+    <ol class="soon-list">${next.map(ev => {
+      const t = evTime(ev);
+      const when = t.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + (ev.when_utc ? `, ${fmtTime(ev)}` : "");
+      return `<li><button class="soon-item" ${ev.primary ? `data-id="${ev.primary}"` : ""}>
+        <span class="soon-when">${when}</span><span class="chip">${ev.country}</span>
+        <span class="soon-name">${esc(ev.name)}${ev.period ? `<small>${esc(ev.period)}</small>` : ""}</span></button></li>`;
+    }).join("")}</ol></section>`;
+}
 $("#detail").addEventListener("click", e => { if (e.target.id === "detail") e.target.close(); });
+
+fetch(`data/calendar.json?v=${Date.now()}`)
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(c => { calendar = c; renderSoon(); if (view === "calendar") renderCalendar(); })
+  .catch(e => { calError = e; if (view === "calendar") renderCalendar(); });
 
 fetch(`data/latest.json?v=${Date.now()}`)
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-  .then(render)
+  .then(d => { render(d); route(); })
   .catch(err => {
     $("#app").innerHTML = `<div class="status"><strong>The data file didn’t load (${esc(err.message)}).</strong>
       Open this page from its GitHub Pages address rather than as a file on your computer, and check that data/latest.json exists in the repository.</div>`;

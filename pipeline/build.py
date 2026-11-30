@@ -11,6 +11,8 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from statistics import mean
+
 import yaml
 
 import sources
@@ -82,7 +84,19 @@ def build(cfg, fetch=fetch_raw):
         if not pts:
             continue
         dec = ind.get("decimals", 1)
-        signal = T.compute_signal(pts, ind.get("signal"))
+        rule = ind.get("signal")
+        signal = T.compute_signal(pts, rule, display)
+        rule_text = T.describe_rule(rule, ind["freq"])
+        if rule and rule["type"] == "real":
+            d = display.get(rule["deflator"])
+            gap = T.real_gap(pts, d)
+            if gap is not None:
+                infl = T.value_at_or_before(d, pts[-1][0])[1]
+                rule_text += (f" Right now: {pts[-1][1]:.1f}% minus {infl:.1f}% inflation = "
+                              f"{gap:+.1f} points.")
+        if rule and rule.get("smooth"):
+            n = rule["smooth"]
+            rule_text += f" Current {n}-period average: {mean(v for _, v in pts[-n:]):+.2f}."
         meta = metas.get(ind["id"], {})
         cards.append({
             "id": ind["id"], "country": ind["country"], "category": ind["category"],
@@ -91,14 +105,12 @@ def build(cfg, fetch=fetch_raw):
             "source": ind["source"], "source_url": meta.get("url"),
             "source_title": meta.get("title"), "last_updated": meta.get("last_updated"),
             "decimals": dec, "note": meta.get("note"),
-            "signal_rule": T.describe_rule(ind.get("signal"), ind["freq"]),
+            "signal_rule": rule_text,
             **T.summarize(pts, ind["freq"], dec),
         })
-        by_country.setdefault(ind["country"], []).append(signal)
+        by_country.setdefault(ind["country"], []).append((ind["category"], signal))
 
-    health = {c: {"score": T.health_score(s),
-                  "green": s.count("green"), "amber": s.count("amber"), "red": s.count("red")}
-              for c, s in by_country.items()}
+    health = {c: T.themed_health(pairs) for c, pairs in by_country.items()}
 
     series_out = {i: [[d, round(v, 4)] for d, v in pts] for i, pts in display.items()}
     latest = {"health": health, "cards": cards, "errors": errors, "unmapped": skipped}

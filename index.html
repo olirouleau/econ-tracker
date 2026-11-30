@@ -60,6 +60,7 @@ h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0; 
 .group { display: flex; flex-direction: column; gap: 6px; }
 .group-cells { display: flex; gap: 4px; }
 .group-label { font-size: 0.75rem; color: var(--muted); }
+.theme-score { color: var(--ink); font-weight: 600; margin-left: 2px; }
 .cell { width: 34px; height: 44px; border: 0; border-radius: 4px; cursor: pointer; padding: 0;
   background: var(--none); }
 .cell.good { background: var(--good); } .cell.watch { background: var(--watch); } .cell.stress { background: var(--stress); }
@@ -267,7 +268,7 @@ dialog::backdrop { background: rgba(10, 16, 22, 0.55); }
   <main id="app"><div class="status">Loading the latest prints…</div></main>
   <section id="calview" hidden aria-label="Release calendar"></section>
   <footer>
-    <p>Health score: the share of an economy’s indicators in good shape, counting green as 1, amber as ½ and red as 0. Indicators without a rule are shown for context only.</p>
+    <p>Health score: each theme (growth, labour, inflation, consumer, and policy and markets) is scored out of 100 from its indicators, counting green as 1, amber as ½ and red as 0. The country score is the average of its themes, so no single theme can dominate. Indicators without a rule are shown for context only.</p>
     <p>Release times come from each agency’s published schedule and can change. Consensus forecasts aren’t included: they come from paid data vendors.</p>
     <p>Sources: <a href="https://fred.stlouisfed.org/">FRED, Federal Reserve Bank of St. Louis</a>, <a href="https://www150.statcan.gc.ca/">Statistics Canada</a> and the <a href="https://www.bankofcanada.ca/valet/docs">Bank of Canada</a>. Data refreshes automatically after each weekday release window.</p>
   </footer>
@@ -333,13 +334,14 @@ function rowHTML(c) {
 }
 
 function stripHTML(code, name, health) {
+  const themeScores = (health && health.themes) || {};
   const groups = THEMES.map(t => {
     const items = cards.filter(c => c.country === code && c.category === t && c.signal);
     if (!items.length) return "";
     return `<div class="group"><div class="group-cells">${items.map(c =>
       `<button class="cell ${SIGNAL_CLASS[c.signal]}" data-id="${c.id}" title="${esc(c.name)}: ${SIGNAL_WORD[c.signal]}"
         aria-label="${esc(c.name)}: ${SIGNAL_WORD[c.signal]}"></button>`).join("")}</div>
-      <span class="group-label">${t}</span></div>`;
+      <span class="group-label">${t}${themeScores[t] !== undefined ? ` <b class="theme-score" title="${t} score out of 100">${themeScores[t]}</b>` : ""}</span></div>`;
   }).join("");
   const h = health || {};
   return `<div class="strip">

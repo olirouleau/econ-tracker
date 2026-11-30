@@ -1,5 +1,6 @@
 """Turn raw source series into display series, derived indicators and signals."""
 from datetime import date
+import math
 from statistics import mean
 
 PERIODS_PER_YEAR = {"M": 12, "Q": 4, "W": 52, "D": 260}
@@ -91,32 +92,60 @@ def derive(formula, inputs):
 PERIOD_WORD = {"M": "months", "Q": "quarters", "W": "weeks", "D": "days"}
 
 
+def _fmt(x):
+    return f"{x:g}"
+
+
+def _range_text(lo, hi):
+    if math.isinf(lo) and math.isinf(hi):
+        return "at any level"
+    if math.isinf(lo):
+        return f"below {_fmt(hi)}"
+    if math.isinf(hi):
+        return f"above {_fmt(lo)}"
+    return f"between {_fmt(lo)} and {_fmt(hi)}"
+
+
 def describe_rule(rule, freq):
     """Plain-language explanation of a signal rule, shown in the dashboard."""
     if not rule:
         return "No health rule: shown for context."
     k = rule["type"]
+    w = PERIOD_WORD.get(freq, "periods")
+    prefix = f"Judged on the average of the last {rule['smooth']} {w}. " if rule.get("smooth") else ""
     if k == "target":
-        return (f"Green within {rule['green']} points of the {rule['target']}% target, "
-                f"amber within {rule['amber']}, red beyond that.")
+        return prefix + (f"Green within {_fmt(rule['green'])} points of the {_fmt(rule['target'])}% target, "
+                         f"amber within {_fmt(rule['amber'])}, red beyond that.")
     if k == "range":
-        (g0, g1), (a0, a1) = rule["green"], rule["amber"]
-        g = f"below {g1}" if g0 <= -10 else f"above {g0}" if g1 >= 10 else f"between {g0} and {g1}"
-        a = f"below {a1}" if a0 <= -10 else f"above {a0}" if a1 >= 10 else f"between {a0} and {a1}"
-        return f"Green {g}, amber {a}, red otherwise."
+        return prefix + (f"Green {_range_text(*rule['green'])}, amber {_range_text(*rule['amber'])}, "
+                         f"red otherwise.")
     if k == "trend":
-        w = PERIOD_WORD.get(freq, "periods")
         better = "rising" if rule["good"] == "up" else "falling"
         return (f"Compares the average of the last {rule.get('short', 3)} {w} with the "
                 f"{rule.get('long', 12)} before. Green when {better}, amber when roughly flat "
-                f"(within {rule.get('tol', 0)}), red when moving the wrong way.")
+                f"(within {_fmt(rule.get('tol', 0))}), red when moving the wrong way.")
+    if k == "real":
+        return (f"Judged after inflation: growth minus CPI inflation. Green when that real gain is above "
+                f"{_fmt(rule['green'])} points, amber down to {_fmt(rule['amber'])}, red below.")
     return ""
-def compute_signal(points, rule):
-    """Return 'green' | 'amber' | 'red' | None."""
+
+
+def real_gap(points, deflator):
+    """Latest value minus the deflator's value for the same period (or the latest before it)."""
+    if not points or not deflator:
+        return None
+    hit = value_at_or_before(deflator, points[-1][0])
+    return None if hit is None else points[-1][1] - hit[1]
+
+
+def compute_signal(points, rule, others=None):
+    """Return 'green' | 'amber' | 'red' | None.
+    others: {indicator id: display points}, needed by 'real' rules (the deflator)."""
     if not rule or not points:
         return None
-    v = points[-1][1]
     kind = rule["type"]
+    n = rule.get("smooth")
+    v = mean(x for _, x in points[-n:]) if n else points[-1][1]
     if kind == "target":
         gap = abs(v - rule["target"])
         return "green" if gap <= rule["green"] else "amber" if gap <= rule["amber"] else "red"
@@ -136,6 +165,11 @@ def compute_signal(points, rule):
             return "amber"
         improving = delta > 0 if rule["good"] == "up" else delta < 0
         return "green" if improving else "red"
+    if kind == "real":
+        real = real_gap(points, (others or {}).get(rule["deflator"]))
+        if real is None:
+            return None
+        return "green" if real > rule["green"] else "amber" if real >= rule["amber"] else "red"
     raise ValueError(f"Unknown signal type: {kind}")
 
 
@@ -145,6 +179,20 @@ SIGNAL_SCORE = {"green": 1.0, "amber": 0.5, "red": 0.0}
 def health_score(signals):
     scored = [SIGNAL_SCORE[s] for s in signals if s in SIGNAL_SCORE]
     return round(100 * mean(scored)) if scored else None
+
+
+def themed_health(pairs):
+    """pairs: [(theme, signal)]. Each theme is scored on its own, then themes count equally,
+    so a theme with many indicators (e.g. inflation) can't outweigh the others."""
+    themes = {}
+    for theme, sig in pairs:
+        if sig in SIGNAL_SCORE:
+            themes.setdefault(theme, []).append(SIGNAL_SCORE[sig])
+    theme_scores = {t: round(100 * mean(v)) for t, v in themes.items()}
+    sigs = [s for _, s in pairs]
+    return {"score": round(mean(theme_scores.values())) if theme_scores else None,
+            "themes": theme_scores,
+            "green": sigs.count("green"), "amber": sigs.count("amber"), "red": sigs.count("red")}
 
 
 # ------------------------------ card summary -------------------------------

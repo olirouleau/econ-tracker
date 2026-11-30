@@ -259,15 +259,15 @@ us_ppi:
       items:
         - {id: us_ppi_goods, name: Goods, source: fred, series: PPIFDG}
         - {id: us_ppi_services, name: Services, source: fred, series: PPIFDS}
-        - {id: us_ppi_foods, name: Foods, source: fred, series: WPSFD4111}
-        - {id: us_ppi_energy, name: Energy, source: fred, series: WPSFD4112}
-        - {id: us_ppi_core, name: Excluding foods and energy, source: fred, series: PPICOR}
-        - {id: us_ppi_core_trade, name: "Excluding foods, energy and trade services", source: fred, series: PPIFES}
+        - {id: us_ppi_foods, name: Foods, source: fred, series: WPSFD411}
+        - {id: us_ppi_energy, name: Energy, source: fred, series: WPSFD412}
+        - {id: us_ppi_core, name: Excluding foods and energy, source: fred, series: WPSFD49104}
+        - {id: us_ppi_core_trade, name: "Excluding foods, energy and trade services", source: fred, series: WPSFD49116}
     - name: Earlier in the supply chain
       items:
         - {id: us_ppi_processed, name: Processed goods for intermediate demand, source: fred, series: WPSID61}
         - {id: us_ppi_unprocessed, name: Unprocessed goods for intermediate demand, source: fred, series: WPSID62}
-        - {id: us_ppi_int_services, name: Services for intermediate demand, source: fred, series: PPIIDS}
+        - {id: us_ppi_int_services, name: Services for intermediate demand, source: fred, series: WPSID63}
 
 ca_ippi:
   title: What's driving Canadian producer prices

@@ -5,6 +5,7 @@ In GitHub Actions the table also appears on the run's summary page.
 """
 import os
 
+import sources
 from build import load_config, fetch_raw
 
 rows = ["| Indicator | Source | ID | Source's title | Latest | Value | Flag |",
@@ -23,7 +24,7 @@ for ind in cfg["indicators"]:
         rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | "
                     f"{(meta.get('title') or '?').replace('|', '/')} | {last[0]} | {last[1]} | {flag} |")
     except Exception as e:
-        rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | ERROR: {str(e)[:120]} | | | FIX |")
+        rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | ERROR: {sources._redact(e)[:120]} | | | FIX |")
 
 # Breakdown components (config/breakdowns.yaml)
 try:
@@ -37,9 +38,9 @@ try:
                 rows.append(f"| {c['name']} ({key}) | {c['source']} | {c['series']} | "
                             f"{(meta.get('title') or '?').replace('|', '/')} | {last[0]} | {last[1]} | |")
             except Exception as e:
-                rows.append(f"| {c['name']} ({key}) | {c['source']} | {c['series']} | ERROR: {str(e)[:120]} | | | FIX |")
+                rows.append(f"| {c['name']} ({key}) | {c['source']} | {c['series']} | ERROR: {sources._redact(e)[:120]} | | | FIX |")
 except Exception as e:
-    rows.append(f"| breakdowns | | | ERROR: {str(e)[:120]} | | | FIX |")
+    rows.append(f"| breakdowns | | | ERROR: {sources._redact(e)[:120]} | | | FIX |")
 
 table = "\n".join(rows)
 print(table)

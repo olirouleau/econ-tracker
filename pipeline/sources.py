@@ -26,6 +26,31 @@ TIMEOUT = 45
 
 
 # ------------------------------- FRED --------------------------------------
+def _redact(text):
+    """Never let the API key appear in an error message (they end up in logs and data files)."""
+    import re
+    key = os.environ.get("FRED_API_KEY")
+    text = re.sub(r"api_key=[^&\s'\"]+", "api_key=***", str(text))
+    return text.replace(key, "***") if key else text
+
+
+def _fred_get(endpoint, params):
+    """GET a FRED endpoint; errors carry FRED's own message but never the URL or key."""
+    params = dict(params, api_key=_fred_key(), file_type="json")
+    try:
+        r = _session.get(FRED_BASE + endpoint, params=params, timeout=TIMEOUT)
+    except Exception as e:
+        raise RuntimeError(f"FRED {endpoint}: request failed ({_redact(type(e).__name__)})") from None
+    if r.status_code != 200:
+        try:
+            msg = r.json().get("error_message", "")
+        except Exception:
+            msg = ""
+        raise RuntimeError(_redact(f"FRED {endpoint} for {params.get('series_id') or params.get('release_id')}: "
+                                   f"HTTP {r.status_code} {msg}".strip()))
+    return r.json()
+
+
 def _fred_key():
     key = os.environ.get("FRED_API_KEY")
     if not key:
@@ -34,11 +59,8 @@ def _fred_key():
 
 
 def fred_series(series_id, start_date):
-    params = {"series_id": series_id, "api_key": _fred_key(), "file_type": "json",
-              "observation_start": start_date}
-    r = _session.get(FRED_BASE + "series/observations", params=params, timeout=TIMEOUT)
-    r.raise_for_status()
-    points = [(o["date"], float(o["value"])) for o in r.json()["observations"]
+    j = _fred_get("series/observations", {"series_id": series_id, "observation_start": start_date})
+    points = [(o["date"], float(o["value"])) for o in j["observations"]
               if o["value"] not in (".", "")]
     meta = fred_info(series_id)
     meta["url"] = f"https://fred.stlouisfed.org/series/{series_id}"
@@ -46,31 +68,23 @@ def fred_series(series_id, start_date):
 
 
 def fred_info(series_id):
-    params = {"series_id": series_id, "api_key": _fred_key(), "file_type": "json"}
-    r = _session.get(FRED_BASE + "series", params=params, timeout=TIMEOUT)
-    r.raise_for_status()
-    s = r.json()["seriess"][0]
+    s = _fred_get("series", {"series_id": series_id})["seriess"][0]
     return {"title": s.get("title"), "source_units": s.get("units"),
             "frequency": s.get("frequency"), "last_updated": s.get("last_updated")}
 
 
 def fred_series_release(series_id):
     """The FRED release (e.g. 'Consumer Price Index') a series is published in."""
-    params = {"series_id": series_id, "api_key": _fred_key(), "file_type": "json"}
-    r = _session.get(FRED_BASE + "series/release", params=params, timeout=TIMEOUT)
-    r.raise_for_status()
-    rel = r.json()["releases"][0]
+    rel = _fred_get("series/release", {"series_id": series_id})["releases"][0]
     return {"id": rel["id"], "name": rel["name"], "link": rel.get("link")}
 
 
 def fred_release_dates(release_id, start, end):
     """Past and scheduled release dates between start and end (ISO dates)."""
-    params = {"release_id": release_id, "api_key": _fred_key(), "file_type": "json",
-              "realtime_start": start, "realtime_end": end, "sort_order": "asc",
-              "include_release_dates_with_no_data": "true", "limit": 1000}
-    r = _session.get(FRED_BASE + "release/dates", params=params, timeout=TIMEOUT)
-    r.raise_for_status()
-    return sorted({d["date"] for d in r.json().get("release_dates", [])})
+    j = _fred_get("release/dates", {"release_id": release_id, "realtime_start": start, "realtime_end": end,
+                                    "sort_order": "asc", "include_release_dates_with_no_data": "true",
+                                    "limit": 1000})
+    return sorted({d["date"] for d in j.get("release_dates", [])})
 
 
 # ----------------------------- Statistics Canada ---------------------------

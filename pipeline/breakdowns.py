@@ -17,6 +17,7 @@ from pathlib import Path
 
 import yaml
 
+import sources
 import transforms as T
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,8 +109,8 @@ def build_one(key, spec, fetch, years):
             try:
                 raw, _ = fetch(ind, years)
             except Exception as e:
-                errors.append({"id": c["id"], "error": str(e)[:200]})
-                print(f"  FAIL breakdown {c['id']}: {e}")
+                errors.append({"id": c["id"], "error": sources._redact(e)[:200]})
+                print(f"  FAIL breakdown {c['id']}: {sources._redact(e)}")
                 continue
             if metric in ("change", "level", "contrib", "growth"):
                 if metric == "growth":

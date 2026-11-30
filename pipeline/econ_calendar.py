@@ -313,7 +313,7 @@ def build(cfg, latest, series, today=None):
             events += build_events(g, dates, cards, series, today)
             print(f"  calendar: {g['name']:<28} {len(dates)} dates")
         except Exception as e:
-            errors.append({"source": g["name"], "error": str(e)[:200]})
+            errors.append({"source": g["name"], "error": sources._redact(e)[:200]})
     try:
         events += canada_events(cards, series, today, errors)
     except Exception as e:

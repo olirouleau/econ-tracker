@@ -61,8 +61,8 @@ def build(cfg, fetch=fetch_raw):
             metas[ind["id"]] = meta
             print(f"  ok   {ind['id']:<16} {len(raw)} obs, latest {raw[-1][0] if raw else '-'}")
         except Exception as e:  # one bad series must not kill the run
-            errors.append({"id": ind["id"], "error": str(e)[:300]})
-            print(f"  FAIL {ind['id']:<16} {e}")
+            errors.append({"id": ind["id"], "error": sources._redact(e)[:300]})
+            print(f"  FAIL {ind['id']:<16} {sources._redact(e)}")
 
     # 2) derived series
     for ind in cfg["indicators"]:

@@ -259,9 +259,9 @@ us_ppi:
       items:
         - {id: us_ppi_goods, name: Goods, source: fred, series: PPIFDG}
         - {id: us_ppi_services, name: Services, source: fred, series: PPIFDS}
-        - {id: us_ppi_foods, name: Foods, source: fred, series: WPSFD411}
-        - {id: us_ppi_energy, name: Energy, source: fred, series: WPSFD412}
-        - {id: us_ppi_core, name: Excluding foods and energy, source: fred, series: WPSFD49104}
+        - {id: us_ppi_foods, name: Foods, source: fred, series: WPSFD411, search: "producer price index final demand foods"}
+        - {id: us_ppi_energy, name: Energy, source: fred, series: WPSFD412, search: "producer price index final demand energy"}
+        - {id: us_ppi_core, name: Excluding foods and energy, source: fred, series: PPICOR}
         - {id: us_ppi_core_trade, name: "Excluding foods, energy and trade services", source: fred, series: WPSFD49116}
     - name: Earlier in the supply chain
       items:

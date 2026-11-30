@@ -67,6 +67,14 @@ def fred_series(series_id, start_date):
     return points, meta
 
 
+def fred_search(text, limit=5):
+    """Search FRED for series matching `text` (most popular first)."""
+    j = _fred_get("series/search", {"search_text": text, "limit": limit,
+                                    "order_by": "popularity", "sort_order": "desc"})
+    return [{"id": s["id"], "title": s["title"], "sa": s.get("seasonal_adjustment_short"),
+             "freq": s.get("frequency_short"), "end": s.get("observation_end")} for s in j.get("seriess", [])]
+
+
 def fred_info(series_id):
     s = _fred_get("series", {"series_id": series_id})["seriess"][0]
     return {"title": s.get("title"), "source_units": s.get("units"),

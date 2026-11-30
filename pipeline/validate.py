@@ -8,6 +8,18 @@ import os
 import sources
 from build import load_config, fetch_raw
 
+def suggestions(item):
+    """For a FRED series that failed, list likely replacements from a FRED search."""
+    if item.get("source") != "fred":
+        return []
+    try:
+        hits = sources.fred_search(item.get("search") or item["name"])
+    except Exception as e:
+        return [f"| ↳ search failed | | | {sources._redact(e)[:100]} | | | |"]
+    return [f"| ↳ suggestion | fred | {h['id']} | {h['title'].replace('|', '/')} ({h['sa']}, {h['freq']}) | {h['end']} | | |"
+            for h in hits] or ["| ↳ no suggestions | | | | | | |"]
+
+
 rows = ["| Indicator | Source | ID | Source's title | Latest | Value | Flag |",
         "|---|---|---|---|---|---|---|"]
 cfg = load_config()
@@ -25,6 +37,7 @@ for ind in cfg["indicators"]:
                     f"{(meta.get('title') or '?').replace('|', '/')} | {last[0]} | {last[1]} | {flag} |")
     except Exception as e:
         rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | ERROR: {sources._redact(e)[:120]} | | | FIX |")
+        rows += suggestions(ind)
 
 # Breakdown components (config/breakdowns.yaml)
 try:
@@ -39,6 +52,7 @@ try:
                             f"{(meta.get('title') or '?').replace('|', '/')} | {last[0]} | {last[1]} | |")
             except Exception as e:
                 rows.append(f"| {c['name']} ({key}) | {c['source']} | {c['series']} | ERROR: {sources._redact(e)[:120]} | | | FIX |")
+                rows += suggestions(c)
 except Exception as e:
     rows.append(f"| breakdowns | | | ERROR: {sources._redact(e)[:120]} | | | FIX |")
 

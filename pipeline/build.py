@@ -23,6 +23,10 @@ CONFIG = ROOT / "config" / "indicators.yaml"
 DATA = ROOT / "data"
 
 
+KNOWN_FIELDS = {"id", "subcategory", "cycle", "country", "name", "source", "series", "freq", "transform", "units",
+                "decimals", "release", "signal", "formula", "inputs", "table", "verify", "scale", "search"}
+
+
 def load_taxonomy():
     with open(ROOT / "config" / "taxonomy.yaml") as f:
         return yaml.safe_load(f)
@@ -54,6 +58,9 @@ def load_config():
             if ind["id"] in seen:
                 raise ValueError(f"{path.name}: duplicate indicator id {ind['id']}")
             seen.add(ind["id"])
+            stray = set(ind) - KNOWN_FIELDS
+            if stray:   # usually an unquoted comma in a name, which YAML splits into a new key
+                print(f"  warning: {ind['id']} has unexpected fields {sorted(stray)}; check for an unquoted comma")
             if ind.get("subcategory") not in subs:
                 print(f"  warning: {ind['id']} has unknown subcategory {ind.get('subcategory')!r} for pillar {pid}")
             if ind.get("cycle") and ind["cycle"] not in roles:
@@ -90,6 +97,8 @@ def build(cfg, fetch=fetch_raw):
             continue
         try:
             raw, meta = fetch(ind, years)
+            if ind.get("scale"):   # unit conversion only, e.g. 0.001 turns $ millions into $ billions
+                raw = [(d, v * ind["scale"]) for d, v in raw]
             estimated = set()
             display[ind["id"]] = T.apply_transform(raw, ind.get("transform"), ind["freq"], estimated)
             if estimated:

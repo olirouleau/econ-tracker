@@ -56,7 +56,10 @@ function fmtNum(v, dec, withSign) {
 /* ---------- one formatting system for every number (see section 5 of the spec) ---------- */
 function kind(c) {
   if (/_curve$/.test(c.id)) return "curve";
-  if (c.freq === "D" && c.units === "%") return "rate";
+  if (c.units === "pp" && (c.freq === "D" || c.freq === "W")) return "curve";   // market spreads: shown in bp
+  if ((c.freq === "D" || c.freq === "W") && c.units === "%") return "rate";
+  if (/^\$(bn|tn)/.test(c.units)) return "money";
+  if (/^\$\//.test(c.units)) return "price";
   if (c.units === "claims") return "claims";
   if (/^k/.test(c.units)) return /m\/m/.test(c.units) ? "kchg" : "klevel";
   if (/m\/m|q\/q/.test(c.units)) return "growth";
@@ -70,13 +73,15 @@ function fmtVal(c, v = c.value) {
   const d = c.decimals ?? 1;
   switch (kind(c)) {
     case "rate": return fmtNum(v, 2) + "%";
-    case "curve": return fmtNum(v * 100, 0, true) + " bp";
+    case "curve": return fmtNum(v * 100, 0, /curve|5s30s/.test(c.id)) + " bp";   // only curves can invert, so only they get a sign
     case "claims": return fmtNum(v / 1000, 0) + "k";
     case "kchg": return fmtNum(v, d, true) + "k";
     case "klevel": return fmtNum(v, d) + "k";
     case "growth": return fmtNum(v, d, true) + "%";
     case "yoy": case "pct": return fmtNum(v, d) + "%";
     case "pp": return fmtNum(v, d) + " pp";
+    case "money": return (v < 0 ? "−" : "") + "$" + fmtNum(Math.abs(v), d) + c.units.slice(1, 3);
+    case "price": return "$" + fmtNum(v, d);
     default: return fmtNum(v, d);
   }
 }
@@ -88,6 +93,8 @@ function fmtChg(c, x = c.change) {
     case "claims": return fmtNum(x / 1000, 0, true) + "k";
     case "kchg": case "klevel": return fmtNum(x, d, true) + "k";
     case "growth": case "yoy": case "pct": case "pp": return fmtNum(x, Math.max(d, 1), true) + " pp";
+    case "money": return (x > 0 ? "+" : x < 0 ? "−" : "") + "$" + fmtNum(Math.abs(x), d) + c.units.slice(1, 3);
+    case "price": return (x > 0 ? "+" : x < 0 ? "−" : "") + "$" + fmtNum(Math.abs(x), d);
     default: return fmtNum(x, d, true);
   }
 }
@@ -101,7 +108,9 @@ function unitTag(c) {
     case "yoy": return "y/y";
     case "pct": return "rate";
     case "pp": return "";
-    default: return c.units;
+    case "money": return c.units.slice(3).trim();          // e.g. "SAAR"
+    case "price": return "per " + c.units.slice(2);         // e.g. "per bbl"
+    default: return c.units === "CAD per USD" ? "CAD per USD" : c.units;
   }
 }
 // Chart scale so axes match the formatting above (curve in bp, claims in thousands).

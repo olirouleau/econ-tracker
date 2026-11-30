@@ -33,9 +33,14 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    # Totals, "excluding ..." aggregates, and two-digit product groups like [P61] or [M11]
-    ("CA IPPI product groups", "18-10-0266-01", [], {"regex": r"(^Total|excluding|\[[A-Z]+\d{2}\]$)"}),
-    ("CA RMPI product groups", "18-10-0268-01", [], {"regex": r"(^Total|excluding|\[[A-Z]+\d{2}\]$)"}),
+    # Bank of Canada Valet catalogue: (label, "boc", keywords that must all appear, {})
+    ("CA CORRA", "boc", ["corra"], {}),
+    ("CA 3-month treasury bill", "boc", ["treasury bill", "3"], {}),
+    ("CA effective exchange rate (CEER)", "boc", ["effective exchange rate"], {}),
+    ("CA commodity price index (BCPI)", "boc", ["commodity price index"], {}),
+    ("CA Bank of Canada total assets", "boc", ["total assets"], {}),
+    ("CA 5-year conventional mortgage rate", "boc", ["mortgage", "5"], {}),
+    ("CA prime rate", "boc", ["prime"], {}),
 ]
 
 
@@ -83,7 +88,48 @@ def search(table, keywords, geo="Canada", exact=None, regex=None):
     return dims, latest, examples
 
 
+BOC_LIST = "https://www.bankofcanada.ca/valet/lists/series/json"
+_boc_catalogue = None
+
+
+def boc_search(label, keywords, limit=25):
+    """Search the Bank of Canada Valet series catalogue by name, label and description."""
+    global _boc_catalogue
+    lines = [f"### {label} — Bank of Canada Valet", f"Keywords: {', '.join(keywords)}", ""]
+    try:
+        if _boc_catalogue is None:
+            r = requests.get(BOC_LIST, timeout=60, headers={"User-Agent": "econ-tracker/1.0"})
+            r.raise_for_status()
+            _boc_catalogue = r.json().get("series", {})
+        hits = []
+        for name, info in _boc_catalogue.items():
+            text = f"{name} {info.get('label', '')} {info.get('description', '')}".lower()
+            if all(k.lower() in text for k in keywords):
+                hits.append((name, info))
+        if not hits:
+            return "\n".join(lines + ["No match.", ""])
+        lines += ["| Series | Label | Description | Latest | Value |", "|---|---|---|---|---|"]
+        for name, info in sorted(hits)[:limit]:
+            latest, value = "", ""
+            try:   # latest observation shows whether the series is still published
+                o = requests.get(f"https://www.bankofcanada.ca/valet/observations/{name}/json",
+                                 params={"recent": 1}, timeout=30).json().get("observations", [])
+                if o:
+                    latest, value = o[-1].get("d", ""), (o[-1].get(name) or {}).get("v", "")
+            except Exception:
+                pass
+            desc = (info.get("description") or "").replace("|", "/")[:140]
+            lines.append(f"| {name} | {(info.get('label') or '').replace('|', '/')} | {desc} | {latest} | {value} |")
+        if len(hits) > limit:
+            lines.append(f"... {len(hits) - limit} more not shown")
+    except Exception as e:
+        lines.append(f"ERROR: {str(e)[:200]}")
+    return "\n".join(lines + [""])
+
+
 def run(label, table, keywords, options=None):
+    if table == "boc":
+        return boc_search(label, keywords)
     options = options or {}
     lines = [f"### {label} — table {table}", f"Keywords: {', '.join(keywords) or '(exact names)'}", ""]
     try:

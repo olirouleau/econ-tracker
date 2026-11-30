@@ -33,8 +33,9 @@ for ind in cfg["indicators"]:
         raw, meta = fetch_raw(ind, 2)
         last = raw[-1] if raw else ("-", "-")
         flag = "check" if ind.get("verify") else ""
+        units = f" [{meta['source_units']}]" if meta.get("source_units") else ""
         rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | "
-                    f"{(meta.get('title') or '?').replace('|', '/')} | {last[0]} | {last[1]} | {flag} |")
+                    f"{(meta.get('title') or '?').replace('|', '/')}{units} | {last[0]} | {last[1]} | {flag} |")
     except Exception as e:
         rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | ERROR: {sources._redact(e)[:120]} | | | FIX |")
         rows += suggestions(ind)

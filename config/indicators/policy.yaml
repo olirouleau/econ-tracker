@@ -9,3 +9,29 @@ indicators:
   - {id: us_policy, subcategory: monetary, cycle: lagging, country: US, name: Fed funds target (upper), source: fred, series: DFEDTARU, freq: D, transform: level, units: "%", decimals: 2, release: FOMC rate decision}
   # Canada
   - {id: ca_policy, subcategory: monetary, cycle: lagging, country: CA, name: BoC overnight rate target, source: boc, series: V39079, freq: D, transform: level, units: "%", decimals: 2, release: BoC rate decision}
+
+  # ---------------------------------------------------------------- Phase 9a
+  # United States: monetary policy
+  - {id: us_policy_lower, subcategory: monetary, country: US, name: Fed funds target (lower), source: fred, series: DFEDTARL, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_effr, subcategory: monetary, country: US, name: Effective fed funds rate, source: fred, series: EFFR, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_iorb, subcategory: monetary, country: US, name: Interest on reserve balances, source: fred, series: IORB, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_rrp_rate, subcategory: monetary, country: US, name: ON RRP award rate, source: fred, series: RRPONTSYAWARD, freq: D, transform: level, units: "%", decimals: 2}
+  # United States: balance sheet (H.4.1, $ millions -> $ billions)
+  - {id: us_fed_assets, subcategory: balance_sheets, country: US, name: Fed total assets, source: fred, series: WALCL, freq: W, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: us_fed_ust, subcategory: balance_sheets, country: US, name: Fed Treasury holdings, source: fred, series: WSHOTSL, freq: W, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: us_fed_mbs, subcategory: balance_sheets, country: US, name: Fed MBS holdings, source: fred, series: WSHOMCB, freq: W, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  # United States: transmission
+  - {id: us_mortgage30, subcategory: transmission, country: US, name: 30-year mortgage rate, source: fred, series: MORTGAGE30US, freq: W, transform: level, units: "%", decimals: 2}
+  - {id: us_prime, subcategory: transmission, cycle: lagging, country: US, name: Prime rate, source: fred, series: DPRIME, freq: D, transform: level, units: "%", decimals: 2}
+  # United States: fiscal ($ millions -> $ billions / trillions)
+  - {id: us_deficit, subcategory: fiscal, country: US, name: "Federal surplus (+) / deficit (−), monthly", source: fred, series: MTSDS133FMS, freq: M, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: us_debt_gdp, subcategory: gov_debt, country: US, name: Federal debt to GDP, source: fred, series: GFDEGDQ188S, freq: Q, transform: level, units: "% of GDP", decimals: 1}
+  - {id: us_debt_public, subcategory: gov_debt, country: US, name: Federal debt held by the public, source: fred, series: FYGFDPUN, freq: Q, transform: level, scale: 0.000001, units: "$tn", decimals: 2}
+  - {id: us_interest_outlays, subcategory: gov_debt, country: US, name: Federal interest payments, source: fred, series: A091RC1Q027SBEA, freq: Q, transform: level, units: "$bn SAAR", decimals: 0}
+  - {id: us_fed_spending, subcategory: gov_spending, country: US, name: Federal expenditures, source: fred, series: FGEXPND, freq: Q, transform: level, units: "$bn SAAR", decimals: 0}
+  - {id: us_fed_receipts, subcategory: taxation, country: US, name: Federal current tax receipts, source: fred, series: W006RC1Q027SBEA, freq: Q, transform: level, units: "$bn SAAR", decimals: 0}
+  # Canada (series IDs come from the Bank of Canada lookup; null = not mapped yet)
+  - {id: ca_corra, subcategory: monetary, country: CA, name: CORRA, source: boc, series: null, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_boc_assets, subcategory: balance_sheets, country: CA, name: BoC total assets, source: boc, series: null, freq: W, transform: level, units: "$bn", decimals: 0}
+  - {id: ca_mortgage5, subcategory: transmission, country: CA, name: 5-year conventional mortgage rate, source: boc, series: null, freq: W, transform: level, units: "%", decimals: 2}
+  - {id: ca_prime, subcategory: transmission, cycle: lagging, country: CA, name: Prime rate, source: boc, series: null, freq: W, transform: level, units: "%", decimals: 2}

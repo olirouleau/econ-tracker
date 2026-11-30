@@ -25,3 +25,9 @@ indicators:
      signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
   - {id: ca_ippi, subcategory: producer, country: CA, name: Industrial product price index, source: statcan, series: 1230996007, table: 18-10-0266-01, freq: M, transform: yoy, units: "% y/y", release: IPPI/RMPI,
      signal: {type: target, target: 2.0, green: 1.0, amber: 2.5}}
+
+  # ---------------------------------------------------------------- Phase 9a: market-based expectations
+  - {id: us_be5, subcategory: expectations, country: US, name: 5-year breakeven inflation, source: fred, series: T5YIE, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_be10, subcategory: expectations, country: US, name: 10-year breakeven inflation, source: fred, series: T10YIE, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_5y5y, subcategory: expectations, country: US, name: 5y5y forward inflation expectation, source: fred, series: T5YIFR, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_breakeven, subcategory: expectations, country: CA, name: Breakeven inflation (long bond minus RRB), source: derived, formula: spread, inputs: [ca_long, ca_rrb], freq: D, units: "%", decimals: 2}

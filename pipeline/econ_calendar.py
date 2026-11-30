@@ -204,7 +204,7 @@ def us_groups(cfg):
     for ind in cfg["indicators"]:
         # Daily series (policy rate, yields) are updated every business day, so FRED's
         # release dates for them aren't events. FOMC meetings come from the Fed's calendar.
-        if ind["source"] != "fred" or not ind.get("series") or ind["freq"] == "D":
+        if ind["source"] != "fred" or not ind.get("series") or ind["freq"] == "D" or not ind.get("release"):
             continue
         try:
             rel = sources.fred_series_release(ind["series"])

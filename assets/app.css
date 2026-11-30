@@ -127,7 +127,7 @@ main.monitor, section.monitor { display: grid; grid-template-columns: minmax(0, 
 .csw { display: none; border: 1px solid var(--rule-strong); border-radius: 5px; overflow: hidden; }
 .csw button { border: 0; background: none; padding: 3px 10px; cursor: pointer; color: var(--muted); }
 .csw button[aria-pressed="true"] { background: var(--surface2); color: var(--ink); }
-.mgrid { --cols: minmax(0, 1fr) 46px 74px 68px 60px 92px 22px; }
+.mgrid { --cols: minmax(0, 1fr) 46px 78px 70px 72px 88px 22px; }
 .mhead, .mrow { display: grid; grid-template-columns: 1fr 1fr; }
 .mhead { position: sticky; top: var(--hdr); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--rule-strong); }
 .mhead .blk, .mrow .cell { display: grid; grid-template-columns: var(--cols); gap: 8px; align-items: center; padding: 0 14px 0 12px; }

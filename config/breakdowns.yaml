@@ -276,6 +276,36 @@ ca_ippi:
   source_note: Statistics Canada IPPI (table 18-10-0266-01) and RMPI (table 18-10-0268-01), not seasonally adjusted.
   groups:
     - name: Industrial products
-      items: []         # filled in after the vector lookup
+      items:
+        - {id: ca_ippi_energy, name: Energy and petroleum products, source: statcan, series: 1230996147, table: 18-10-0266-01}
+        - {id: ca_ippi_nonferrous, name: Primary non-ferrous metal products, source: statcan, series: 1230996171, table: 18-10-0266-01}
+        - {id: ca_ippi_ferrous, name: Primary ferrous metal products, source: statcan, series: 1230996163, table: 18-10-0266-01}
+        - {id: ca_ippi_fabmetal, name: Fabricated metal products and construction materials, source: statcan, series: 1230996189, table: 18-10-0266-01}
+        - {id: ca_ippi_lumber, name: Lumber and other wood products, source: statcan, series: 1230996119, table: 18-10-0266-01}
+        - {id: ca_ippi_pulp, name: Pulp and paper products, source: statcan, series: 1230996134, table: 18-10-0266-01}
+        - {id: ca_ippi_chemicals, name: Chemicals and chemical products, source: statcan, series: 1230996080, table: 18-10-0266-01}
+        - {id: ca_ippi_plastics, name: Plastic and rubber products, source: statcan, series: 1230996104, table: 18-10-0266-01}
+        - {id: ca_ippi_nonmetallic, name: "Cement, glass and other non-metallic minerals", source: statcan, series: 1230996307, table: 18-10-0266-01}
+        - {id: ca_ippi_meat, name: "Meat, fish and dairy products", source: statcan, series: 1230996008, table: 18-10-0266-01}
+        - {id: ca_ippi_food, name: "Fruit, vegetables, feed and other food", source: statcan, series: 1230996022, table: 18-10-0266-01}
+        - {id: ca_ippi_beverages, name: "Beverages (except juices)", source: statcan, series: 1230996048, table: 18-10-0266-01}
+        - {id: ca_ippi_tobacco, name: Tobacco products, source: statcan, series: 1230996055, table: 18-10-0266-01}
+        - {id: ca_ippi_cannabis, name: Cannabis products, source: statcan, series: 1230996059, table: 18-10-0266-01}
+        - {id: ca_ippi_textiles, name: Textile and leather products, source: statcan, series: 1230996063, table: 18-10-0266-01}
+        - {id: ca_ippi_clothing, name: "Clothing, footwear and accessories", source: statcan, series: 1230996072, table: 18-10-0266-01}
+        - {id: ca_ippi_vehicles, name: Motorized and recreational vehicles, source: statcan, series: 1230996203, table: 18-10-0266-01}
+        - {id: ca_ippi_machinery, name: Machinery and equipment, source: statcan, series: 1230996239, table: 18-10-0266-01}
+        - {id: ca_ippi_electrical, name: "Electrical, electronic and telecom products", source: statcan, series: 1230996270, table: 18-10-0266-01}
+        - {id: ca_ippi_furniture, name: Furniture and fixtures, source: statcan, series: 1230996298, table: 18-10-0266-01}
+        - {id: ca_ippi_packaging, name: Packaging materials and containers, source: statcan, series: 1230996319, table: 18-10-0266-01}
+        - {id: ca_ippi_misc, name: Miscellaneous products, source: statcan, series: 1230996331, table: 18-10-0266-01}
     - name: Raw materials
-      items: []
+      items:
+        - {id: ca_rmpi_total, name: "Total raw materials (RMPI)", source: statcan, series: 1230998135, table: 18-10-0268-01}
+        - {id: ca_rmpi_ex_energy, name: Raw materials excluding crude energy, source: statcan, series: 1230998148, table: 18-10-0268-01}
+        - {id: ca_rmpi_energy, name: Crude energy products, source: statcan, series: 1230998136, table: 18-10-0268-01}
+        - {id: ca_rmpi_metals, name: "Metal ores, concentrates and scrap", source: statcan, series: 1230998193, table: 18-10-0268-01}
+        - {id: ca_rmpi_crops, name: Crop products, source: statcan, series: 1230998149, table: 18-10-0268-01}
+        - {id: ca_rmpi_animals, name: Animals and animal products, source: statcan, series: 1230998165, table: 18-10-0268-01}
+        - {id: ca_rmpi_forestry, name: "Logs, pulpwood and other forestry products", source: statcan, series: 1230998186, table: 18-10-0268-01}
+        - {id: ca_rmpi_minerals, name: Non-metallic minerals, source: statcan, series: 1230998177, table: 18-10-0268-01}

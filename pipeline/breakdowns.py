@@ -6,6 +6,10 @@ Three kinds of breakdown (spec "metric"):
           its 3-month average and y/y % growth. Charted as monthly changes.
   level   each component's value (e.g. an unemployment rate), change vs prior month and
           vs a year earlier. Charted as the level.
+  contrib the series already are contributions in percentage points (e.g. BEA's
+          contributions to GDP growth): latest, previous, 4-period average. Charted as is.
+  growth  component levels: approximate contribution to the % change of `total`,
+          plus the component's own m/m and y/y growth. Charted as m/m %.
 """
 from datetime import date
 from statistics import mean
@@ -63,15 +67,43 @@ def _item_level(c, raw, dec):
     return item, [[d, round(v, 3)] for d, v in raw]
 
 
+def _item_contrib(c, raw, dec):
+    if len(raw) < 2:
+        return None, None
+    item = {"id": c["id"], "name": c["name"], "date": raw[-1][0], "value": _r(raw[-1][1], dec),
+            "prior": _r(raw[-2][1], dec), "avg4": _r(mean(v for _, v in raw[-4:]), dec)}
+    return item, [[d, round(v, 3)] for d, v in raw]
+
+
+def _item_growth(c, raw, dec, total):
+    """Contribution of a component to the total's % change: its level change / total's prior level."""
+    tot = dict(total)
+    mom = T.apply_transform(raw, "mom", "M")
+    yoy = T.apply_transform(raw, "yoy", "M")
+    if len(raw) < 2 or not mom:
+        return None, None
+    (d0, v0), (d1, v1) = raw[-2], raw[-1]
+    contrib = (v1 - v0) / tot[d0] * 100 if tot.get(d0) else None
+    item = {"id": c["id"], "name": c["name"], "date": d1, "contrib": _r(contrib, 3),
+            "mom": _r(mom[-1][1], 2), "yoy": _r(yoy[-1][1]) if yoy and yoy[-1][0] == d1 else None}
+    return item, [[d, round(v, 3)] for d, v in mom]
+
+
 def build_one(key, spec, fetch, years):
     groups, series, errors, notes = [], {}, [], set()
     metric, dec = spec.get("metric", "yoy"), spec.get("decimals", 1)
+    freq = spec.get("freq", "M")
+    total = None
+    if metric == "growth":
+        t = spec["total"]
+        total, _ = fetch({"id": f"{key}_total", "source": t["source"], "series": t["series"],
+                          "freq": freq, "table": t.get("table")}, years)
     for g in spec.get("groups", []):
         items = []
         for c in g.get("items") or []:
             if not c.get("series"):
                 continue
-            ind = {"id": c["id"], "source": c["source"], "series": c["series"], "freq": "M",
+            ind = {"id": c["id"], "source": c["source"], "series": c["series"], "freq": freq,
                    "table": c.get("table")}
             try:
                 raw, _ = fetch(ind, years)
@@ -79,8 +111,11 @@ def build_one(key, spec, fetch, years):
                 errors.append({"id": c["id"], "error": str(e)[:200]})
                 print(f"  FAIL breakdown {c['id']}: {e}")
                 continue
-            if metric in ("change", "level"):
-                item, hist = (_item_change if metric == "change" else _item_level)(c, raw, dec)
+            if metric in ("change", "level", "contrib", "growth"):
+                if metric == "growth":
+                    item, hist = _item_growth(c, raw, dec, total)
+                else:
+                    item, hist = {"change": _item_change, "level": _item_level, "contrib": _item_contrib}[metric](c, raw, dec)
                 if not item:
                     errors.append({"id": c["id"], "error": "not enough history"})
                     continue
@@ -114,7 +149,7 @@ def build_one(key, spec, fetch, years):
                 f"depend on it use an estimate from the neighbouring months.")
     latest = max(i["date"] for g in groups for i in g["items"])
     return {"key": key, "title": spec.get("title"), "show_on": spec.get("show_on", []),
-            "metric": metric, "units": spec.get("units"), "decimals": dec,
+            "metric": metric, "units": spec.get("units"), "decimals": dec, "freq": freq,
             "source_note": spec.get("source_note"), "mom": bool(spec.get("mom")),
             "date": latest, "note": note, "groups": groups, "series": series, "errors": errors}
 

@@ -10,6 +10,7 @@ Usage:
 """
 import csv
 import io
+import re
 import os
 import sys
 import zipfile
@@ -32,11 +33,8 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    ("CA employment by industry", "14-10-0355-01", ["estimate", "seasonally adjusted"], {}),
-    ("CA employment by province", "14-10-0287-01", ["total - gender", "15 years and over", "estimate", "seasonally adjusted"],
-     {"exact": ["Employment"], "geo": None}),
-    ("CA unemployment rate by province", "14-10-0287-01", ["total - gender", "15 years and over", "estimate", "seasonally adjusted"],
-     {"exact": ["Unemployment rate"], "geo": None}),
+    ("CA GDP by industry (sectors)", "36-10-0434-01", ["seasonally adjusted at annual rates", "chained (2017) dollars"],
+     {"regex": r"\[(T00[1-3]|\d{2}(-\d{2})?)\]$"}),
 ]
 
 
@@ -56,7 +54,7 @@ def download_table(table):
     return zipfile.ZipFile(io.BytesIO(z.content)), pid
 
 
-def search(table, keywords, geo="Canada", exact=None):
+def search(table, keywords, geo="Canada", exact=None, regex=None):
     zf, pid = download_table(table)
     name = next(n for n in zf.namelist() if n.startswith(pid) and "MetaData" not in n)
     latest, examples = {}, {}
@@ -68,6 +66,8 @@ def search(table, keywords, geo="Canada", exact=None):
                 continue
             desc = " / ".join(row[c] for c in dims)
             if exact is not None and not any(row[c] in exact for c in dims):
+                continue
+            if regex and not re.search(regex, desc):
                 continue
             if not geo:
                 desc = f"{row.get('GEO')} / {desc}"
@@ -87,7 +87,7 @@ def run(label, table, keywords, options=None):
     lines = [f"### {label} — table {table}", f"Keywords: {', '.join(keywords) or '(exact names)'}", ""]
     try:
         dims, found, examples = search(table, keywords, geo=options.get("geo", "Canada"),
-                                       exact=options.get("exact"))
+                                       exact=options.get("exact"), regex=options.get("regex"))
     except Exception as e:
         return "\n".join(lines + [f"ERROR: {str(e)[:200]}", ""])
     if not found:

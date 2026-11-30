@@ -179,3 +179,49 @@ ca_unrate_prov:
         - {id: ca_unrate_sk, name: Saskatchewan, source: statcan, series: 2064327, table: 14-10-0287-01}
         - {id: ca_unrate_ab, name: Alberta, source: statcan, series: 2064516, table: 14-10-0287-01}
         - {id: ca_unrate_bc, name: British Columbia, source: statcan, series: 2064705, table: 14-10-0287-01}
+
+# ------------------------------------------------------------------ GDP
+# metric: contrib -> the series already are contributions (percentage points), e.g. BEA's
+#                    "contributions to percent change in real GDP"; quarterly here.
+# metric: growth  -> component levels; shows each one's approximate contribution to the
+#                    total's % change (needs `total`), plus its own m/m and y/y growth.
+us_gdp_parts:
+  title: What drove US growth
+  show_on: [us_gdp]
+  metric: contrib
+  freq: Q
+  units: pp
+  decimals: 2
+  source_note: BEA contributions to percent change in real GDP (annual rate), via FRED. The main components add up to the headline growth rate.
+  groups:
+    - name: Main components
+      items:
+        - {id: us_gdp_pce, name: Consumer spending, source: fred, series: DPCERY2Q224SBEA}
+        - {id: us_gdp_inv, name: Private investment, source: fred, series: A006RY2Q224SBEA}
+        - {id: us_gdp_netx, name: Net exports, source: fred, series: A019RY2Q224SBEA}
+        - {id: us_gdp_gov, name: Government, source: fred, series: A822RY2Q224SBEA}
+    - name: Details
+      items:
+        - {id: us_gdp_goods, name: Consumer spending on goods, source: fred, series: DGDSRY2Q224SBEA}
+        - {id: us_gdp_services, name: Consumer spending on services, source: fred, series: DSERRY2Q224SBEA}
+        - {id: us_gdp_nonres, name: Business investment, source: fred, series: A008RY2Q224SBEA}
+        - {id: us_gdp_res, name: Residential investment, source: fred, series: A011RY2Q224SBEA}
+        - {id: us_gdp_inventories, name: Change in inventories, source: fred, series: A014RY2Q224SBEA}
+        - {id: us_gdp_exports, name: Exports, source: fred, series: A020RY2Q224SBEA}
+        - {id: us_gdp_imports, name: Imports, source: fred, series: A021RY2Q224SBEA}
+        - {id: us_gdp_federal, name: Federal government, source: fred, series: A823RY2Q224SBEA}
+        - {id: us_gdp_statelocal, name: State and local government, source: fred, series: A829RY2Q224SBEA}
+
+ca_gdp_industries:
+  title: What drove Canadian growth
+  show_on: [ca_gdp_m]
+  metric: growth
+  units: "%"
+  decimals: 2
+  total: {source: statcan, series: 65201210, table: 36-10-0434-01}
+  source_note: Statistics Canada table 36-10-0434-01, chained (2017) dollars, seasonally adjusted at annual rates. Contributions are approximate because chained dollars don't add up exactly.
+  groups:
+    - name: Sectors
+      items: []         # filled in after the vector lookup
+    - name: Industries
+      items: []

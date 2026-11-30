@@ -200,7 +200,7 @@ dialog::backdrop { background: rgba(10, 16, 22, 0.55); }
 .bd-group h5 { margin: 0 0 4px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
 .bd-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px 64px 92px; gap: 12px; align-items: center; width: 100%;
   text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 8px 6px; cursor: pointer; }
-.bd-row.mom { grid-template-columns: minmax(0, 1fr) 160px 64px 92px 64px; }
+.bd-row.mom { grid-template-columns: minmax(0, 1fr) 160px 72px 84px 72px; }
 .bd-row:hover { background: var(--hover); }
 .bd-row[aria-pressed="true"] { background: var(--hover); box-shadow: inset 3px 0 0 var(--focus); }
 .bd-head { cursor: default; font-size: 0.75rem; color: var(--muted); padding-top: 4px; padding-bottom: 4px; }
@@ -404,7 +404,9 @@ async function renderBreakdown(key, c, setCompare) {
   const box = $("#d-bd");
   if (!box) return;
   const metric = b.metric || "yoy", dec = b.decimals ?? 1, u = b.units || "";
-  const when = fmtDate(b.date, "M"), prevMon = MONTHS[(parseISO(b.date).getUTCMonth() + 11) % 12];
+  const bf = b.freq || "M", when = fmtDate(b.date, bf);
+  const pd = parseISO(b.date); pd.setUTCMonth(pd.getUTCMonth() - (bf === "Q" ? 3 : 1));
+  const prevMon = fmtDate(pd.toISOString().slice(0, 10), bf, true);
   const sign = (v, d = 1) => v === null || v === undefined ? "–" : fmtNum(v, d, true);
   const pct = v => v === null || v === undefined ? "–" : fmtNum(v, 1) + "%";
   const amt = v => v === null || v === undefined ? "–" : sign(v, dec) + (u === "k" ? "k" : "");
@@ -422,6 +424,21 @@ async function renderBreakdown(key, c, setCompare) {
       cols: [["Change", i => amt(i.change)], ["3-mo avg", i => amt(i.avg3)], ["y/y", i => i.yoy === null ? "–" : sign(i.yoy) + "%"]],
       intro: () => `Change from ${prevMon} to ${when}, ${u === "k" ? "in thousands" : u}. Bars to the right added jobs, bars to the left lost them; the 3-month average smooths out monthly noise. `,
       label: i => `${i.name} (monthly change)`,
+    },
+    contrib: {
+      bar: i => i.value, hl: null,
+      cols: [[fmtDate(b.date, bf, true), i => sign(i.value, dec)], [prevMon, i => sign(i.prior, dec)],
+             ["4-qtr avg", i => sign(i.avg4, dec)]],
+      intro: () => `Contribution of each part of the economy to real GDP growth in ${when}, in percentage points at an annual rate. Bars to the right added to growth, bars to the left subtracted. Imports count as a subtraction. `,
+      label: i => `${i.name} (contribution)`,
+    },
+    growth: {
+      bar: i => i.contrib, hl: null,
+      cols: [["Contrib.", i => i.contrib === null ? "–" : sign(i.contrib, 2)],
+             ["m/m", i => i.mom === null ? "–" : sign(i.mom, 1) + "%"],
+             ["y/y", i => i.yoy === null ? "–" : sign(i.yoy, 1) + "%"]],
+      intro: () => `Approximate contribution of each industry to the change in real GDP from ${prevMon} to ${when}, in percentage points. Bars to the right added to growth. `,
+      label: i => `${i.name} (m/m %)`,
     },
     level: {
       bar: i => i.value, hl: c.value,

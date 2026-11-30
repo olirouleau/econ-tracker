@@ -36,15 +36,20 @@ def _month(name):
 STATCAN_URL = "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm"
 
 
-def parse_statcan(page):
+def parse_statcan(page, today=None):
+    """The schedule lists days as 'December 4' without a year; each gets the year that puts it
+    closest to today (the page only covers the next couple of weeks)."""
     text = html.unescape(page).replace("\xa0", " ")
-    rng = re.search(r"([A-Z][a-z]+) (\d{1,2}) to ([A-Z][a-z]+) (\d{1,2}), (\d{4})", text)
-    if not rng:
-        raise RuntimeError("StatCan schedule: date range heading not found")
-    start_m, end_m, end_y = _month(rng.group(1)), _month(rng.group(3)), int(rng.group(5))
+    today = today or date.today()
 
-    def year_for(m):
-        return end_y - 1 if start_m > end_m and m >= start_m else end_y
+    def dated(mon, day):
+        options = []
+        for y in (today.year - 1, today.year, today.year + 1):
+            try:
+                options.append(date(y, mon, day))
+            except ValueError:
+                pass
+        return min(options, key=lambda d: abs((d - today).days)).isoformat()
 
     out, current = [], None
     token = re.compile(
@@ -54,8 +59,7 @@ def parse_statcan(page):
         if m.group("day"):
             d = re.match(r"([A-Za-z]+) (\d{1,2})", _clean(m.group("day")))
             if d and _month(d.group(1)):
-                mon = _month(d.group(1))
-                current = date(year_for(mon), mon, int(d.group(2))).isoformat()
+                current = dated(_month(d.group(1)), int(d.group(2)))
             continue
         if not current:
             continue

@@ -1,0 +1,133 @@
+"""Fetch every mapped indicator and write the dashboard data files.
+
+Outputs:
+  data/latest.json          -> overview: one card per indicator + health score per country
+  data/series/<id>.json     -> full display history per indicator (for drill-downs and charts)
+
+Run locally:   FRED_API_KEY=xxxx python pipeline/build.py
+"""
+import json
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import yaml
+
+import sources
+import transforms as T
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "config" / "indicators.yaml"
+DATA = ROOT / "data"
+
+
+def load_config():
+    with open(CONFIG) as f:
+        return yaml.safe_load(f)
+
+
+def fetch_raw(ind, history_years):
+    start = date.today().replace(year=date.today().year - history_years, month=1, day=1).isoformat()
+    src, sid = ind["source"], ind["series"]
+    if src == "fred":
+        return sources.fred_series(sid, start)
+    if src == "statcan":
+        n = history_years * T.PERIODS_PER_YEAR.get(ind["freq"], 12) + 13
+        return sources.statcan_series(sid, n)
+    if src == "boc":
+        return sources.boc_series(sid, start)
+    raise ValueError(f"Unknown source {src}")
+
+
+def build(cfg, fetch=fetch_raw):
+    years = cfg.get("defaults", {}).get("history_years", 15)
+    display, metas, errors, skipped = {}, {}, [], []
+
+    # 1) direct series
+    for ind in cfg["indicators"]:
+        if ind["source"] == "derived":
+            continue
+        if not ind.get("series"):
+            skipped.append(ind["id"])
+            continue
+        try:
+            raw, meta = fetch(ind, years)
+            display[ind["id"]] = T.apply_transform(raw, ind.get("transform"), ind["freq"])
+            metas[ind["id"]] = meta
+            print(f"  ok   {ind['id']:<16} {len(raw)} obs, latest {raw[-1][0] if raw else '-'}")
+        except Exception as e:  # one bad series must not kill the run
+            errors.append({"id": ind["id"], "error": str(e)[:300]})
+            print(f"  FAIL {ind['id']:<16} {e}")
+
+    # 2) derived series
+    for ind in cfg["indicators"]:
+        if ind["source"] != "derived":
+            continue
+        missing = [i for i in ind["inputs"] if i not in display]
+        if missing:
+            errors.append({"id": ind["id"], "error": f"missing inputs {missing}"})
+            continue
+        display[ind["id"]] = T.derive(ind["formula"], [display[i] for i in ind["inputs"]])
+        metas[ind["id"]] = {"title": f"Derived: {ind['formula']} of {', '.join(ind['inputs'])}"}
+
+    # 3) cards, signals, health scores
+    cards, by_country = [], {}
+    for ind in cfg["indicators"]:
+        pts = display.get(ind["id"])
+        if not pts:
+            continue
+        dec = ind.get("decimals", 1)
+        signal = T.compute_signal(pts, ind.get("signal"))
+        meta = metas.get(ind["id"], {})
+        cards.append({
+            "id": ind["id"], "country": ind["country"], "category": ind["category"],
+            "name": ind["name"], "units": ind["units"], "freq": ind["freq"],
+            "release": ind.get("release"), "signal": signal,
+            "source": ind["source"], "source_url": meta.get("url"),
+            "source_title": meta.get("title"), "last_updated": meta.get("last_updated"),
+            **T.summarize(pts, ind["freq"], dec),
+        })
+        by_country.setdefault(ind["country"], []).append(signal)
+
+    health = {c: {"score": T.health_score(s),
+                  "green": s.count("green"), "amber": s.count("amber"), "red": s.count("red")}
+              for c, s in by_country.items()}
+
+    series_out = {i: [[d, round(v, 4)] for d, v in pts] for i, pts in display.items()}
+    latest = {"health": health, "cards": cards, "errors": errors, "unmapped": skipped}
+    return latest, series_out
+
+
+def write_if_changed(path, payload, stamp_key=None):
+    """Only rewrite files whose content changed, so the bot doesn't commit noise."""
+    if path.exists():
+        old = json.loads(path.read_text())
+        if stamp_key:
+            old.pop(stamp_key, None)
+        if old == payload:
+            return False
+    out = dict(payload)
+    if stamp_key:
+        out[stamp_key] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    path.write_text(json.dumps(out, indent=1))
+    return True
+
+
+def main():
+    cfg = load_config()
+    print("Fetching indicators...")
+    latest, series = build(cfg)
+    (DATA / "series").mkdir(parents=True, exist_ok=True)
+    changed = write_if_changed(DATA / "latest.json", latest, stamp_key="generated_at")
+    for sid, pts in series.items():
+        changed |= write_if_changed(DATA / "series" / f"{sid}.json", {"id": sid, "points": pts})
+    print(f"\n{len(latest['cards'])} cards built, {len(latest['errors'])} errors, "
+          f"{len(latest['unmapped'])} unmapped. Files changed: {changed}")
+    print("Health:", latest["health"])
+    attempted = len(latest["cards"]) + len(latest["errors"])
+    if attempted and len(latest["errors"]) > attempted / 2:
+        sys.exit("More than half the indicators failed - check the log above.")
+
+
+if __name__ == "__main__":
+    main()

@@ -6385,7 +6385,10 @@
   "us_core_cpi": "us_cpi",
   "ca_cpi": "ca_cpi",
   "ca_cpi_trim": "ca_cpi",
-  "ca_cpi_median": "ca_cpi"
+  "ca_cpi_median": "ca_cpi",
+  "us_payrolls": "us_jobs",
+  "ca_employment": "ca_jobs",
+  "ca_unrate": "ca_unrate_prov"
  },
- "generated_at": "2026-11-30T14:28:45+00:00"
+ "generated_at": "2026-11-30T14:45:53+00:00"
 }

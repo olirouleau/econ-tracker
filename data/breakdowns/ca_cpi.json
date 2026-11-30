@@ -6,6 +6,9 @@
   "ca_cpi_trim",
   "ca_cpi_median"
  ],
+ "metric": "yoy",
+ "units": null,
+ "decimals": 1,
  "source_note": "Statistics Canada table 18-10-0004-01, not seasonally adjusted.",
  "mom": false,
  "date": "2026-10-01",

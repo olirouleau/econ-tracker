@@ -5,6 +5,9 @@
   "us_cpi",
   "us_core_cpi"
  ],
+ "metric": "yoy",
+ "units": null,
+ "decimals": 1,
  "source_note": "BLS CPI-U components, seasonally adjusted, via FRED.",
  "mom": true,
  "date": "2026-10-01",

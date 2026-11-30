@@ -31,7 +31,7 @@ indicators:
   - {id: us_fed_spending, subcategory: gov_spending, country: US, name: Federal expenditures, source: fred, series: FGEXPND, freq: Q, transform: level, units: "$bn SAAR", decimals: 0}
   - {id: us_fed_receipts, subcategory: taxation, country: US, name: Federal current tax receipts, source: fred, series: W006RC1Q027SBEA, freq: Q, transform: level, units: "$bn SAAR", decimals: 0}
   # Canada (series IDs come from the Bank of Canada lookup; null = not mapped yet)
-  - {id: ca_corra, subcategory: monetary, country: CA, name: CORRA, source: boc, series: null, freq: D, transform: level, units: "%", decimals: 2}
-  - {id: ca_boc_assets, subcategory: balance_sheets, country: CA, name: BoC total assets, source: boc, series: null, freq: W, transform: level, units: "$bn", decimals: 0}
-  - {id: ca_mortgage5, subcategory: transmission, country: CA, name: 5-year conventional mortgage rate, source: boc, series: null, freq: W, transform: level, units: "%", decimals: 2}
-  - {id: ca_prime, subcategory: transmission, cycle: lagging, country: CA, name: Prime rate, source: boc, series: null, freq: W, transform: level, units: "%", decimals: 2}
+  - {id: ca_corra, subcategory: monetary, country: CA, name: CORRA, source: boc, series: AVG.INTWO, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_boc_assets, subcategory: balance_sheets, country: CA, name: BoC total assets, source: boc, series: V36610, freq: W, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: ca_mortgage5, subcategory: transmission, country: CA, name: 5-year conventional mortgage rate (posted), source: boc, series: V80691335, freq: W, transform: level, units: "%", decimals: 2}
+  - {id: ca_prime, subcategory: transmission, cycle: lagging, country: CA, name: Prime rate, source: boc, series: V80691311, freq: W, transform: level, units: "%", decimals: 2}

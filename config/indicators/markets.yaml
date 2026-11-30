@@ -27,8 +27,8 @@ indicators:
   # United States: fixed income, money markets, liquidity
   - {id: us_real10, subcategory: fixed_income, country: US, name: 10-year real yield (TIPS), source: fred, series: DFII10, freq: D, transform: level, units: "%", decimals: 2}
   - {id: us_sofr, subcategory: money_markets, country: US, name: SOFR, source: fred, series: SOFR, freq: D, transform: level, units: "%", decimals: 2}
-  - {id: us_reserves, subcategory: liquidity, country: US, name: Bank reserves, source: fred, series: WRESBAL, freq: W, transform: level, units: "$bn", decimals: 0}
-  - {id: us_rrp_volume, subcategory: liquidity, country: US, name: ON reverse repo usage, source: fred, series: RRPONTSYD, freq: D, transform: level, units: "$bn", decimals: 0}
+  - {id: us_reserves, subcategory: liquidity, country: US, name: Bank reserves, source: fred, series: WRESBAL, freq: W, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: us_rrp_volume, subcategory: liquidity, country: US, name: ON reverse repo usage, source: fred, series: RRPONTSYD, freq: D, transform: level, units: "$bn", decimals: 1}
   - {id: us_tga, subcategory: liquidity, country: US, name: Treasury General Account, source: fred, series: WTREGEN, freq: W, transform: level, scale: 0.001, units: "$bn", decimals: 0}
   # United States: FX, equities, commodities
   - {id: us_dollar, subcategory: fx, country: US, name: Broad dollar index, source: fred, series: DTWEXBGS, freq: D, transform: level, units: index, decimals: 2}
@@ -53,11 +53,11 @@ indicators:
   - {id: us_deposits, subcategory: banking, country: US, name: Commercial bank deposits, source: fred, series: DPSACBW027SBOG, freq: W, transform: level, units: "$bn", decimals: 0}
   - {id: us_sloos_ci, subcategory: lending, country: US, name: Banks tightening C&I loan standards, source: fred, series: DRTSCILM, freq: Q, transform: level, units: "net %", decimals: 1}
   # Canada (Bank of Canada Valet; null = from the lookup)
-  - {id: ca_3m, subcategory: rates, country: CA, name: 3-month T-bill yield, source: boc, series: null, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_3m, subcategory: rates, country: CA, name: 3-month T-bill yield, source: boc, series: TB.CDN.90D.MID, freq: D, transform: level, units: "%", decimals: 2}
   - {id: ca_5y, subcategory: rates, country: CA, name: 5-year GoC yield, source: boc, series: BD.CDN.5YR.DQ.YLD, freq: D, transform: level, units: "%", decimals: 2}
   - {id: ca_long, subcategory: rates, country: CA, name: Long-term GoC yield, source: boc, series: BD.CDN.LONG.DQ.YLD, freq: D, transform: level, units: "%", decimals: 2}
   - {id: ca_5s30s, subcategory: curves, country: CA, name: Yield curve (long-5y), source: derived, formula: spread, inputs: [ca_long, ca_5y], freq: D, units: "pp", decimals: 2}
   - {id: ca_rrb, subcategory: fixed_income, country: CA, name: Real return bond yield, source: boc, series: BD.CDN.RRB.DQ.YLD, freq: D, transform: level, units: "%", decimals: 2}
   - {id: ca_usdcad, subcategory: fx, country: CA, name: USD/CAD, source: boc, series: FXUSDCAD, freq: D, transform: level, units: "CAD per USD", decimals: 4}
-  - {id: ca_ceer, subcategory: fx, country: CA, name: CAD effective exchange rate (CEER), source: boc, series: null, freq: D, transform: level, units: index, decimals: 2}
-  - {id: ca_bcpi, subcategory: commodities, country: CA, name: BoC commodity price index, source: boc, series: null, freq: M, transform: level, units: index, decimals: 1}
+  - {id: ca_ceer, subcategory: fx, country: CA, name: CAD effective exchange rate (CEER), source: boc, series: CEER_BROADN, freq: D, transform: level, units: index, decimals: 2}
+  - {id: ca_bcpi, subcategory: commodities, country: CA, name: BoC commodity price index, source: boc, series: M.BCPI, freq: M, transform: level, units: index, decimals: 1}

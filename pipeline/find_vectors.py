@@ -33,8 +33,9 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    ("CA GDP by industry (sectors)", "36-10-0434-01", ["seasonally adjusted at annual rates", "chained (2017) dollars"],
-     {"regex": r"\[(T00[1-3]|\d{2}(-\d{2})?)\]$"}),
+    # Totals, "excluding ..." aggregates, and two-digit product groups like [P61] or [M11]
+    ("CA IPPI product groups", "18-10-0266-01", [], {"regex": r"(^Total|excluding|\[[A-Z]+\d{2}\]$)"}),
+    ("CA RMPI product groups", "18-10-0268-01", [], {"regex": r"(^Total|excluding|\[[A-Z]+\d{2}\]$)"}),
 ]
 
 

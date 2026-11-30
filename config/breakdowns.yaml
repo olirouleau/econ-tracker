@@ -247,3 +247,35 @@ ca_gdp_industries:
         - {id: ca_gdp_accommodation, name: Accommodation and food services, source: statcan, series: 65201468, table: 36-10-0434-01}
         - {id: ca_gdp_other, name: Other services, source: statcan, series: 65201471, table: 36-10-0434-01}
         - {id: ca_gdp_public, name: Public administration, source: statcan, series: 65201476, table: 36-10-0434-01}
+
+# ------------------------------------------------------------------ producer prices
+us_ppi:
+  title: What's driving US producer prices
+  show_on: [us_ppi]
+  mom: true
+  source_note: BLS Producer Price Indexes, seasonally adjusted, via FRED. Intermediate-demand prices are earlier in the supply chain and often lead final-demand prices.
+  groups:
+    - name: Final demand
+      items:
+        - {id: us_ppi_goods, name: Goods, source: fred, series: PPIFDG}
+        - {id: us_ppi_services, name: Services, source: fred, series: PPIFDS}
+        - {id: us_ppi_foods, name: Foods, source: fred, series: WPSFD4111}
+        - {id: us_ppi_energy, name: Energy, source: fred, series: WPSFD4112}
+        - {id: us_ppi_core, name: Excluding foods and energy, source: fred, series: PPICOR}
+        - {id: us_ppi_core_trade, name: "Excluding foods, energy and trade services", source: fred, series: PPIFES}
+    - name: Earlier in the supply chain
+      items:
+        - {id: us_ppi_processed, name: Processed goods for intermediate demand, source: fred, series: WPSID61}
+        - {id: us_ppi_unprocessed, name: Unprocessed goods for intermediate demand, source: fred, series: WPSID62}
+        - {id: us_ppi_int_services, name: Services for intermediate demand, source: fred, series: PPIIDS}
+
+ca_ippi:
+  title: What's driving Canadian producer prices
+  show_on: [ca_ippi]
+  mom: false            # IPPI and RMPI are not seasonally adjusted
+  source_note: Statistics Canada IPPI (table 18-10-0266-01) and RMPI (table 18-10-0268-01), not seasonally adjusted.
+  groups:
+    - name: Industrial products
+      items: []         # filled in after the vector lookup
+    - name: Raw materials
+      items: []

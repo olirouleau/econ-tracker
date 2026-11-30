@@ -23,9 +23,45 @@ CONFIG = ROOT / "config" / "indicators.yaml"
 DATA = ROOT / "data"
 
 
-def load_config():
-    with open(CONFIG) as f:
+def load_taxonomy():
+    with open(ROOT / "config" / "taxonomy.yaml") as f:
         return yaml.safe_load(f)
+
+
+def load_config():
+    """Merge config/settings.yaml with every file in config/indicators/ (one per pillar).
+    Each indicator gets `pillar` (id) and `category` (the pillar's short name, used for scoring).
+    Falls back to the old single config/indicators.yaml if the folder doesn't exist."""
+    folder = ROOT / "config" / "indicators"
+    if not folder.is_dir():
+        with open(CONFIG) as f:
+            return yaml.safe_load(f)
+    tax = load_taxonomy()
+    pillars = {p["id"]: p for p in tax["pillars"]}
+    roles = {r["id"] for r in tax.get("cycle_roles", [])}
+    settings_file = ROOT / "config" / "settings.yaml"
+    cfg = yaml.safe_load(settings_file.read_text()) if settings_file.exists() else {}
+    cfg = cfg or {}
+    cfg["indicators"] = []
+    seen = set()
+    for path in sorted(folder.glob("*.yaml")):
+        data = yaml.safe_load(path.read_text()) or {}
+        pid = data.get("pillar")
+        if pid not in pillars:
+            raise ValueError(f"{path.name}: unknown pillar '{pid}'")
+        subs = {sc["id"] for sc in pillars[pid]["subcategories"]}
+        for ind in data.get("indicators") or []:
+            if ind["id"] in seen:
+                raise ValueError(f"{path.name}: duplicate indicator id {ind['id']}")
+            seen.add(ind["id"])
+            if ind.get("subcategory") not in subs:
+                print(f"  warning: {ind['id']} has unknown subcategory {ind.get('subcategory')!r} for pillar {pid}")
+            if ind.get("cycle") and ind["cycle"] not in roles:
+                print(f"  warning: {ind['id']} has unknown cycle role {ind['cycle']!r}")
+            ind["pillar"], ind["category"] = pid, pillars[pid]["name"]
+            cfg["indicators"].append(ind)
+    cfg["taxonomy"] = tax
+    return cfg
 
 
 def fetch_raw(ind, history_years):
@@ -100,6 +136,7 @@ def build(cfg, fetch=fetch_raw):
         meta = metas.get(ind["id"], {})
         cards.append({
             "id": ind["id"], "country": ind["country"], "category": ind["category"],
+            "pillar": ind.get("pillar"), "subcategory": ind.get("subcategory"), "cycle": ind.get("cycle"),
             "name": ind["name"], "units": ind["units"], "freq": ind["freq"],
             "release": ind.get("release"), "signal": signal,
             "source": ind["source"], "source_url": meta.get("url"),
@@ -113,7 +150,8 @@ def build(cfg, fetch=fetch_raw):
     health = {c: T.themed_health(pairs) for c, pairs in by_country.items()}
 
     series_out = {i: [[d, round(v, 4)] for d, v in pts] for i, pts in display.items()}
-    latest = {"health": health, "cards": cards, "errors": errors, "unmapped": skipped}
+    latest = {"health": health, "cards": cards, "errors": errors, "unmapped": skipped,
+              "taxonomy": cfg.get("taxonomy")}
     return latest, series_out
 
 

@@ -1,0 +1,146 @@
+# =====================================================================
+# The dashboard's structure: 6 pillars, their subcategories, and the
+# business-cycle roles. The dashboard renders pillars and subcategories
+# in this order; a subcategory appears with data as soon as at least one
+# indicator is tagged with it, otherwise it is listed as "planned".
+#
+#   phase: the roadmap phase expected to fill the subcategory (display only)
+#   note:  for subcategories that are qualitative rather than data series
+# =====================================================================
+
+pillars:
+  - id: inflation
+    name: Inflation
+    long: Inflation & Prices
+    icon: trend
+    blurb: How fast prices are rising, where the pressure comes from, and whether it is spreading.
+    subcategories:
+      - {id: headline_core, name: Headline & core inflation, phase: 8}
+      - {id: goods, name: Goods inflation, phase: 10}
+      - {id: services, name: Services inflation, phase: 10}
+      - {id: shelter, name: Shelter inflation, phase: 10}
+      - {id: food_energy, name: Food & energy prices, phase: 10}
+      - {id: producer, name: Producer prices, phase: 8}
+      - {id: trade_prices, name: Import & export prices, phase: 10}
+      - {id: expectations, name: Inflation expectations, phase: 10}
+      - {id: breadth, name: Inflation breadth & contributions, phase: 10}
+      - {id: momentum, name: Inflation momentum, phase: 10}
+
+  - id: growth
+    name: Growth
+    long: Growth & Activity
+    icon: bars
+    blurb: How much the economy is producing, and which parts are driving it.
+    subcategories:
+      - {id: gdp, name: GDP & aggregate output, phase: 8}
+      - {id: domestic_demand, name: Domestic demand, phase: 11}
+      - {id: manufacturing, name: Manufacturing, phase: 11}
+      - {id: services_activity, name: Services, phase: 11}
+      - {id: industrial_production, name: Industrial production, phase: 11}
+      - {id: business_investment, name: Business investment, phase: 11}
+      - {id: business_formation, name: Business formation, phase: 11}
+      - {id: construction, name: Construction, phase: 11}
+      - {id: trade, name: International trade, phase: 11}
+      - {id: inventories, name: Inventories, phase: 11}
+      - {id: supply_chains, name: Supply chains, phase: 11}
+      - {id: productivity, name: Productivity, phase: 11}
+      - {id: business_sentiment, name: Business sentiment, phase: 11}
+      - {id: nowcasting, name: Economic nowcasting, phase: 14}
+
+  - id: labour
+    name: Labour
+    long: Labour Market
+    icon: people
+    blurb: Jobs, unemployment, wages and how tight the labour market is.
+    subcategories:
+      - {id: employment, name: Employment, phase: 8}
+      - {id: unemployment, name: Unemployment, phase: 8}
+      - {id: participation, name: Labour force participation, phase: 10}
+      - {id: supply, name: Labour supply, phase: 10}
+      - {id: demand, name: Labour demand, phase: 10}
+      - {id: vacancies, name: Job vacancies, phase: 8}
+      - {id: hiring_layoffs, name: Hiring & layoffs, phase: 8}
+      - {id: wages, name: Wages & compensation, phase: 8}
+      - {id: hours, name: Hours worked, phase: 10}
+      - {id: composition, name: Employment composition, phase: 10}
+      - {id: tightness, name: Labour market tightness, phase: 10}
+      - {id: demographics, name: Demographics & immigration, phase: 10}
+
+  - id: consumer
+    name: Consumer
+    long: Consumer & Households
+    icon: cart
+    blurb: Household spending, income, balance sheets and housing.
+    subcategories:
+      - {id: spending, name: Consumer spending, phase: 11}
+      - {id: retail, name: Retail sales, phase: 8}
+      - {id: income, name: Household income, phase: 11}
+      - {id: savings, name: Household savings, phase: 11}
+      - {id: wealth, name: Household wealth, phase: 11}
+      - {id: confidence, name: Consumer confidence, phase: 8}
+      - {id: credit, name: Consumer credit, phase: 11}
+      - {id: debt, name: Household debt, phase: 11}
+      - {id: debt_service, name: Debt servicing, phase: 11}
+      - {id: delinquencies, name: Delinquencies & insolvencies, phase: 11}
+      - {id: housing, name: Housing market, phase: 8}
+      - {id: mortgages, name: Mortgage activity, phase: 11}
+      - {id: affordability, name: Housing affordability, phase: 11}
+
+  - id: policy
+    name: Policy
+    long: Economic Policy
+    icon: bank
+    blurb: Where central banks and governments stand, and what they are signalling.
+    subcategories:
+      - {id: monetary, name: Monetary policy, phase: 8}
+      - {id: fiscal, name: Fiscal policy, phase: 9}
+      - {id: communications, name: Central bank communications, phase: 16}
+      - {id: projections, name: Central bank projections, phase: 9}
+      - {id: neutral, name: Neutral interest rates, phase: 9}
+      - {id: transmission, name: Monetary policy transmission, phase: 9}
+      - {id: balance_sheets, name: Central bank balance sheets, phase: 9}
+      - {id: gov_spending, name: Government spending, phase: 9}
+      - {id: taxation, name: Taxation, phase: 9}
+      - {id: gov_debt, name: Government debt, phase: 9}
+      - {id: issuance, name: Government issuance, phase: 9}
+      - {id: trade_policy, name: Trade policy, phase: 9, note: Qualitative; kept as written notes rather than a data series.}
+      - {id: regulatory, name: Regulatory policy, phase: 9, note: Qualitative; kept as written notes rather than a data series.}
+
+  - id: markets
+    name: Markets
+    long: Financial Markets & Conditions
+    icon: candles
+    blurb: Rates, curves, money markets, risk assets and overall financial conditions.
+    subcategories:
+      - {id: rates, name: Interest rates, phase: 8}
+      - {id: curves, name: Yield curves, phase: 8}
+      - {id: policy_pricing, name: Monetary policy pricing, phase: 16}
+      - {id: fixed_income, name: Fixed income markets, phase: 9}
+      - {id: equities, name: Equity markets, phase: 9}
+      - {id: fx, name: Foreign exchange, phase: 9}
+      - {id: commodities, name: Commodities, phase: 9}
+      - {id: credit_spreads, name: Credit spreads, phase: 9}
+      - {id: banking, name: Banking conditions, phase: 9}
+      - {id: lending, name: Lending standards, phase: 9}
+      - {id: liquidity, name: Liquidity & reserves, phase: 9}
+      - {id: money_markets, name: Repo & money markets, phase: 9}
+      - {id: volatility, name: Volatility, phase: 9}
+      - {id: positioning, name: Market positioning, phase: 9}
+      - {id: fci, name: Financial conditions indices, phase: 9}
+
+# Business-cycle roles an indicator can carry (field `cycle`)
+cycle_roles:
+  - {id: leading, name: Leading, blurb: Forward-looking; tends to turn before the economy.}
+  - {id: coincident, name: Coincident, blurb: Current activity; moves with the economy.}
+  - {id: lagging, name: Lagging, blurb: Confirmation; turns after the economy.}
+
+# Research tools (shown on the home page; `phase` until built)
+tools:
+  - {id: monitor, name: Live Data Monitor, phase: 7}
+  - {id: calendar, name: Economic Calendar, phase: 5}
+  - {id: heatmap, name: Economic Heatmap, phase: 13}
+  - {id: surprises, name: Economic Surprises, phase: 14}
+  - {id: chart, name: Chart Builder, phase: 13}
+  - {id: divergence, name: Country Divergence, phase: 13}
+  - {id: nowcasting, name: Nowcasting, phase: 14}
+  - {id: cycles, name: Historical Cycles, phase: 15}

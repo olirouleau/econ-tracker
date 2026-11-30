@@ -6,12 +6,15 @@ health signals, and commits JSON files that the dashboard reads.
 
 ## Project layout
 ```
-config/indicators.yaml      every indicator: source, series ID, transform, signal rule
-pipeline/sources.py         API clients (FRED, StatCan WDS, BoC Valet)
-pipeline/transforms.py      y/y, m/m, Sahm rule, yield spread, green/amber/red signals
-pipeline/build.py           runs everything -> data/latest.json + data/series/*.json
-pipeline/validate.py        checks every series ID against its source
-.github/workflows/          scheduled update + manual validation
+config/taxonomy.yaml        the 6 pillars, their subcategories, cycle roles and research tools
+config/indicators/*.yaml    one file per pillar: source, series ID, transform, signal rule,
+                            subcategory and cycle role for every indicator
+config/settings.yaml        shared settings (history length)
+config/breakdowns.yaml      drill-downs (CPI, jobs, GDP, producer prices)
+config/calendar_manual.yaml extra calendar events
+pipeline/                   fetch, transform, score, calendar, breakdowns, validation
+index.html + assets/        the dashboard (overview, pillars, cycle, monitor, calendar)
+.github/workflows/          scheduled update, validation, lookups
 data/                       output (written by the bot)
 ```
 
@@ -40,5 +43,6 @@ python pipeline/build.py
 ```
 
 ## Adding an indicator
-Add one line to `config/indicators.yaml` with its source and series ID.
-No code changes needed.
+Add one line to the right file in `config/indicators/` with its source, series ID,
+subcategory (from `config/taxonomy.yaml`) and, if it applies, its cycle role.
+Run "Validate series IDs" before "Update economic data". No code changes needed.

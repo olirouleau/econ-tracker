@@ -1,0 +1,19 @@
+# Consumer & Households: indicators for this pillar.
+# Same fields as before (see config/README-fields.md), plus:
+#   subcategory: a subcategory id from config/taxonomy.yaml (this pillar)
+#   cycle: leading | coincident | lagging (omit when it doesn't apply)
+pillar: consumer
+
+indicators:
+  # United States
+  - {id: us_retail, subcategory: retail, cycle: coincident, country: US, name: Retail sales, source: fred, series: RSAFS, freq: M, transform: mom, units: "% m/m", release: Retail Sales,
+     signal: {type: range, green: [0.2, 1.5], amber: [-0.3, 3]}}
+  - {id: us_housing, subcategory: housing, cycle: leading, country: US, name: Housing starts, source: fred, series: HOUST, freq: M, transform: level, units: "k, SAAR", decimals: 0, release: Housing Starts,
+     signal: {type: trend, good: up, short: 3, long: 12, tol: 20}}
+  - {id: us_sentiment, subcategory: confidence, cycle: leading, country: US, name: UMich consumer sentiment, source: fred, series: UMCSENT, freq: M, transform: level, units: index, release: Consumer Sentiment,
+     signal: {type: trend, good: up, short: 3, long: 12, tol: 2}}
+  # Canada
+  - {id: ca_retail, subcategory: retail, cycle: coincident, country: CA, name: Retail sales, source: statcan, series: 1446859483, table: 20-10-0056-01, freq: M, transform: mom, units: "% m/m", release: Retail Trade,
+     signal: {type: range, green: [0.2, 1.5], amber: [-0.3, 3]}}
+  - {id: ca_housing, subcategory: housing, cycle: leading, country: CA, name: Housing starts, source: statcan, series: 52300157, table: 34-10-0158-01, freq: M, transform: level, units: "k, SAAR", decimals: 0, release: Housing Starts (CMHC),
+     signal: {type: trend, good: up, short: 3, long: 12, tol: 10}}

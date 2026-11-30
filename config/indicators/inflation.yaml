@@ -1,0 +1,27 @@
+# Inflation & Prices: indicators for this pillar.
+# Same fields as before (see config/README-fields.md), plus:
+#   subcategory: a subcategory id from config/taxonomy.yaml (this pillar)
+#   cycle: leading | coincident | lagging (omit when it doesn't apply)
+pillar: inflation
+
+indicators:
+  # United States
+  - {id: us_cpi, subcategory: headline_core, cycle: lagging, country: US, name: CPI (headline), source: fred, series: CPIAUCSL, freq: M, transform: yoy, units: "% y/y", release: CPI,
+     signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
+  - {id: us_core_cpi, subcategory: headline_core, cycle: lagging, country: US, name: Core CPI, source: fred, series: CPILFESL, freq: M, transform: yoy, units: "% y/y", release: CPI,
+     signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
+  - {id: us_pce, subcategory: headline_core, cycle: lagging, country: US, name: PCE price index, source: fred, series: PCEPI, freq: M, transform: yoy, units: "% y/y", release: Personal Income and Outlays,
+     signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
+  - {id: us_core_pce, subcategory: headline_core, cycle: lagging, country: US, name: Core PCE, source: fred, series: PCEPILFE, freq: M, transform: yoy, units: "% y/y", release: Personal Income and Outlays,
+     signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
+  - {id: us_ppi, subcategory: producer, country: US, name: PPI (final demand), source: fred, series: PPIFIS, freq: M, transform: yoy, units: "% y/y", release: PPI,
+     signal: {type: target, target: 2.0, green: 1.0, amber: 2.5}}
+  # Canada
+  - {id: ca_cpi, subcategory: headline_core, cycle: lagging, country: CA, name: CPI (headline), source: statcan, series: 41690973, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", release: CPI,
+     signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
+  - {id: ca_cpi_trim, subcategory: headline_core, cycle: lagging, country: CA, name: CPI-trim (BoC core), source: statcan, series: 108785715, table: 18-10-0256-01, freq: M, transform: level, units: "% y/y", release: CPI,
+     signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
+  - {id: ca_cpi_median, subcategory: headline_core, cycle: lagging, country: CA, name: CPI-median (BoC core), source: statcan, series: 108785714, table: 18-10-0256-01, freq: M, transform: level, units: "% y/y", release: CPI,
+     signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
+  - {id: ca_ippi, subcategory: producer, country: CA, name: Industrial product price index, source: statcan, series: 1230996007, table: 18-10-0266-01, freq: M, transform: yoy, units: "% y/y", release: IPPI/RMPI,
+     signal: {type: target, target: 2.0, green: 1.0, amber: 2.5}}

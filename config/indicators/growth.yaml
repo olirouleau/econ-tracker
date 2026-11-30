@@ -1,0 +1,15 @@
+# Growth & Activity: indicators for this pillar.
+# Same fields as before (see config/README-fields.md), plus:
+#   subcategory: a subcategory id from config/taxonomy.yaml (this pillar)
+#   cycle: leading | coincident | lagging (omit when it doesn't apply)
+pillar: growth
+
+indicators:
+  # United States
+  - {id: us_gdp, subcategory: gdp, cycle: coincident, country: US, name: Real GDP, source: fred, series: A191RL1Q225SBEA, freq: Q, transform: level, units: "% q/q ann.", release: GDP,
+     signal: {type: range, green: [1.5, .inf], amber: [0, 1.5]}}
+  # Canada
+  - {id: ca_gdp, subcategory: gdp, cycle: coincident, country: CA, name: Real GDP (quarterly), source: statcan, series: 62305752, table: 36-10-0104-01, freq: Q, transform: qoq_ann, units: "% q/q ann.", release: GDP (quarterly),
+     signal: {type: range, green: [1.5, .inf], amber: [0, 1.5]}}
+  - {id: ca_gdp_m, subcategory: gdp, cycle: coincident, country: CA, name: "Real GDP (monthly, by industry)", source: statcan, series: 65201210, table: 36-10-0434-01, freq: M, transform: mom, units: "% m/m", decimals: 2, release: GDP by industry,
+     signal: {type: range, green: [0.1, .inf], amber: [-0.1, 0.1], smooth: 3}}

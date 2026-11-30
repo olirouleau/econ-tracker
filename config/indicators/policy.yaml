@@ -1,0 +1,11 @@
+# Economic Policy: indicators for this pillar.
+# Same fields as before (see config/README-fields.md), plus:
+#   subcategory: a subcategory id from config/taxonomy.yaml (this pillar)
+#   cycle: leading | coincident | lagging (omit when it doesn't apply)
+pillar: policy
+
+indicators:
+  # United States
+  - {id: us_policy, subcategory: monetary, cycle: lagging, country: US, name: Fed funds target (upper), source: fred, series: DFEDTARU, freq: D, transform: level, units: "%", decimals: 2, release: FOMC rate decision}
+  # Canada
+  - {id: ca_policy, subcategory: monetary, cycle: lagging, country: CA, name: BoC overnight rate target, source: boc, series: V39079, freq: D, transform: level, units: "%", decimals: 2, release: BoC rate decision}

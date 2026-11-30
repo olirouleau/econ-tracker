@@ -1,0 +1,17 @@
+# Financial Markets & Conditions: indicators for this pillar.
+# Same fields as before (see config/README-fields.md), plus:
+#   subcategory: a subcategory id from config/taxonomy.yaml (this pillar)
+#   cycle: leading | coincident | lagging (omit when it doesn't apply)
+pillar: markets
+
+indicators:
+  # United States
+  - {id: us_2y, subcategory: rates, country: US, name: 2-year Treasury yield, source: fred, series: DGS2, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_10y, subcategory: rates, country: US, name: 10-year Treasury yield, source: fred, series: DGS10, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_curve, subcategory: curves, cycle: leading, country: US, name: Yield curve (10y-2y), source: fred, series: T10Y2Y, freq: D, transform: level, units: "pp", decimals: 2,
+     signal: {type: range, green: [0.25, .inf], amber: [0, 0.25]}}
+  # Canada
+  - {id: ca_2y, subcategory: rates, country: CA, name: 2-year GoC yield, source: boc, series: BD.CDN.2YR.DQ.YLD, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_10y, subcategory: rates, country: CA, name: 10-year GoC yield, source: boc, series: BD.CDN.10YR.DQ.YLD, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_curve, subcategory: curves, cycle: leading, country: CA, name: Yield curve (10y-2y), source: derived, formula: spread, inputs: [ca_10y, ca_2y], freq: D, units: "pp", decimals: 2,
+     signal: {type: range, green: [0.25, .inf], amber: [0, 0.25]}}

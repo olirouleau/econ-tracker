@@ -1,0 +1,3 @@
+# Shared pipeline settings
+defaults:
+  history_years: 15

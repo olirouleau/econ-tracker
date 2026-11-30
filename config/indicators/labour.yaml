@@ -1,0 +1,28 @@
+# Labour Market: indicators for this pillar.
+# Same fields as before (see config/README-fields.md), plus:
+#   subcategory: a subcategory id from config/taxonomy.yaml (this pillar)
+#   cycle: leading | coincident | lagging (omit when it doesn't apply)
+pillar: labour
+
+indicators:
+  # United States
+  - {id: us_payrolls, subcategory: employment, cycle: coincident, country: US, name: Nonfarm payrolls, source: fred, series: PAYEMS, freq: M, transform: diff, units: "k, m/m", decimals: 0, release: Employment Situation,
+     signal: {type: range, green: [100, .inf], amber: [0, 100]}}
+  - {id: us_unrate, subcategory: unemployment, cycle: lagging, country: US, name: Unemployment rate, source: fred, series: UNRATE, freq: M, transform: level, units: "%", release: Employment Situation,
+     signal: {type: trend, good: down, short: 3, long: 12, tol: 0.1}}
+  - {id: us_ahe, subcategory: wages, cycle: lagging, country: US, name: Average hourly earnings, source: fred, series: CES0500000003, freq: M, transform: yoy, units: "% y/y", release: Employment Situation,
+     signal: {type: real, deflator: us_cpi, green: 0.5, amber: -0.5}}
+  - {id: us_jolts, subcategory: vacancies, cycle: leading, country: US, name: Job openings (JOLTS), source: fred, series: JTSJOL, freq: M, transform: level, units: "k", decimals: 0, release: JOLTS}
+  - {id: us_claims, subcategory: hiring_layoffs, cycle: leading, country: US, name: Initial jobless claims, source: fred, series: ICSA, freq: W, transform: level, units: "claims", decimals: 0, release: Jobless Claims,
+     signal: {type: trend, good: down, short: 4, long: 26, tol: 5000}}
+  - {id: us_sahm, subcategory: unemployment, cycle: coincident, country: US, name: Sahm rule indicator, source: derived, formula: sahm, inputs: [us_unrate], freq: M, units: "pp", decimals: 2,
+     signal: {type: range, green: [-.inf, 0.3], amber: [0.3, 0.5]}}
+  # Canada
+  - {id: ca_employment, subcategory: employment, cycle: coincident, country: CA, name: Employment change, source: statcan, series: 2062811, table: 14-10-0287-01, freq: M, transform: diff, units: "k, m/m", decimals: 1, release: Labour Force Survey,
+     signal: {type: range, green: [10, .inf], amber: [-10, 10]}}
+  - {id: ca_unrate, subcategory: unemployment, cycle: lagging, country: CA, name: Unemployment rate, source: statcan, series: 2062815, table: 14-10-0287-01, freq: M, transform: level, units: "%", release: Labour Force Survey,
+     signal: {type: trend, good: down, short: 3, long: 12, tol: 0.1}}
+  - {id: ca_wages, subcategory: wages, cycle: lagging, country: CA, name: Average hourly wages, source: statcan, series: 2132579, table: 14-10-0063-01, freq: M, transform: yoy, units: "% y/y", release: Labour Force Survey,
+     signal: {type: real, deflator: ca_cpi, green: 0.5, amber: -0.5}}
+  - {id: ca_sahm, subcategory: unemployment, cycle: coincident, country: CA, name: Sahm-style indicator, source: derived, formula: sahm, inputs: [ca_unrate], freq: M, units: "pp", decimals: 2,
+     signal: {type: range, green: [-.inf, 0.3], amber: [0.3, 0.5]}}

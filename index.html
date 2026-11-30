@@ -210,8 +210,8 @@ dialog::backdrop { background: rgba(10, 16, 22, 0.55); }
 .bd-sub { text-align: right; color: var(--muted); font-size: 0.85rem; }
 .bd-bar { position: relative; height: 14px; }
 .bd-bar .axis0 { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--faint); }
-.bd-bar .fill { position: absolute; top: 3px; height: 8px; border-radius: 2px; background: var(--faint); }
-.bd-bar .fill.above { background: var(--ink); }
+.bd-bar .fill { position: absolute; top: 3px; height: 8px; border-radius: 2px; background: var(--faint); opacity: 0.55; }
+.bd-bar .fill.above { background: var(--ink); opacity: 1; }
 .bd-bar .hl { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--watch); }
 .bd-key { display: inline-flex; align-items: center; gap: 6px; }
 .bd-key i { width: 2px; height: 12px; background: var(--watch); display: inline-block; }
@@ -405,10 +405,13 @@ async function renderBreakdown(key, c, setCompare) {
   if (!box) return;
   // Headline reference: the y/y of this card when it is a y/y measure, else the first breakdown's headline.
   const headline = /y\/y/.test(c.units) ? c.value : null;
-  const all = b.groups.flatMap(g => g.items.map(i => i.yoy)).concat(headline ?? []).filter(v => v !== null);
-  const lo = Math.min(0, ...all), hi = Math.max(0, ...all), span = hi - lo || 1;
-  const pos = v => ((v - lo) / span * 100).toFixed(2) + "%";
-  const bar = v => {
+  // Each group gets its own scale, so one outlier (e.g. gasoline) doesn't flatten the rest.
+  const scaleFor = items => {
+    const vals = items.map(i => i.yoy).concat(headline ?? []).filter(v => v !== null);
+    const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = hi - lo || 1;
+    return v => ((v - lo) / span * 100).toFixed(2) + "%";
+  };
+  const bar = (v, pos) => {
     if (v === null) return "";
     const a = Math.min(v, 0), z = Math.max(v, 0);
     return `<span class="bd-bar"><span class="axis0" style="left:${pos(0)}"></span>
@@ -421,19 +424,19 @@ async function renderBreakdown(key, c, setCompare) {
   box.innerHTML = `<section class="bd" aria-label="${esc(b.title)}">
     <h4>${esc(b.title)}</h4>
     <p class="bd-intro">Year-over-year change by component, ${when}.
-      ${headline !== null ? `<span class="bd-key"><i></i>marks ${esc(c.name)} at ${fmtNum(headline, 1)}%</span>; darker bars are running hotter than it.` : ""}
+      ${headline !== null ? `<span class="bd-key"><i></i>marks ${esc(c.name)} at ${fmtNum(headline, 1)}%</span>; solid bars are running hotter than it, faded bars cooler.` : ""}
       Select a component to compare it on the chart.</p>
-    ${b.groups.map(g => `<div class="bd-group"><h5>${esc(g.name)}</h5>
+    ${b.groups.map(g => { const pos = scaleFor(g.items); return `<div class="bd-group"><h5>${esc(g.name)}</h5>
       <div class="bd-row bd-head${mom}" aria-hidden="true"><span></span><span></span><span class="bd-val">y/y</span>
         <span class="bd-sub">vs ${MONTHS[(parseISO(b.date).getUTCMonth() + 11) % 12]}</span>${b.mom ? `<span class="bd-sub">m/m</span>` : ""}</div>
       ${g.items.slice().sort((p, q) => (q.yoy ?? -1e9) - (p.yoy ?? -1e9)).map(i => `
         <button type="button" class="bd-row${mom}" data-cmp="${i.id}" aria-pressed="false"
           aria-label="${esc(i.name)}: ${fmtNum(i.yoy, 1)}% year over year. Compare on chart">
-          <span class="bd-name">${esc(i.name)}</span>${bar(i.yoy)}
+          <span class="bd-name">${esc(i.name)}</span>${bar(i.yoy, pos)}
           <span class="bd-val">${fmtNum(i.yoy, 1)}%</span>
           <span class="bd-sub" title="Change in the year-over-year rate since the previous month">${i.yoy !== null && i.yoy_prior !== null ? sign(i.yoy - i.yoy_prior) + " pts" : "–"}</span>
           ${b.mom ? `<span class="bd-sub">${sign(i.mom)}%</span>` : ""}
-        </button>`).join("")}</div>`).join("")}
+        </button>`).join("")}</div>`; }).join("")}
     ${b.note ? `<p class="note">${esc(b.note)}</p>` : ""}
     <p class="note">${esc(b.source_note || "")}</p>
   </section>`;

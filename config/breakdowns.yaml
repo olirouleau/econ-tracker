@@ -1,0 +1,50 @@
+# =====================================================================
+# Drill-down breakdowns shown in an indicator's detail view.
+#
+# Each breakdown lists groups of component series. Every component is
+# shown as its year-over-year % change (and month-over-month when mom: true,
+# which only makes sense for seasonally adjusted series).
+#   show_on: indicator ids whose detail view shows this breakdown
+#   source/series/table: same meaning as in indicators.yaml
+# =====================================================================
+
+us_cpi:
+  title: What's driving US inflation
+  show_on: [us_cpi, us_core_cpi]
+  mom: true
+  source_note: BLS CPI-U components, seasonally adjusted, via FRED.
+  groups:
+    - name: Major groups
+      items:
+        - {id: us_cpi_food, name: Food, source: fred, series: CPIUFDSL}
+        - {id: us_cpi_energy, name: Energy, source: fred, series: CPIENGSL}
+        - {id: us_cpi_core_goods, name: Core goods, source: fred, series: CUSR0000SACL1E}
+        - {id: us_cpi_shelter, name: Shelter, source: fred, series: CUSR0000SAH1}
+        - {id: us_cpi_core_services, name: Services excluding energy, source: fred, series: CUSR0000SASLE}
+        - {id: us_cpi_supercore, name: "Services excluding energy and shelter (supercore)", source: fred, series: CUSR0000SASL2RS}
+    - name: Details
+      items:
+        - {id: us_cpi_food_home, name: Food at home, source: fred, series: CUSR0000SAF11}
+        - {id: us_cpi_food_away, name: Food away from home, source: fred, series: CUSR0000SEFV}
+        - {id: us_cpi_gasoline, name: Gasoline, source: fred, series: CUSR0000SETB01}
+        - {id: us_cpi_electricity, name: Electricity, source: fred, series: CUSR0000SEHF01}
+        - {id: us_cpi_new_vehicles, name: New vehicles, source: fred, series: CUSR0000SETA01}
+        - {id: us_cpi_used_vehicles, name: Used cars and trucks, source: fred, series: CUSR0000SETA02}
+        - {id: us_cpi_apparel, name: Apparel, source: fred, series: CPIAPPSL}
+        - {id: us_cpi_rent, name: Rent of primary residence, source: fred, series: CUSR0000SEHA}
+        - {id: us_cpi_oer, name: Owners' equivalent rent, source: fred, series: CUSR0000SEHC}
+        - {id: us_cpi_medical, name: Medical care services, source: fred, series: CUSR0000SAM2}
+        - {id: us_cpi_transport_svc, name: Transportation services, source: fred, series: CUSR0000SAS4}
+
+ca_cpi:
+  title: What's driving Canadian inflation
+  show_on: [ca_cpi, ca_cpi_trim, ca_cpi_median]
+  mom: false            # table 18-10-0004-01 is not seasonally adjusted
+  source_note: Statistics Canada table 18-10-0004-01, not seasonally adjusted.
+  groups:
+    - name: Major components
+      items: []         # filled in after the vector lookup
+    - name: Special aggregates
+      items: []
+    - name: Provinces
+      items: []

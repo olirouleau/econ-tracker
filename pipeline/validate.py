@@ -25,6 +25,22 @@ for ind in cfg["indicators"]:
     except Exception as e:
         rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | ERROR: {str(e)[:120]} | | | FIX |")
 
+# Breakdown components (config/breakdowns.yaml)
+try:
+    import breakdowns
+    for key, spec in breakdowns.load_config().items():
+        for c in breakdowns.components(spec):
+            ind = {"id": c["id"], "source": c["source"], "series": c["series"], "freq": "M", "table": c.get("table")}
+            try:
+                raw, meta = fetch_raw(ind, 2)
+                last = raw[-1] if raw else ("-", "-")
+                rows.append(f"| {c['name']} ({key}) | {c['source']} | {c['series']} | "
+                            f"{(meta.get('title') or '?').replace('|', '/')} | {last[0]} | {last[1]} | |")
+            except Exception as e:
+                rows.append(f"| {c['name']} ({key}) | {c['source']} | {c['series']} | ERROR: {str(e)[:120]} | | | FIX |")
+except Exception as e:
+    rows.append(f"| breakdowns | | | ERROR: {str(e)[:120]} | | | FIX |")
+
 table = "\n".join(rows)
 print(table)
 summary = os.environ.get("GITHUB_STEP_SUMMARY")

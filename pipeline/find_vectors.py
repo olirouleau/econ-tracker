@@ -19,11 +19,21 @@ import requests
 WDS = "https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/{pid}/en"
 SKIP = {"REF_DATE", "GEO", "DGUID", "UOM", "UOM_ID", "SCALAR_FACTOR", "SCALAR_ID", "VECTOR",
         "COORDINATE", "VALUE", "STATUS", "SYMBOL", "TERMINATED", "DECIMALS"}
-MAX_ROWS = 40
+MAX_ROWS = 60
 
-# What we still need: (label, table, keywords that must all appear)
+# What we still need: (label, table, keywords that must all appear, options)
+#   options: exact=[names] matches a series where one description part equals one of them;
+#            geo=None searches every region and puts the region in the description.
+CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishings and equipment",
+                "Clothing and footwear", "Transportation", "Health and personal care",
+                "Recreation, education and reading",
+                "Alcoholic beverages, tobacco products and recreational cannabis",
+                "Energy", "Gasoline", "All-items excluding food and energy", "Goods", "Services",
+                "Rent", "Mortgage interest cost", "Electricity",
+                "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    ("CA core inflation measures", "18-10-0256-01", ["year-over-year"]),
+    ("CA CPI components (Canada)", "18-10-0004-01", [], {"exact": CPI_PRODUCTS}),
+    ("CA CPI all-items by province", "18-10-0004-01", [], {"exact": ["All-items"], "geo": None}),
 ]
 
 
@@ -37,7 +47,7 @@ def download_table(table):
     return zipfile.ZipFile(io.BytesIO(z.content)), pid
 
 
-def search(table, keywords, geo="Canada"):
+def search(table, keywords, geo="Canada", exact=None):
     zf, pid = download_table(table)
     name = next(n for n in zf.namelist() if n.startswith(pid) and "MetaData" not in n)
     latest, examples = {}, {}
@@ -48,6 +58,10 @@ def search(table, keywords, geo="Canada"):
             if geo and row.get("GEO") != geo:
                 continue
             desc = " / ".join(row[c] for c in dims)
+            if exact is not None and not any(row[c] in exact for c in dims):
+                continue
+            if not geo:
+                desc = f"{row.get('GEO')} / {desc}"
             if len(examples) < 15:
                 examples.setdefault(desc, row["VECTOR"])
             if not all(k.lower() in desc.lower() for k in keywords):
@@ -59,10 +73,12 @@ def search(table, keywords, geo="Canada"):
     return dims, latest, examples
 
 
-def run(label, table, keywords):
-    lines = [f"### {label} — table {table}", f"Keywords: {', '.join(keywords)}", ""]
+def run(label, table, keywords, options=None):
+    options = options or {}
+    lines = [f"### {label} — table {table}", f"Keywords: {', '.join(keywords) or '(exact names)'}", ""]
     try:
-        dims, found, examples = search(table, keywords)
+        dims, found, examples = search(table, keywords, geo=options.get("geo", "Canada"),
+                                       exact=options.get("exact"))
     except Exception as e:
         return "\n".join(lines + [f"ERROR: {str(e)[:200]}", ""])
     if not found:
@@ -79,7 +95,7 @@ def run(label, table, keywords):
 
 
 def main():
-    jobs = [("Custom search", sys.argv[1], sys.argv[2:])] if len(sys.argv) > 1 else SEARCHES
+    jobs = [("Custom search", sys.argv[1], sys.argv[2:], {})] if len(sys.argv) > 1 else SEARCHES
     report = "## StatCan vector lookup\n\n" + "\n".join(run(*j) for j in jobs)
     print(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

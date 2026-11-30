@@ -124,10 +124,21 @@ def main():
     cfg = load_config()
     print("Fetching indicators...")
     latest, series = build(cfg)
+    bds = {}
+    try:
+        import breakdowns
+        bds = breakdowns.build_all(fetch_raw)
+    except Exception as e:  # breakdowns must never block the data update
+        print(f"  Breakdowns failed: {e}")
+    latest["breakdowns"] = {card: key for key, b in bds.items() for card in b["show_on"]}
     (DATA / "series").mkdir(parents=True, exist_ok=True)
+    (DATA / "breakdowns").mkdir(parents=True, exist_ok=True)
     changed = write_if_changed(DATA / "latest.json", latest, stamp_key="generated_at")
     for sid, pts in series.items():
         changed |= write_if_changed(DATA / "series" / f"{sid}.json", {"id": sid, "points": pts})
+    for key, b in bds.items():
+        changed |= write_if_changed(DATA / "breakdowns" / f"{key}.json", b)
+        print(f"  breakdown {key}: {sum(len(g['items']) for g in b['groups'])} components, {len(b['errors'])} errors")
     try:
         import econ_calendar
         print("Building calendar...")

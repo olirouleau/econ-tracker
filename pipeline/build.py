@@ -33,7 +33,7 @@ def fetch_raw(ind, history_years):
         return sources.fred_series(sid, start)
     if src == "statcan":
         n = history_years * T.PERIODS_PER_YEAR.get(ind["freq"], 12) + 13
-        return sources.statcan_series(sid, n)
+        return sources.statcan_series(sid, n, ind.get("table"))
     if src == "boc":
         return sources.boc_series(sid, start)
     raise ValueError(f"Unknown source {src}")

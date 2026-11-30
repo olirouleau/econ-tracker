@@ -4,7 +4,11 @@ Every fetch function returns (points, meta):
   points = [(iso_date_str, float), ...] sorted oldest -> newest
   meta   = dict with whatever descriptive info the source gives us
 """
+import csv
+import io
 import os
+import zipfile
+
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -51,7 +55,49 @@ def fred_info(series_id):
 
 
 # ----------------------------- Statistics Canada ---------------------------
-def statcan_series(vector_id, latest_n):
+def statcan_series(vector_id, latest_n, table=None):
+    """Fetch one StatCan vector; fall back to the full-table CSV if the API refuses."""
+    try:
+        return _statcan_wds(vector_id, latest_n)
+    except Exception as first_error:
+        if not table:
+            raise
+        try:
+            return statcan_from_table_csv(vector_id, table)
+        except Exception as second_error:
+            raise RuntimeError(f"WDS: {first_error} | table CSV: {second_error}")
+
+
+_table_cache = {}
+
+
+def statcan_from_table_csv(vector_id, table):
+    pid = table.replace("-", "")[:8]
+    if pid not in _table_cache:
+        r = _session.get(f"{STATCAN_BASE}getFullTableDownloadCSV/{pid}/en", timeout=TIMEOUT)
+        r.raise_for_status()
+        z = _session.get(r.json()["object"], timeout=600)
+        z.raise_for_status()
+        _table_cache[pid] = z.content
+    zf = zipfile.ZipFile(io.BytesIO(_table_cache[pid]))
+    name = next(n for n in zf.namelist() if n.startswith(pid) and "MetaData" not in n)
+    target, points = f"v{int(vector_id)}", []
+    with zf.open(name) as f:
+        for row in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")):
+            if row.get("VECTOR") == target and row.get("VALUE") not in (None, ""):
+                ref = row["REF_DATE"]
+                ref = ref + "-01" if len(ref) == 7 else ref + "-01-01" if len(ref) == 4 else ref[:10]
+                points.append((ref, float(row["VALUE"])))
+    if not points:
+        raise RuntimeError(f"{target} not found in table {table}")
+    points.sort()
+    meta = {"title": f"{target} (from full table {table})", "product_id": pid,
+            "last_updated": None,
+            "url": f"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={pid}01"}
+    return points, meta
+
+
+def _statcan_wds(vector_id, latest_n):
     # WDS sometimes answers 409 Conflict (e.g. while a table is being refreshed on
     # release day); retry with shorter histories before giving up.
     for n in dict.fromkeys([int(latest_n), 120, 40]):

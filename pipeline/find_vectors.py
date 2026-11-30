@@ -23,7 +23,7 @@ MAX_ROWS = 40
 
 # What we still need: (label, table, keywords that must all appear)
 SEARCHES = [
-    ("CA retail sales (current table)", "20-10-0056-01", ["retail trade", "seasonally adjusted"]),
+    ("CA core inflation measures", "18-10-0256-01", ["year-over-year"]),
 ]
 
 

@@ -52,8 +52,13 @@ def fred_info(series_id):
 
 # ----------------------------- Statistics Canada ---------------------------
 def statcan_series(vector_id, latest_n):
-    body = [{"vectorId": int(vector_id), "latestN": int(latest_n)}]
-    r = _session.post(STATCAN_BASE + "getDataFromVectorsAndLatestNPeriods", json=body, timeout=TIMEOUT)
+    # WDS sometimes answers 409 Conflict (e.g. while a table is being refreshed on
+    # release day); retry with shorter histories before giving up.
+    for n in dict.fromkeys([int(latest_n), 120, 40]):
+        body = [{"vectorId": int(vector_id), "latestN": n}]
+        r = _session.post(STATCAN_BASE + "getDataFromVectorsAndLatestNPeriods", json=body, timeout=TIMEOUT)
+        if r.status_code != 409:
+            break
     r.raise_for_status()
     item = r.json()[0]
     if item.get("status") != "SUCCESS":

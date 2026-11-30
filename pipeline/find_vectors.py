@@ -23,12 +23,7 @@ MAX_ROWS = 40
 
 # What we still need: (label, table, keywords that must all appear)
 SEARCHES = [
-    ("CA real GDP, quarterly", "36-10-0104-01", ["gross domestic product at market prices", "chained"]),
-    ("CA real GDP, monthly", "36-10-0434-01", ["all industries", "chained", "seasonally adjusted"]),
-    ("CA retail sales", "20-10-0008-01", ["retail trade", "seasonally adjusted"]),
-    ("CA housing starts", "34-10-0158-01", ["total"]),
-    ("CA average hourly wages", "14-10-0063-01", ["average hourly wage rate", "total employees"]),
-    ("CA IPPI", "18-10-0266-01", ["total"]),
+    ("CA retail sales (current table)", "20-10-0056-01", ["retail trade", "seasonally adjusted"]),
 ]
 
 

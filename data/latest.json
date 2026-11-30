@@ -6390,7 +6390,9 @@
   "ca_employment": "ca_jobs",
   "ca_unrate": "ca_unrate_prov",
   "us_gdp": "us_gdp_parts",
-  "ca_gdp_m": "ca_gdp_industries"
+  "ca_gdp_m": "ca_gdp_industries",
+  "us_ppi": "us_ppi",
+  "ca_ippi": "ca_ippi"
  },
- "generated_at": "2026-11-30T14:57:44+00:00"
+ "generated_at": "2026-11-30T15:24:49+00:00"
 }

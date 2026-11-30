@@ -3,11 +3,11 @@
   "US": {
    "score": 65,
    "themes": {
-    "Growth": 100,
     "Consumer": 33,
-    "Labour": 80,
+    "Growth": 100,
     "Inflation": 10,
-    "Policy & Markets": 100
+    "Labour": 80,
+    "Markets": 100
    },
    "green": 7,
    "amber": 1,
@@ -16,11 +16,11 @@
   "CA": {
    "score": 72,
    "themes": {
-    "Growth": 75,
     "Consumer": 75,
-    "Labour": 62,
+    "Growth": 75,
     "Inflation": 50,
-    "Policy & Markets": 100
+    "Labour": 62,
+    "Markets": 100
    },
    "green": 7,
    "amber": 3,
@@ -29,98 +29,12 @@
  },
  "cards": [
   {
-   "id": "us_gdp",
-   "country": "US",
-   "category": "Growth",
-   "name": "Real GDP",
-   "units": "% q/q ann.",
-   "freq": "Q",
-   "release": "GDP",
-   "signal": "green",
-   "source": "fred",
-   "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
-   "source_title": "Real Gross Domestic Product",
-   "last_updated": "2026-11-25 07:55:45-06",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green above 1.5, amber between 0 and 1.5, red otherwise.",
-   "date": "2026-07-01",
-   "value": 4.3,
-   "prior_date": "2026-04-01",
-   "prior_value": 2.2,
-   "change": 2.1,
-   "year_ago_value": 3.9,
-   "spark": [
-    [
-     "2022-10-01",
-     2.7
-    ],
-    [
-     "2023-01-01",
-     3.4
-    ],
-    [
-     "2023-04-01",
-     2.2
-    ],
-    [
-     "2023-07-01",
-     4.5
-    ],
-    [
-     "2023-10-01",
-     3.6
-    ],
-    [
-     "2024-01-01",
-     1.4
-    ],
-    [
-     "2024-04-01",
-     3.6
-    ],
-    [
-     "2024-07-01",
-     3.2
-    ],
-    [
-     "2024-10-01",
-     2.4
-    ],
-    [
-     "2025-01-01",
-     0.1
-    ],
-    [
-     "2025-04-01",
-     4.0
-    ],
-    [
-     "2025-07-01",
-     3.9
-    ],
-    [
-     "2025-10-01",
-     0.2
-    ],
-    [
-     "2026-01-01",
-     2.5
-    ],
-    [
-     "2026-04-01",
-     2.2
-    ],
-    [
-     "2026-07-01",
-     4.3
-    ]
-   ]
-  },
-  {
    "id": "us_retail",
    "country": "US",
    "category": "Consumer",
+   "pillar": "consumer",
+   "subcategory": "retail",
+   "cycle": "coincident",
    "name": "Retail sales",
    "units": "% m/m",
    "freq": "M",
@@ -290,6 +204,9 @@
    "id": "us_housing",
    "country": "US",
    "category": "Consumer",
+   "pillar": "consumer",
+   "subcategory": "housing",
+   "cycle": "leading",
    "name": "Housing starts",
    "units": "k, SAAR",
    "freq": "M",
@@ -459,6 +376,9 @@
    "id": "us_sentiment",
    "country": "US",
    "category": "Consumer",
+   "pillar": "consumer",
+   "subcategory": "confidence",
+   "cycle": "leading",
    "name": "UMich consumer sentiment",
    "units": "index",
    "freq": "M",
@@ -625,9 +545,2260 @@
    ]
   },
   {
+   "id": "ca_retail",
+   "country": "CA",
+   "category": "Consumer",
+   "pillar": "consumer",
+   "subcategory": "retail",
+   "cycle": "coincident",
+   "name": "Retail sales",
+   "units": "% m/m",
+   "freq": "M",
+   "release": "Retail Trade",
+   "signal": "green",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010005601",
+   "source_title": "Canada;Retail trade;Total retail sales;Seasonally adjusted",
+   "last_updated": "2026-11-20T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green between 0.2 and 1.5, amber between -0.3 and 3, red otherwise.",
+   "date": "2026-09-01",
+   "value": 0.8,
+   "prior_date": "2026-08-01",
+   "prior_value": 1.4,
+   "change": -0.6,
+   "year_ago_value": -1.0,
+   "spark": [
+    [
+     "2023-10-01",
+     -0.1
+    ],
+    [
+     "2023-11-01",
+     -0.3
+    ],
+    [
+     "2023-12-01",
+     -0.2
+    ],
+    [
+     "2024-01-01",
+     1.2
+    ],
+    [
+     "2024-02-01",
+     0.1
+    ],
+    [
+     "2024-03-01",
+     -0.8
+    ],
+    [
+     "2024-04-01",
+     0.9
+    ],
+    [
+     "2024-05-01",
+     -0.5
+    ],
+    [
+     "2024-06-01",
+     -0.7
+    ],
+    [
+     "2024-07-01",
+     2.0
+    ],
+    [
+     "2024-08-01",
+     -0.3
+    ],
+    [
+     "2024-09-01",
+     1.1
+    ],
+    [
+     "2024-10-01",
+     1.1
+    ],
+    [
+     "2024-11-01",
+     0.0
+    ],
+    [
+     "2024-12-01",
+     2.6
+    ],
+    [
+     "2025-01-01",
+     -0.4
+    ],
+    [
+     "2025-02-01",
+     -1.7
+    ],
+    [
+     "2025-03-01",
+     1.3
+    ],
+    [
+     "2025-04-01",
+     0.2
+    ],
+    [
+     "2025-05-01",
+     -1.1
+    ],
+    [
+     "2025-06-01",
+     1.4
+    ],
+    [
+     "2025-07-01",
+     -0.6
+    ],
+    [
+     "2025-08-01",
+     0.9
+    ],
+    [
+     "2025-09-01",
+     -1.0
+    ],
+    [
+     "2025-10-01",
+     0.1
+    ],
+    [
+     "2025-11-01",
+     1.2
+    ],
+    [
+     "2025-12-01",
+     -0.4
+    ],
+    [
+     "2026-01-01",
+     1.3
+    ],
+    [
+     "2026-02-01",
+     0.6
+    ],
+    [
+     "2026-03-01",
+     0.9
+    ],
+    [
+     "2026-04-01",
+     0.4
+    ],
+    [
+     "2026-05-01",
+     1.1
+    ],
+    [
+     "2026-06-01",
+     0.7
+    ],
+    [
+     "2026-07-01",
+     -0.9
+    ],
+    [
+     "2026-08-01",
+     1.4
+    ],
+    [
+     "2026-09-01",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "ca_housing",
+   "country": "CA",
+   "category": "Consumer",
+   "pillar": "consumer",
+   "subcategory": "housing",
+   "cycle": "leading",
+   "name": "Housing starts",
+   "units": "k, SAAR",
+   "freq": "M",
+   "release": "Housing Starts (CMHC)",
+   "signal": "amber",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015801",
+   "source_title": "Canada",
+   "last_updated": "2026-11-18T08:30",
+   "decimals": 0,
+   "note": null,
+   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when rising, amber when roughly flat (within 10), red when moving the wrong way.",
+   "date": "2026-10-01",
+   "value": 245.0,
+   "prior_date": "2026-09-01",
+   "prior_value": 250.0,
+   "change": -6.0,
+   "year_ago_value": 231.0,
+   "spark": [
+    [
+     "2023-11-01",
+     208.0
+    ],
+    [
+     "2023-12-01",
+     254.0
+    ],
+    [
+     "2024-01-01",
+     229.0
+    ],
+    [
+     "2024-02-01",
+     264.0
+    ],
+    [
+     "2024-03-01",
+     243.0
+    ],
+    [
+     "2024-04-01",
+     240.0
+    ],
+    [
+     "2024-05-01",
+     258.0
+    ],
+    [
+     "2024-06-01",
+     246.0
+    ],
+    [
+     "2024-07-01",
+     276.0
+    ],
+    [
+     "2024-08-01",
+     215.0
+    ],
+    [
+     "2024-09-01",
+     227.0
+    ],
+    [
+     "2024-10-01",
+     244.0
+    ],
+    [
+     "2024-11-01",
+     263.0
+    ],
+    [
+     "2024-12-01",
+     233.0
+    ],
+    [
+     "2025-01-01",
+     234.0
+    ],
+    [
+     "2025-02-01",
+     222.0
+    ],
+    [
+     "2025-03-01",
+     214.0
+    ],
+    [
+     "2025-04-01",
+     282.0
+    ],
+    [
+     "2025-05-01",
+     279.0
+    ],
+    [
+     "2025-06-01",
+     284.0
+    ],
+    [
+     "2025-07-01",
+     294.0
+    ],
+    [
+     "2025-08-01",
+     244.0
+    ],
+    [
+     "2025-09-01",
+     281.0
+    ],
+    [
+     "2025-10-01",
+     231.0
+    ],
+    [
+     "2025-11-01",
+     253.0
+    ],
+    [
+     "2025-12-01",
+     282.0
+    ],
+    [
+     "2026-01-01",
+     237.0
+    ],
+    [
+     "2026-02-01",
+     249.0
+    ],
+    [
+     "2026-03-01",
+     240.0
+    ],
+    [
+     "2026-04-01",
+     271.0
+    ],
+    [
+     "2026-05-01",
+     254.0
+    ],
+    [
+     "2026-06-01",
+     240.0
+    ],
+    [
+     "2026-07-01",
+     246.0
+    ],
+    [
+     "2026-08-01",
+     242.0
+    ],
+    [
+     "2026-09-01",
+     250.0
+    ],
+    [
+     "2026-10-01",
+     245.0
+    ]
+   ]
+  },
+  {
+   "id": "us_gdp",
+   "country": "US",
+   "category": "Growth",
+   "pillar": "growth",
+   "subcategory": "gdp",
+   "cycle": "coincident",
+   "name": "Real GDP",
+   "units": "% q/q ann.",
+   "freq": "Q",
+   "release": "GDP",
+   "signal": "green",
+   "source": "fred",
+   "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+   "source_title": "Real Gross Domestic Product",
+   "last_updated": "2026-11-25 07:55:45-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green above 1.5, amber between 0 and 1.5, red otherwise.",
+   "date": "2026-07-01",
+   "value": 4.3,
+   "prior_date": "2026-04-01",
+   "prior_value": 2.2,
+   "change": 2.1,
+   "year_ago_value": 3.9,
+   "spark": [
+    [
+     "2022-10-01",
+     2.7
+    ],
+    [
+     "2023-01-01",
+     3.4
+    ],
+    [
+     "2023-04-01",
+     2.2
+    ],
+    [
+     "2023-07-01",
+     4.5
+    ],
+    [
+     "2023-10-01",
+     3.6
+    ],
+    [
+     "2024-01-01",
+     1.4
+    ],
+    [
+     "2024-04-01",
+     3.6
+    ],
+    [
+     "2024-07-01",
+     3.2
+    ],
+    [
+     "2024-10-01",
+     2.4
+    ],
+    [
+     "2025-01-01",
+     0.1
+    ],
+    [
+     "2025-04-01",
+     4.0
+    ],
+    [
+     "2025-07-01",
+     3.9
+    ],
+    [
+     "2025-10-01",
+     0.2
+    ],
+    [
+     "2026-01-01",
+     2.5
+    ],
+    [
+     "2026-04-01",
+     2.2
+    ],
+    [
+     "2026-07-01",
+     4.3
+    ]
+   ]
+  },
+  {
+   "id": "ca_gdp",
+   "country": "CA",
+   "category": "Growth",
+   "pillar": "growth",
+   "subcategory": "gdp",
+   "cycle": "coincident",
+   "name": "Real GDP (quarterly)",
+   "units": "% q/q ann.",
+   "freq": "Q",
+   "release": "GDP (quarterly)",
+   "signal": "green",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401",
+   "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Gross domestic product at market prices",
+   "last_updated": "2026-11-30T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green above 1.5, amber between 0 and 1.5, red otherwise.",
+   "date": "2026-07-01",
+   "value": 2.2,
+   "prior_date": "2026-04-01",
+   "prior_value": 4.1,
+   "change": -1.9,
+   "year_ago_value": 1.3,
+   "spark": [
+    [
+     "2022-10-01",
+     0.3
+    ],
+    [
+     "2023-01-01",
+     4.2
+    ],
+    [
+     "2023-04-01",
+     0.9
+    ],
+    [
+     "2023-07-01",
+     0.2
+    ],
+    [
+     "2023-10-01",
+     0.2
+    ],
+    [
+     "2024-01-01",
+     3.3
+    ],
+    [
+     "2024-04-01",
+     2.5
+    ],
+    [
+     "2024-07-01",
+     3.7
+    ],
+    [
+     "2024-10-01",
+     2.9
+    ],
+    [
+     "2025-01-01",
+     3.7
+    ],
+    [
+     "2025-04-01",
+     -1.5
+    ],
+    [
+     "2025-07-01",
+     1.3
+    ],
+    [
+     "2025-10-01",
+     -0.6
+    ],
+    [
+     "2026-01-01",
+     0.9
+    ],
+    [
+     "2026-04-01",
+     4.1
+    ],
+    [
+     "2026-07-01",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "ca_gdp_m",
+   "country": "CA",
+   "category": "Growth",
+   "pillar": "growth",
+   "subcategory": "gdp",
+   "cycle": "coincident",
+   "name": "Real GDP (monthly, by industry)",
+   "units": "% m/m",
+   "freq": "M",
+   "release": "GDP by industry",
+   "signal": "amber",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401",
+   "source_title": "Canada;Seasonally adjusted at annual rates;Chained (2017) dollars;All industries",
+   "last_updated": "2026-11-30T08:30",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "Judged on the average of the last 3 months. Green above 0.1, amber between -0.1 and 0.1, red otherwise. Current 3-period average: -0.08.",
+   "date": "2026-09-01",
+   "value": -0.28,
+   "prior_date": "2026-08-01",
+   "prior_value": 0.03,
+   "change": -0.31,
+   "year_ago_value": 0.29,
+   "spark": [
+    [
+     "2023-10-01",
+     0.07
+    ],
+    [
+     "2023-11-01",
+     0.23
+    ],
+    [
+     "2023-12-01",
+     -0.14
+    ],
+    [
+     "2024-01-01",
+     0.42
+    ],
+    [
+     "2024-02-01",
+     0.57
+    ],
+    [
+     "2024-03-01",
+     -0.05
+    ],
+    [
+     "2024-04-01",
+     0.39
+    ],
+    [
+     "2024-05-01",
+     0.08
+    ],
+    [
+     "2024-06-01",
+     0.23
+    ],
+    [
+     "2024-07-01",
+     0.23
+    ],
+    [
+     "2024-08-01",
+     0.25
+    ],
+    [
+     "2024-09-01",
+     0.34
+    ],
+    [
+     "2024-10-01",
+     0.42
+    ],
+    [
+     "2024-11-01",
+     -0.12
+    ],
+    [
+     "2024-12-01",
+     0.24
+    ],
+    [
+     "2025-01-01",
+     0.68
+    ],
+    [
+     "2025-02-01",
+     0.02
+    ],
+    [
+     "2025-03-01",
+     0.03
+    ],
+    [
+     "2025-04-01",
+     -0.06
+    ],
+    [
+     "2025-05-01",
+     -0.23
+    ],
+    [
+     "2025-06-01",
+     -0.09
+    ],
+    [
+     "2025-07-01",
+     0.54
+    ],
+    [
+     "2025-08-01",
+     -0.12
+    ],
+    [
+     "2025-09-01",
+     0.29
+    ],
+    [
+     "2025-10-01",
+     -0.25
+    ],
+    [
+     "2025-11-01",
+     0.11
+    ],
+    [
+     "2025-12-01",
+     0.09
+    ],
+    [
+     "2026-01-01",
+     0.03
+    ],
+    [
+     "2026-02-01",
+     0.19
+    ],
+    [
+     "2026-03-01",
+     -0.12
+    ],
+    [
+     "2026-04-01",
+     0.64
+    ],
+    [
+     "2026-05-01",
+     0.41
+    ],
+    [
+     "2026-06-01",
+     0.47
+    ],
+    [
+     "2026-07-01",
+     0.0
+    ],
+    [
+     "2026-08-01",
+     0.03
+    ],
+    [
+     "2026-09-01",
+     -0.28
+    ]
+   ]
+  },
+  {
+   "id": "us_cpi",
+   "country": "US",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "headline_core",
+   "cycle": "lagging",
+   "name": "CPI (headline)",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "CPI",
+   "signal": "red",
+   "source": "fred",
+   "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+   "source_title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+   "last_updated": "2026-11-10 08:12:46-06",
+   "decimals": 1,
+   "note": "The source has no value for Oct 2025, so year-over-year figures that compare against it use an estimate from the neighbouring months.",
+   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "date": "2026-10-01",
+   "value": 3.9,
+   "prior_date": "2026-09-01",
+   "prior_value": 3.7,
+   "change": 0.2,
+   "year_ago_value": 3.0,
+   "spark": [
+    [
+     "2023-10-01",
+     3.3
+    ],
+    [
+     "2023-11-01",
+     3.1
+    ],
+    [
+     "2023-12-01",
+     3.3
+    ],
+    [
+     "2024-01-01",
+     3.1
+    ],
+    [
+     "2024-02-01",
+     3.2
+    ],
+    [
+     "2024-03-01",
+     3.5
+    ],
+    [
+     "2024-04-01",
+     3.4
+    ],
+    [
+     "2024-05-01",
+     3.2
+    ],
+    [
+     "2024-06-01",
+     3.0
+    ],
+    [
+     "2024-07-01",
+     2.9
+    ],
+    [
+     "2024-08-01",
+     2.6
+    ],
+    [
+     "2024-09-01",
+     2.4
+    ],
+    [
+     "2024-10-01",
+     2.6
+    ],
+    [
+     "2024-11-01",
+     2.7
+    ],
+    [
+     "2024-12-01",
+     2.9
+    ],
+    [
+     "2025-01-01",
+     3.0
+    ],
+    [
+     "2025-02-01",
+     2.8
+    ],
+    [
+     "2025-03-01",
+     2.4
+    ],
+    [
+     "2025-04-01",
+     2.3
+    ],
+    [
+     "2025-05-01",
+     2.4
+    ],
+    [
+     "2025-06-01",
+     2.7
+    ],
+    [
+     "2025-07-01",
+     2.7
+    ],
+    [
+     "2025-08-01",
+     2.9
+    ],
+    [
+     "2025-09-01",
+     3.0
+    ],
+    [
+     "2025-11-01",
+     2.7
+    ],
+    [
+     "2025-12-01",
+     2.7
+    ],
+    [
+     "2026-01-01",
+     2.4
+    ],
+    [
+     "2026-02-01",
+     2.4
+    ],
+    [
+     "2026-03-01",
+     3.3
+    ],
+    [
+     "2026-04-01",
+     3.8
+    ],
+    [
+     "2026-05-01",
+     4.2
+    ],
+    [
+     "2026-06-01",
+     3.5
+    ],
+    [
+     "2026-07-01",
+     3.3
+    ],
+    [
+     "2026-08-01",
+     3.4
+    ],
+    [
+     "2026-09-01",
+     3.7
+    ],
+    [
+     "2026-10-01",
+     3.9
+    ]
+   ]
+  },
+  {
+   "id": "us_core_cpi",
+   "country": "US",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "headline_core",
+   "cycle": "lagging",
+   "name": "Core CPI",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "CPI",
+   "signal": "amber",
+   "source": "fred",
+   "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
+   "source_title": "Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average",
+   "last_updated": "2026-11-10 08:13:38-06",
+   "decimals": 1,
+   "note": "The source has no value for Oct 2025, so year-over-year figures that compare against it use an estimate from the neighbouring months.",
+   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "date": "2026-10-01",
+   "value": 2.8,
+   "prior_date": "2026-09-01",
+   "prior_value": 2.6,
+   "change": 0.2,
+   "year_ago_value": 3.0,
+   "spark": [
+    [
+     "2023-10-01",
+     4.0
+    ],
+    [
+     "2023-11-01",
+     4.0
+    ],
+    [
+     "2023-12-01",
+     3.9
+    ],
+    [
+     "2024-01-01",
+     3.9
+    ],
+    [
+     "2024-02-01",
+     3.8
+    ],
+    [
+     "2024-03-01",
+     3.8
+    ],
+    [
+     "2024-04-01",
+     3.6
+    ],
+    [
+     "2024-05-01",
+     3.4
+    ],
+    [
+     "2024-06-01",
+     3.3
+    ],
+    [
+     "2024-07-01",
+     3.2
+    ],
+    [
+     "2024-08-01",
+     3.3
+    ],
+    [
+     "2024-09-01",
+     3.3
+    ],
+    [
+     "2024-10-01",
+     3.3
+    ],
+    [
+     "2024-11-01",
+     3.3
+    ],
+    [
+     "2024-12-01",
+     3.2
+    ],
+    [
+     "2025-01-01",
+     3.3
+    ],
+    [
+     "2025-02-01",
+     3.1
+    ],
+    [
+     "2025-03-01",
+     2.8
+    ],
+    [
+     "2025-04-01",
+     2.8
+    ],
+    [
+     "2025-05-01",
+     2.8
+    ],
+    [
+     "2025-06-01",
+     2.9
+    ],
+    [
+     "2025-07-01",
+     3.1
+    ],
+    [
+     "2025-08-01",
+     3.1
+    ],
+    [
+     "2025-09-01",
+     3.0
+    ],
+    [
+     "2025-11-01",
+     2.6
+    ],
+    [
+     "2025-12-01",
+     2.6
+    ],
+    [
+     "2026-01-01",
+     2.5
+    ],
+    [
+     "2026-02-01",
+     2.5
+    ],
+    [
+     "2026-03-01",
+     2.6
+    ],
+    [
+     "2026-04-01",
+     2.7
+    ],
+    [
+     "2026-05-01",
+     2.8
+    ],
+    [
+     "2026-06-01",
+     2.6
+    ],
+    [
+     "2026-07-01",
+     2.5
+    ],
+    [
+     "2026-08-01",
+     2.4
+    ],
+    [
+     "2026-09-01",
+     2.6
+    ],
+    [
+     "2026-10-01",
+     2.8
+    ]
+   ]
+  },
+  {
+   "id": "us_pce",
+   "country": "US",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "headline_core",
+   "cycle": "lagging",
+   "name": "PCE price index",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "Personal Income and Outlays",
+   "signal": "red",
+   "source": "fred",
+   "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+   "source_title": "Personal Consumption Expenditures: Chain-type Price Index",
+   "last_updated": "2026-11-25 07:42:50-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "date": "2026-10-01",
+   "value": 3.8,
+   "prior_date": "2026-09-01",
+   "prior_value": 3.7,
+   "change": 0.2,
+   "year_ago_value": 2.7,
+   "spark": [
+    [
+     "2023-11-01",
+     2.9
+    ],
+    [
+     "2023-12-01",
+     2.9
+    ],
+    [
+     "2024-01-01",
+     2.7
+    ],
+    [
+     "2024-02-01",
+     2.8
+    ],
+    [
+     "2024-03-01",
+     3.0
+    ],
+    [
+     "2024-04-01",
+     2.8
+    ],
+    [
+     "2024-05-01",
+     2.7
+    ],
+    [
+     "2024-06-01",
+     2.6
+    ],
+    [
+     "2024-07-01",
+     2.6
+    ],
+    [
+     "2024-08-01",
+     2.4
+    ],
+    [
+     "2024-09-01",
+     2.3
+    ],
+    [
+     "2024-10-01",
+     2.4
+    ],
+    [
+     "2024-11-01",
+     2.5
+    ],
+    [
+     "2024-12-01",
+     2.6
+    ],
+    [
+     "2025-01-01",
+     2.6
+    ],
+    [
+     "2025-02-01",
+     2.6
+    ],
+    [
+     "2025-03-01",
+     2.3
+    ],
+    [
+     "2025-04-01",
+     2.3
+    ],
+    [
+     "2025-05-01",
+     2.5
+    ],
+    [
+     "2025-06-01",
+     2.6
+    ],
+    [
+     "2025-07-01",
+     2.6
+    ],
+    [
+     "2025-08-01",
+     2.7
+    ],
+    [
+     "2025-09-01",
+     2.8
+    ],
+    [
+     "2025-10-01",
+     2.7
+    ],
+    [
+     "2025-11-01",
+     2.7
+    ],
+    [
+     "2025-12-01",
+     2.8
+    ],
+    [
+     "2026-01-01",
+     2.7
+    ],
+    [
+     "2026-02-01",
+     2.8
+    ],
+    [
+     "2026-03-01",
+     3.4
+    ],
+    [
+     "2026-04-01",
+     3.6
+    ],
+    [
+     "2026-05-01",
+     3.8
+    ],
+    [
+     "2026-06-01",
+     3.5
+    ],
+    [
+     "2026-07-01",
+     3.4
+    ],
+    [
+     "2026-08-01",
+     3.5
+    ],
+    [
+     "2026-09-01",
+     3.7
+    ],
+    [
+     "2026-10-01",
+     3.8
+    ]
+   ]
+  },
+  {
+   "id": "us_core_pce",
+   "country": "US",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "headline_core",
+   "cycle": "lagging",
+   "name": "Core PCE",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "Personal Income and Outlays",
+   "signal": "red",
+   "source": "fred",
+   "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+   "source_title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+   "last_updated": "2026-11-25 07:42:53-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "date": "2026-10-01",
+   "value": 3.3,
+   "prior_date": "2026-09-01",
+   "prior_value": 3.1,
+   "change": 0.1,
+   "year_ago_value": 2.7,
+   "spark": [
+    [
+     "2023-11-01",
+     3.4
+    ],
+    [
+     "2023-12-01",
+     3.2
+    ],
+    [
+     "2024-01-01",
+     3.2
+    ],
+    [
+     "2024-02-01",
+     3.2
+    ],
+    [
+     "2024-03-01",
+     3.1
+    ],
+    [
+     "2024-04-01",
+     3.0
+    ],
+    [
+     "2024-05-01",
+     2.8
+    ],
+    [
+     "2024-06-01",
+     2.8
+    ],
+    [
+     "2024-07-01",
+     2.8
+    ],
+    [
+     "2024-08-01",
+     2.9
+    ],
+    [
+     "2024-09-01",
+     2.8
+    ],
+    [
+     "2024-10-01",
+     2.9
+    ],
+    [
+     "2024-11-01",
+     2.9
+    ],
+    [
+     "2024-12-01",
+     2.9
+    ],
+    [
+     "2025-01-01",
+     2.8
+    ],
+    [
+     "2025-02-01",
+     2.8
+    ],
+    [
+     "2025-03-01",
+     2.6
+    ],
+    [
+     "2025-04-01",
+     2.7
+    ],
+    [
+     "2025-05-01",
+     2.8
+    ],
+    [
+     "2025-06-01",
+     2.8
+    ],
+    [
+     "2025-07-01",
+     2.8
+    ],
+    [
+     "2025-08-01",
+     2.9
+    ],
+    [
+     "2025-09-01",
+     2.8
+    ],
+    [
+     "2025-10-01",
+     2.7
+    ],
+    [
+     "2025-11-01",
+     2.7
+    ],
+    [
+     "2025-12-01",
+     2.9
+    ],
+    [
+     "2026-01-01",
+     2.9
+    ],
+    [
+     "2026-02-01",
+     3.0
+    ],
+    [
+     "2026-03-01",
+     3.1
+    ],
+    [
+     "2026-04-01",
+     3.1
+    ],
+    [
+     "2026-05-01",
+     3.2
+    ],
+    [
+     "2026-06-01",
+     3.0
+    ],
+    [
+     "2026-07-01",
+     3.0
+    ],
+    [
+     "2026-08-01",
+     3.0
+    ],
+    [
+     "2026-09-01",
+     3.1
+    ],
+    [
+     "2026-10-01",
+     3.3
+    ]
+   ]
+  },
+  {
+   "id": "us_ppi",
+   "country": "US",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "producer",
+   "cycle": null,
+   "name": "PPI (final demand)",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "PPI",
+   "signal": "red",
+   "source": "fred",
+   "source_url": "https://fred.stlouisfed.org/series/PPIFIS",
+   "source_title": "Producer Price Index by Commodity: Final Demand",
+   "last_updated": "2026-11-13 09:20:45-06",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 1 points of the 2% target, amber within 2.5, red beyond that.",
+   "date": "2026-10-01",
+   "value": 6.5,
+   "prior_date": "2026-09-01",
+   "prior_value": 6.3,
+   "change": 0.2,
+   "year_ago_value": 2.8,
+   "spark": [
+    [
+     "2023-11-01",
+     0.8
+    ],
+    [
+     "2023-12-01",
+     1.0
+    ],
+    [
+     "2024-01-01",
+     1.0
+    ],
+    [
+     "2024-02-01",
+     1.6
+    ],
+    [
+     "2024-03-01",
+     2.0
+    ],
+    [
+     "2024-04-01",
+     2.3
+    ],
+    [
+     "2024-05-01",
+     2.6
+    ],
+    [
+     "2024-06-01",
+     3.0
+    ],
+    [
+     "2024-07-01",
+     2.4
+    ],
+    [
+     "2024-08-01",
+     2.1
+    ],
+    [
+     "2024-09-01",
+     2.1
+    ],
+    [
+     "2024-10-01",
+     2.8
+    ],
+    [
+     "2024-11-01",
+     2.9
+    ],
+    [
+     "2024-12-01",
+     3.4
+    ],
+    [
+     "2025-01-01",
+     3.8
+    ],
+    [
+     "2025-02-01",
+     3.4
+    ],
+    [
+     "2025-03-01",
+     3.2
+    ],
+    [
+     "2025-04-01",
+     2.4
+    ],
+    [
+     "2025-05-01",
+     2.7
+    ],
+    [
+     "2025-06-01",
+     2.4
+    ],
+    [
+     "2025-07-01",
+     3.2
+    ],
+    [
+     "2025-08-01",
+     2.7
+    ],
+    [
+     "2025-09-01",
+     3.0
+    ],
+    [
+     "2025-10-01",
+     2.8
+    ],
+    [
+     "2025-11-01",
+     3.1
+    ],
+    [
+     "2025-12-01",
+     3.1
+    ],
+    [
+     "2026-01-01",
+     3.0
+    ],
+    [
+     "2026-02-01",
+     3.4
+    ],
+    [
+     "2026-03-01",
+     4.3
+    ],
+    [
+     "2026-04-01",
+     5.7
+    ],
+    [
+     "2026-05-01",
+     5.9
+    ],
+    [
+     "2026-06-01",
+     5.6
+    ],
+    [
+     "2026-07-01",
+     4.8
+    ],
+    [
+     "2026-08-01",
+     5.5
+    ],
+    [
+     "2026-09-01",
+     6.3
+    ],
+    [
+     "2026-10-01",
+     6.5
+    ]
+   ]
+  },
+  {
+   "id": "ca_cpi",
+   "country": "CA",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "headline_core",
+   "cycle": "lagging",
+   "name": "CPI (headline)",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "CPI",
+   "signal": "red",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+   "source_title": "Canada;All-items",
+   "last_updated": "2026-11-16T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "date": "2026-10-01",
+   "value": 3.1,
+   "prior_date": "2026-09-01",
+   "prior_value": 3.1,
+   "change": 0.0,
+   "year_ago_value": 2.2,
+   "spark": [
+    [
+     "2023-11-01",
+     3.1
+    ],
+    [
+     "2023-12-01",
+     3.4
+    ],
+    [
+     "2024-01-01",
+     2.9
+    ],
+    [
+     "2024-02-01",
+     2.8
+    ],
+    [
+     "2024-03-01",
+     2.9
+    ],
+    [
+     "2024-04-01",
+     2.7
+    ],
+    [
+     "2024-05-01",
+     2.9
+    ],
+    [
+     "2024-06-01",
+     2.7
+    ],
+    [
+     "2024-07-01",
+     2.5
+    ],
+    [
+     "2024-08-01",
+     2.0
+    ],
+    [
+     "2024-09-01",
+     1.6
+    ],
+    [
+     "2024-10-01",
+     2.0
+    ],
+    [
+     "2024-11-01",
+     1.9
+    ],
+    [
+     "2024-12-01",
+     1.8
+    ],
+    [
+     "2025-01-01",
+     1.9
+    ],
+    [
+     "2025-02-01",
+     2.6
+    ],
+    [
+     "2025-03-01",
+     2.3
+    ],
+    [
+     "2025-04-01",
+     1.7
+    ],
+    [
+     "2025-05-01",
+     1.7
+    ],
+    [
+     "2025-06-01",
+     1.9
+    ],
+    [
+     "2025-07-01",
+     1.7
+    ],
+    [
+     "2025-08-01",
+     1.9
+    ],
+    [
+     "2025-09-01",
+     2.4
+    ],
+    [
+     "2025-10-01",
+     2.2
+    ],
+    [
+     "2025-11-01",
+     2.2
+    ],
+    [
+     "2025-12-01",
+     2.4
+    ],
+    [
+     "2026-01-01",
+     2.3
+    ],
+    [
+     "2026-02-01",
+     1.8
+    ],
+    [
+     "2026-03-01",
+     2.4
+    ],
+    [
+     "2026-04-01",
+     2.8
+    ],
+    [
+     "2026-05-01",
+     3.2
+    ],
+    [
+     "2026-06-01",
+     2.8
+    ],
+    [
+     "2026-07-01",
+     3.0
+    ],
+    [
+     "2026-08-01",
+     3.0
+    ],
+    [
+     "2026-09-01",
+     3.1
+    ],
+    [
+     "2026-10-01",
+     3.1
+    ]
+   ]
+  },
+  {
+   "id": "ca_cpi_trim",
+   "country": "CA",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "headline_core",
+   "cycle": "lagging",
+   "name": "CPI-trim (BoC core)",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "CPI",
+   "signal": "green",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
+   "source_title": "Canada;Measure of core inflation based on a trimmed mean approach, CPI-trim (year-over-year percent change)",
+   "last_updated": "2026-11-16T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "date": "2026-10-01",
+   "value": 1.8,
+   "prior_date": "2026-09-01",
+   "prior_value": 1.9,
+   "change": -0.1,
+   "year_ago_value": 3.0,
+   "spark": [
+    [
+     "2023-11-01",
+     3.5
+    ],
+    [
+     "2023-12-01",
+     3.7
+    ],
+    [
+     "2024-01-01",
+     3.4
+    ],
+    [
+     "2024-02-01",
+     3.2
+    ],
+    [
+     "2024-03-01",
+     3.2
+    ],
+    [
+     "2024-04-01",
+     2.9
+    ],
+    [
+     "2024-05-01",
+     3.1
+    ],
+    [
+     "2024-06-01",
+     3.0
+    ],
+    [
+     "2024-07-01",
+     2.8
+    ],
+    [
+     "2024-08-01",
+     2.6
+    ],
+    [
+     "2024-09-01",
+     2.6
+    ],
+    [
+     "2024-10-01",
+     2.8
+    ],
+    [
+     "2024-11-01",
+     2.7
+    ],
+    [
+     "2024-12-01",
+     2.5
+    ],
+    [
+     "2025-01-01",
+     2.8
+    ],
+    [
+     "2025-02-01",
+     2.9
+    ],
+    [
+     "2025-03-01",
+     2.9
+    ],
+    [
+     "2025-04-01",
+     3.1
+    ],
+    [
+     "2025-05-01",
+     3.0
+    ],
+    [
+     "2025-06-01",
+     3.1
+    ],
+    [
+     "2025-07-01",
+     3.1
+    ],
+    [
+     "2025-08-01",
+     3.0
+    ],
+    [
+     "2025-09-01",
+     3.1
+    ],
+    [
+     "2025-10-01",
+     3.0
+    ],
+    [
+     "2025-11-01",
+     2.9
+    ],
+    [
+     "2025-12-01",
+     2.7
+    ],
+    [
+     "2026-01-01",
+     2.4
+    ],
+    [
+     "2026-02-01",
+     2.3
+    ],
+    [
+     "2026-03-01",
+     2.2
+    ],
+    [
+     "2026-04-01",
+     2.0
+    ],
+    [
+     "2026-05-01",
+     2.0
+    ],
+    [
+     "2026-06-01",
+     1.9
+    ],
+    [
+     "2026-07-01",
+     1.9
+    ],
+    [
+     "2026-08-01",
+     1.9
+    ],
+    [
+     "2026-09-01",
+     1.9
+    ],
+    [
+     "2026-10-01",
+     1.8
+    ]
+   ]
+  },
+  {
+   "id": "ca_cpi_median",
+   "country": "CA",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "headline_core",
+   "cycle": "lagging",
+   "name": "CPI-median (BoC core)",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "CPI",
+   "signal": "green",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
+   "source_title": "Canada;Measure of core inflation based on a weighted median approach, CPI-median (year-over-year percent change)",
+   "last_updated": "2026-11-16T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "date": "2026-10-01",
+   "value": 2.0,
+   "prior_date": "2026-09-01",
+   "prior_value": 2.0,
+   "change": 0.0,
+   "year_ago_value": 2.9,
+   "spark": [
+    [
+     "2023-11-01",
+     3.7
+    ],
+    [
+     "2023-12-01",
+     3.8
+    ],
+    [
+     "2024-01-01",
+     3.7
+    ],
+    [
+     "2024-02-01",
+     3.4
+    ],
+    [
+     "2024-03-01",
+     3.3
+    ],
+    [
+     "2024-04-01",
+     3.0
+    ],
+    [
+     "2024-05-01",
+     3.2
+    ],
+    [
+     "2024-06-01",
+     3.1
+    ],
+    [
+     "2024-07-01",
+     2.8
+    ],
+    [
+     "2024-08-01",
+     2.6
+    ],
+    [
+     "2024-09-01",
+     2.5
+    ],
+    [
+     "2024-10-01",
+     2.7
+    ],
+    [
+     "2024-11-01",
+     2.6
+    ],
+    [
+     "2024-12-01",
+     2.4
+    ],
+    [
+     "2025-01-01",
+     2.5
+    ],
+    [
+     "2025-02-01",
+     2.7
+    ],
+    [
+     "2025-03-01",
+     2.7
+    ],
+    [
+     "2025-04-01",
+     3.1
+    ],
+    [
+     "2025-05-01",
+     2.9
+    ],
+    [
+     "2025-06-01",
+     2.9
+    ],
+    [
+     "2025-07-01",
+     3.0
+    ],
+    [
+     "2025-08-01",
+     3.0
+    ],
+    [
+     "2025-09-01",
+     3.1
+    ],
+    [
+     "2025-10-01",
+     2.9
+    ],
+    [
+     "2025-11-01",
+     2.8
+    ],
+    [
+     "2025-12-01",
+     2.6
+    ],
+    [
+     "2026-01-01",
+     2.5
+    ],
+    [
+     "2026-02-01",
+     2.3
+    ],
+    [
+     "2026-03-01",
+     2.3
+    ],
+    [
+     "2026-04-01",
+     2.1
+    ],
+    [
+     "2026-05-01",
+     2.1
+    ],
+    [
+     "2026-06-01",
+     1.9
+    ],
+    [
+     "2026-07-01",
+     2.0
+    ],
+    [
+     "2026-08-01",
+     2.0
+    ],
+    [
+     "2026-09-01",
+     2.0
+    ],
+    [
+     "2026-10-01",
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "ca_ippi",
+   "country": "CA",
+   "category": "Inflation",
+   "pillar": "inflation",
+   "subcategory": "producer",
+   "cycle": null,
+   "name": "Industrial product price index",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "IPPI/RMPI",
+   "signal": "red",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810026601",
+   "source_title": "Canada;Total, Industrial product price index (IPPI)",
+   "last_updated": "2026-11-19T08:30",
+   "decimals": 1,
+   "note": null,
+   "signal_rule": "Green within 1 points of the 2% target, amber within 2.5, red beyond that.",
+   "date": "2026-10-01",
+   "value": 12.6,
+   "prior_date": "2026-09-01",
+   "prior_value": 13.9,
+   "change": -1.3,
+   "year_ago_value": 5.0,
+   "spark": [
+    [
+     "2023-11-01",
+     -2.3
+    ],
+    [
+     "2023-12-01",
+     -3.0
+    ],
+    [
+     "2024-01-01",
+     -3.0
+    ],
+    [
+     "2024-02-01",
+     -1.4
+    ],
+    [
+     "2024-03-01",
+     -0.4
+    ],
+    [
+     "2024-04-01",
+     1.4
+    ],
+    [
+     "2024-05-01",
+     2.2
+    ],
+    [
+     "2024-06-01",
+     2.9
+    ],
+    [
+     "2024-07-01",
+     2.9
+    ],
+    [
+     "2024-08-01",
+     0.2
+    ],
+    [
+     "2024-09-01",
+     -1.1
+    ],
+    [
+     "2024-10-01",
+     1.0
+    ],
+    [
+     "2024-11-01",
+     2.0
+    ],
+    [
+     "2024-12-01",
+     4.1
+    ],
+    [
+     "2025-01-01",
+     5.7
+    ],
+    [
+     "2025-02-01",
+     5.2
+    ],
+    [
+     "2025-03-01",
+     4.5
+    ],
+    [
+     "2025-04-01",
+     2.1
+    ],
+    [
+     "2025-05-01",
+     0.9
+    ],
+    [
+     "2025-06-01",
+     1.3
+    ],
+    [
+     "2025-07-01",
+     1.9
+    ],
+    [
+     "2025-08-01",
+     3.1
+    ],
+    [
+     "2025-09-01",
+     4.8
+    ],
+    [
+     "2025-10-01",
+     5.0
+    ],
+    [
+     "2025-11-01",
+     5.3
+    ],
+    [
+     "2025-12-01",
+     4.1
+    ],
+    [
+     "2026-01-01",
+     5.7
+    ],
+    [
+     "2026-02-01",
+     5.7
+    ],
+    [
+     "2026-03-01",
+     8.5
+    ],
+    [
+     "2026-04-01",
+     11.5
+    ],
+    [
+     "2026-05-01",
+     14.0
+    ],
+    [
+     "2026-06-01",
+     12.5
+    ],
+    [
+     "2026-07-01",
+     12.1
+    ],
+    [
+     "2026-08-01",
+     13.1
+    ],
+    [
+     "2026-09-01",
+     13.9
+    ],
+    [
+     "2026-10-01",
+     12.6
+    ]
+   ]
+  },
+  {
    "id": "us_payrolls",
    "country": "US",
    "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "employment",
+   "cycle": "coincident",
    "name": "Nonfarm payrolls",
    "units": "k, m/m",
    "freq": "M",
@@ -797,6 +2968,9 @@
    "id": "us_unrate",
    "country": "US",
    "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "unemployment",
+   "cycle": "lagging",
    "name": "Unemployment rate",
    "units": "%",
    "freq": "M",
@@ -966,6 +3140,9 @@
    "id": "us_ahe",
    "country": "US",
    "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "wages",
+   "cycle": "lagging",
    "name": "Average hourly earnings",
    "units": "% y/y",
    "freq": "M",
@@ -1135,6 +3312,9 @@
    "id": "us_jolts",
    "country": "US",
    "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "vacancies",
+   "cycle": "leading",
    "name": "Job openings (JOLTS)",
    "units": "k",
    "freq": "M",
@@ -1304,6 +3484,9 @@
    "id": "us_claims",
    "country": "US",
    "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "hiring_layoffs",
+   "cycle": "leading",
    "name": "Initial jobless claims",
    "units": "claims",
    "freq": "W",
@@ -1537,6 +3720,9 @@
    "id": "us_sahm",
    "country": "US",
    "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "unemployment",
+   "cycle": "coincident",
    "name": "Sahm rule indicator",
    "units": "pp",
    "freq": "M",
@@ -1703,1091 +3889,700 @@
    ]
   },
   {
-   "id": "us_cpi",
-   "country": "US",
-   "category": "Inflation",
-   "name": "CPI (headline)",
-   "units": "% y/y",
+   "id": "ca_employment",
+   "country": "CA",
+   "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "employment",
+   "cycle": "coincident",
+   "name": "Employment change",
+   "units": "k, m/m",
    "freq": "M",
-   "release": "CPI",
-   "signal": "red",
-   "source": "fred",
-   "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-   "source_title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
-   "last_updated": "2026-11-10 08:12:46-06",
-   "decimals": 1,
-   "note": "The source has no value for Oct 2025, so year-over-year figures that compare against it use an estimate from the neighbouring months.",
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
-   "date": "2026-10-01",
-   "value": 3.9,
-   "prior_date": "2026-09-01",
-   "prior_value": 3.7,
-   "change": 0.2,
-   "year_ago_value": 3.0,
-   "spark": [
-    [
-     "2023-10-01",
-     3.3
-    ],
-    [
-     "2023-11-01",
-     3.1
-    ],
-    [
-     "2023-12-01",
-     3.3
-    ],
-    [
-     "2024-01-01",
-     3.1
-    ],
-    [
-     "2024-02-01",
-     3.2
-    ],
-    [
-     "2024-03-01",
-     3.5
-    ],
-    [
-     "2024-04-01",
-     3.4
-    ],
-    [
-     "2024-05-01",
-     3.2
-    ],
-    [
-     "2024-06-01",
-     3.0
-    ],
-    [
-     "2024-07-01",
-     2.9
-    ],
-    [
-     "2024-08-01",
-     2.6
-    ],
-    [
-     "2024-09-01",
-     2.4
-    ],
-    [
-     "2024-10-01",
-     2.6
-    ],
-    [
-     "2024-11-01",
-     2.7
-    ],
-    [
-     "2024-12-01",
-     2.9
-    ],
-    [
-     "2025-01-01",
-     3.0
-    ],
-    [
-     "2025-02-01",
-     2.8
-    ],
-    [
-     "2025-03-01",
-     2.4
-    ],
-    [
-     "2025-04-01",
-     2.3
-    ],
-    [
-     "2025-05-01",
-     2.4
-    ],
-    [
-     "2025-06-01",
-     2.7
-    ],
-    [
-     "2025-07-01",
-     2.7
-    ],
-    [
-     "2025-08-01",
-     2.9
-    ],
-    [
-     "2025-09-01",
-     3.0
-    ],
-    [
-     "2025-11-01",
-     2.7
-    ],
-    [
-     "2025-12-01",
-     2.7
-    ],
-    [
-     "2026-01-01",
-     2.4
-    ],
-    [
-     "2026-02-01",
-     2.4
-    ],
-    [
-     "2026-03-01",
-     3.3
-    ],
-    [
-     "2026-04-01",
-     3.8
-    ],
-    [
-     "2026-05-01",
-     4.2
-    ],
-    [
-     "2026-06-01",
-     3.5
-    ],
-    [
-     "2026-07-01",
-     3.3
-    ],
-    [
-     "2026-08-01",
-     3.4
-    ],
-    [
-     "2026-09-01",
-     3.7
-    ],
-    [
-     "2026-10-01",
-     3.9
-    ]
-   ]
-  },
-  {
-   "id": "us_core_cpi",
-   "country": "US",
-   "category": "Inflation",
-   "name": "Core CPI",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "CPI",
+   "release": "Labour Force Survey",
    "signal": "amber",
-   "source": "fred",
-   "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
-   "source_title": "Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average",
-   "last_updated": "2026-11-10 08:13:38-06",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+   "source_title": "Canada;Employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+   "last_updated": "2026-11-06T08:30",
    "decimals": 1,
-   "note": "The source has no value for Oct 2025, so year-over-year figures that compare against it use an estimate from the neighbouring months.",
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "note": null,
+   "signal_rule": "Green above 10, amber between -10 and 10, red otherwise.",
    "date": "2026-10-01",
-   "value": 2.8,
+   "value": -4.7,
    "prior_date": "2026-09-01",
-   "prior_value": 2.6,
-   "change": 0.2,
-   "year_ago_value": 3.0,
+   "prior_value": -68.3,
+   "change": 63.6,
+   "year_ago_value": 73.7,
    "spark": [
     [
-     "2023-10-01",
-     4.0
-    ],
-    [
      "2023-11-01",
-     4.0
+     20.4
     ],
     [
      "2023-12-01",
-     3.9
+     8.4
     ],
     [
      "2024-01-01",
-     3.9
+     21.5
     ],
     [
      "2024-02-01",
-     3.8
+     41.7
     ],
     [
      "2024-03-01",
-     3.8
+     27.0
     ],
     [
      "2024-04-01",
-     3.6
+     54.1
     ],
     [
      "2024-05-01",
-     3.4
+     32.3
     ],
     [
      "2024-06-01",
-     3.3
+     0.9
     ],
     [
      "2024-07-01",
-     3.2
+     17.0
     ],
     [
      "2024-08-01",
-     3.3
+     35.3
     ],
     [
      "2024-09-01",
-     3.3
+     35.6
     ],
     [
      "2024-10-01",
-     3.3
+     8.9
     ],
     [
      "2024-11-01",
-     3.3
+     37.1
     ],
     [
      "2024-12-01",
-     3.2
+     92.7
     ],
     [
      "2025-01-01",
-     3.3
+     52.2
     ],
     [
      "2025-02-01",
-     3.1
+     -1.4
     ],
     [
      "2025-03-01",
-     2.8
+     -21.2
     ],
     [
      "2025-04-01",
-     2.8
-    ],
-    [
-     "2025-05-01",
-     2.8
-    ],
-    [
-     "2025-06-01",
-     2.9
-    ],
-    [
-     "2025-07-01",
-     3.1
-    ],
-    [
-     "2025-08-01",
-     3.1
-    ],
-    [
-     "2025-09-01",
-     3.0
-    ],
-    [
-     "2025-11-01",
-     2.6
-    ],
-    [
-     "2025-12-01",
-     2.6
-    ],
-    [
-     "2026-01-01",
-     2.5
-    ],
-    [
-     "2026-02-01",
-     2.5
-    ],
-    [
-     "2026-03-01",
-     2.6
-    ],
-    [
-     "2026-04-01",
-     2.7
-    ],
-    [
-     "2026-05-01",
-     2.8
-    ],
-    [
-     "2026-06-01",
-     2.6
-    ],
-    [
-     "2026-07-01",
-     2.5
-    ],
-    [
-     "2026-08-01",
      2.4
     ],
     [
+     "2025-05-01",
+     7.7
+    ],
+    [
+     "2025-06-01",
+     66.3
+    ],
+    [
+     "2025-07-01",
+     -22.4
+    ],
+    [
+     "2025-08-01",
+     -61.7
+    ],
+    [
+     "2025-09-01",
+     53.3
+    ],
+    [
+     "2025-10-01",
+     73.7
+    ],
+    [
+     "2025-11-01",
+     52.3
+    ],
+    [
+     "2025-12-01",
+     10.1
+    ],
+    [
+     "2026-01-01",
+     -24.8
+    ],
+    [
+     "2026-02-01",
+     -83.9
+    ],
+    [
+     "2026-03-01",
+     14.1
+    ],
+    [
+     "2026-04-01",
+     -17.7
+    ],
+    [
+     "2026-05-01",
+     87.8
+    ],
+    [
+     "2026-06-01",
+     18.2
+    ],
+    [
+     "2026-07-01",
+     75.1
+    ],
+    [
+     "2026-08-01",
+     -41.7
+    ],
+    [
      "2026-09-01",
-     2.6
+     -68.3
     ],
     [
      "2026-10-01",
-     2.8
+     -4.7
     ]
    ]
   },
   {
-   "id": "us_pce",
-   "country": "US",
-   "category": "Inflation",
-   "name": "PCE price index",
-   "units": "% y/y",
+   "id": "ca_unrate",
+   "country": "CA",
+   "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "unemployment",
+   "cycle": "lagging",
+   "name": "Unemployment rate",
+   "units": "%",
    "freq": "M",
-   "release": "Personal Income and Outlays",
-   "signal": "red",
-   "source": "fred",
-   "source_url": "https://fred.stlouisfed.org/series/PCEPI",
-   "source_title": "Personal Consumption Expenditures: Chain-type Price Index",
-   "last_updated": "2026-11-25 07:42:50-06",
+   "release": "Labour Force Survey",
+   "signal": "green",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+   "source_title": "Canada;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+   "last_updated": "2026-11-06T08:30",
    "decimals": 1,
    "note": null,
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
+   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when falling, amber when roughly flat (within 0.1), red when moving the wrong way.",
    "date": "2026-10-01",
-   "value": 3.8,
+   "value": 6.7,
    "prior_date": "2026-09-01",
-   "prior_value": 3.7,
+   "prior_value": 6.5,
    "change": 0.2,
-   "year_ago_value": 2.7,
+   "year_ago_value": 6.9,
    "spark": [
     [
      "2023-11-01",
-     2.9
+     5.8
     ],
     [
      "2023-12-01",
-     2.9
+     5.8
     ],
     [
      "2024-01-01",
-     2.7
-    ],
-    [
-     "2024-02-01",
-     2.8
-    ],
-    [
-     "2024-03-01",
-     3.0
-    ],
-    [
-     "2024-04-01",
-     2.8
-    ],
-    [
-     "2024-05-01",
-     2.7
-    ],
-    [
-     "2024-06-01",
-     2.6
-    ],
-    [
-     "2024-07-01",
-     2.6
-    ],
-    [
-     "2024-08-01",
-     2.4
-    ],
-    [
-     "2024-09-01",
-     2.3
-    ],
-    [
-     "2024-10-01",
-     2.4
-    ],
-    [
-     "2024-11-01",
-     2.5
-    ],
-    [
-     "2024-12-01",
-     2.6
-    ],
-    [
-     "2025-01-01",
-     2.6
-    ],
-    [
-     "2025-02-01",
-     2.6
-    ],
-    [
-     "2025-03-01",
-     2.3
-    ],
-    [
-     "2025-04-01",
-     2.3
-    ],
-    [
-     "2025-05-01",
-     2.5
-    ],
-    [
-     "2025-06-01",
-     2.6
-    ],
-    [
-     "2025-07-01",
-     2.6
-    ],
-    [
-     "2025-08-01",
-     2.7
-    ],
-    [
-     "2025-09-01",
-     2.8
-    ],
-    [
-     "2025-10-01",
-     2.7
-    ],
-    [
-     "2025-11-01",
-     2.7
-    ],
-    [
-     "2025-12-01",
-     2.8
-    ],
-    [
-     "2026-01-01",
-     2.7
-    ],
-    [
-     "2026-02-01",
-     2.8
-    ],
-    [
-     "2026-03-01",
-     3.4
-    ],
-    [
-     "2026-04-01",
-     3.6
-    ],
-    [
-     "2026-05-01",
-     3.8
-    ],
-    [
-     "2026-06-01",
-     3.5
-    ],
-    [
-     "2026-07-01",
-     3.4
-    ],
-    [
-     "2026-08-01",
-     3.5
-    ],
-    [
-     "2026-09-01",
-     3.7
-    ],
-    [
-     "2026-10-01",
-     3.8
-    ]
-   ]
-  },
-  {
-   "id": "us_core_pce",
-   "country": "US",
-   "category": "Inflation",
-   "name": "Core PCE",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "Personal Income and Outlays",
-   "signal": "red",
-   "source": "fred",
-   "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
-   "source_title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
-   "last_updated": "2026-11-25 07:42:53-06",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
-   "date": "2026-10-01",
-   "value": 3.3,
-   "prior_date": "2026-09-01",
-   "prior_value": 3.1,
-   "change": 0.1,
-   "year_ago_value": 2.7,
-   "spark": [
-    [
-     "2023-11-01",
-     3.4
-    ],
-    [
-     "2023-12-01",
-     3.2
-    ],
-    [
-     "2024-01-01",
-     3.2
-    ],
-    [
-     "2024-02-01",
-     3.2
-    ],
-    [
-     "2024-03-01",
-     3.1
-    ],
-    [
-     "2024-04-01",
-     3.0
-    ],
-    [
-     "2024-05-01",
-     2.8
-    ],
-    [
-     "2024-06-01",
-     2.8
-    ],
-    [
-     "2024-07-01",
-     2.8
-    ],
-    [
-     "2024-08-01",
-     2.9
-    ],
-    [
-     "2024-09-01",
-     2.8
-    ],
-    [
-     "2024-10-01",
-     2.9
-    ],
-    [
-     "2024-11-01",
-     2.9
-    ],
-    [
-     "2024-12-01",
-     2.9
-    ],
-    [
-     "2025-01-01",
-     2.8
-    ],
-    [
-     "2025-02-01",
-     2.8
-    ],
-    [
-     "2025-03-01",
-     2.6
-    ],
-    [
-     "2025-04-01",
-     2.7
-    ],
-    [
-     "2025-05-01",
-     2.8
-    ],
-    [
-     "2025-06-01",
-     2.8
-    ],
-    [
-     "2025-07-01",
-     2.8
-    ],
-    [
-     "2025-08-01",
-     2.9
-    ],
-    [
-     "2025-09-01",
-     2.8
-    ],
-    [
-     "2025-10-01",
-     2.7
-    ],
-    [
-     "2025-11-01",
-     2.7
-    ],
-    [
-     "2025-12-01",
-     2.9
-    ],
-    [
-     "2026-01-01",
-     2.9
-    ],
-    [
-     "2026-02-01",
-     3.0
-    ],
-    [
-     "2026-03-01",
-     3.1
-    ],
-    [
-     "2026-04-01",
-     3.1
-    ],
-    [
-     "2026-05-01",
-     3.2
-    ],
-    [
-     "2026-06-01",
-     3.0
-    ],
-    [
-     "2026-07-01",
-     3.0
-    ],
-    [
-     "2026-08-01",
-     3.0
-    ],
-    [
-     "2026-09-01",
-     3.1
-    ],
-    [
-     "2026-10-01",
-     3.3
-    ]
-   ]
-  },
-  {
-   "id": "us_ppi",
-   "country": "US",
-   "category": "Inflation",
-   "name": "PPI (final demand)",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "PPI",
-   "signal": "red",
-   "source": "fred",
-   "source_url": "https://fred.stlouisfed.org/series/PPIFIS",
-   "source_title": "Producer Price Index by Commodity: Final Demand",
-   "last_updated": "2026-11-13 09:20:45-06",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green within 1 points of the 2% target, amber within 2.5, red beyond that.",
-   "date": "2026-10-01",
-   "value": 6.5,
-   "prior_date": "2026-09-01",
-   "prior_value": 6.3,
-   "change": 0.2,
-   "year_ago_value": 2.8,
-   "spark": [
-    [
-     "2023-11-01",
-     0.8
-    ],
-    [
-     "2023-12-01",
-     1.0
-    ],
-    [
-     "2024-01-01",
-     1.0
-    ],
-    [
-     "2024-02-01",
-     1.6
-    ],
-    [
-     "2024-03-01",
-     2.0
-    ],
-    [
-     "2024-04-01",
-     2.3
-    ],
-    [
-     "2024-05-01",
-     2.6
-    ],
-    [
-     "2024-06-01",
-     3.0
-    ],
-    [
-     "2024-07-01",
-     2.4
-    ],
-    [
-     "2024-08-01",
-     2.1
-    ],
-    [
-     "2024-09-01",
-     2.1
-    ],
-    [
-     "2024-10-01",
-     2.8
-    ],
-    [
-     "2024-11-01",
-     2.9
-    ],
-    [
-     "2024-12-01",
-     3.4
-    ],
-    [
-     "2025-01-01",
-     3.8
-    ],
-    [
-     "2025-02-01",
-     3.4
-    ],
-    [
-     "2025-03-01",
-     3.2
-    ],
-    [
-     "2025-04-01",
-     2.4
-    ],
-    [
-     "2025-05-01",
-     2.7
-    ],
-    [
-     "2025-06-01",
-     2.4
-    ],
-    [
-     "2025-07-01",
-     3.2
-    ],
-    [
-     "2025-08-01",
-     2.7
-    ],
-    [
-     "2025-09-01",
-     3.0
-    ],
-    [
-     "2025-10-01",
-     2.8
-    ],
-    [
-     "2025-11-01",
-     3.1
-    ],
-    [
-     "2025-12-01",
-     3.1
-    ],
-    [
-     "2026-01-01",
-     3.0
-    ],
-    [
-     "2026-02-01",
-     3.4
-    ],
-    [
-     "2026-03-01",
-     4.3
-    ],
-    [
-     "2026-04-01",
      5.7
     ],
     [
-     "2026-05-01",
+     "2024-02-01",
      5.9
     ],
     [
-     "2026-06-01",
-     5.6
+     "2024-03-01",
+     6.1
     ],
     [
-     "2026-07-01",
-     4.8
+     "2024-04-01",
+     6.2
     ],
     [
-     "2026-08-01",
-     5.5
-    ],
-    [
-     "2026-09-01",
+     "2024-05-01",
      6.3
     ],
     [
-     "2026-10-01",
+     "2024-06-01",
+     6.4
+    ],
+    [
+     "2024-07-01",
+     6.4
+    ],
+    [
+     "2024-08-01",
+     6.6
+    ],
+    [
+     "2024-09-01",
      6.5
+    ],
+    [
+     "2024-10-01",
+     6.6
+    ],
+    [
+     "2024-11-01",
+     7.0
+    ],
+    [
+     "2024-12-01",
+     6.7
+    ],
+    [
+     "2025-01-01",
+     6.7
+    ],
+    [
+     "2025-02-01",
+     6.6
+    ],
+    [
+     "2025-03-01",
+     6.8
+    ],
+    [
+     "2025-04-01",
+     6.9
+    ],
+    [
+     "2025-05-01",
+     7.0
+    ],
+    [
+     "2025-06-01",
+     6.9
+    ],
+    [
+     "2025-07-01",
+     6.9
+    ],
+    [
+     "2025-08-01",
+     7.1
+    ],
+    [
+     "2025-09-01",
+     7.1
+    ],
+    [
+     "2025-10-01",
+     6.9
+    ],
+    [
+     "2025-11-01",
+     6.6
+    ],
+    [
+     "2025-12-01",
+     6.8
+    ],
+    [
+     "2026-01-01",
+     6.5
+    ],
+    [
+     "2026-02-01",
+     6.7
+    ],
+    [
+     "2026-03-01",
+     6.7
+    ],
+    [
+     "2026-04-01",
+     6.9
+    ],
+    [
+     "2026-05-01",
+     6.6
+    ],
+    [
+     "2026-06-01",
+     6.5
+    ],
+    [
+     "2026-07-01",
+     6.4
+    ],
+    [
+     "2026-08-01",
+     6.4
+    ],
+    [
+     "2026-09-01",
+     6.5
+    ],
+    [
+     "2026-10-01",
+     6.7
     ]
    ]
   },
   {
-   "id": "us_policy",
-   "country": "US",
-   "category": "Policy & Markets",
-   "name": "Fed funds target (upper)",
-   "units": "%",
-   "freq": "D",
-   "release": "FOMC rate decision",
-   "signal": null,
-   "source": "fred",
-   "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
-   "source_title": "Federal Funds Target Range - Upper Limit",
-   "last_updated": "2026-11-30 07:01:38-06",
-   "decimals": 2,
+   "id": "ca_wages",
+   "country": "CA",
+   "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "wages",
+   "cycle": "lagging",
+   "name": "Average hourly wages",
+   "units": "% y/y",
+   "freq": "M",
+   "release": "Labour Force Survey",
+   "signal": "red",
+   "source": "statcan",
+   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006301",
+   "source_title": "Canada;Average hourly wage rate;Both full- and part-time employees;Total employees, all industries;Total - Gender;15 years and over",
+   "last_updated": "2026-11-06T08:30",
+   "decimals": 1,
    "note": null,
-   "signal_rule": "No health rule: shown for context.",
-   "date": "2026-11-30",
-   "value": 4.0,
-   "prior_date": "2026-11-29",
-   "prior_value": 4.0,
-   "change": 0.0,
-   "year_ago_value": 4.0,
+   "signal_rule": "Judged after inflation: growth minus CPI inflation. Green when that real gain is above 0.5 points, amber down to -0.5, red below. Right now: 2.2% minus 3.1% inflation = -0.8 points.",
+   "date": "2026-10-01",
+   "value": 2.2,
+   "prior_date": "2026-09-01",
+   "prior_value": 2.3,
+   "change": -0.1,
+   "year_ago_value": 3.5,
    "spark": [
     [
-     "2026-03-16",
-     3.75
+     "2023-11-01",
+     4.8
     ],
     [
-     "2026-03-21",
-     3.75
+     "2023-12-01",
+     5.4
     ],
     [
-     "2026-03-26",
-     3.75
+     "2024-01-01",
+     5.2
     ],
     [
-     "2026-03-31",
-     3.75
+     "2024-02-01",
+     5.0
     ],
     [
-     "2026-04-05",
-     3.75
+     "2024-03-01",
+     5.1
     ],
     [
-     "2026-04-10",
-     3.75
+     "2024-04-01",
+     4.7
     ],
     [
-     "2026-04-15",
-     3.75
+     "2024-05-01",
+     5.1
     ],
     [
-     "2026-04-20",
-     3.75
+     "2024-06-01",
+     5.4
     ],
     [
-     "2026-04-25",
-     3.75
+     "2024-07-01",
+     5.2
     ],
     [
-     "2026-04-30",
-     3.75
+     "2024-08-01",
+     5.0
     ],
     [
-     "2026-05-05",
-     3.75
+     "2024-09-01",
+     4.6
     ],
     [
-     "2026-05-10",
-     3.75
+     "2024-10-01",
+     5.0
     ],
     [
-     "2026-05-15",
-     3.75
+     "2024-11-01",
+     4.2
     ],
     [
-     "2026-05-20",
-     3.75
-    ],
-    [
-     "2026-05-25",
-     3.75
-    ],
-    [
-     "2026-05-30",
-     3.75
-    ],
-    [
-     "2026-06-04",
-     3.75
-    ],
-    [
-     "2026-06-09",
-     3.75
-    ],
-    [
-     "2026-06-14",
-     3.75
-    ],
-    [
-     "2026-06-19",
-     3.75
-    ],
-    [
-     "2026-06-24",
-     3.75
-    ],
-    [
-     "2026-06-29",
-     3.75
-    ],
-    [
-     "2026-07-04",
-     3.75
-    ],
-    [
-     "2026-07-09",
-     3.75
-    ],
-    [
-     "2026-07-14",
-     3.75
-    ],
-    [
-     "2026-07-19",
-     3.75
-    ],
-    [
-     "2026-07-24",
-     3.75
-    ],
-    [
-     "2026-07-29",
-     3.75
-    ],
-    [
-     "2026-08-03",
-     3.75
-    ],
-    [
-     "2026-08-08",
-     3.75
-    ],
-    [
-     "2026-08-13",
-     3.75
-    ],
-    [
-     "2026-08-18",
-     3.75
-    ],
-    [
-     "2026-08-23",
-     3.75
-    ],
-    [
-     "2026-08-28",
-     3.75
-    ],
-    [
-     "2026-09-02",
-     3.75
-    ],
-    [
-     "2026-09-07",
-     3.75
-    ],
-    [
-     "2026-09-12",
-     3.75
-    ],
-    [
-     "2026-09-17",
+     "2024-12-01",
      4.0
     ],
     [
-     "2026-09-22",
-     4.0
+     "2025-01-01",
+     3.5
     ],
     [
-     "2026-09-27",
-     4.0
+     "2025-02-01",
+     3.8
     ],
     [
-     "2026-10-02",
-     4.0
+     "2025-03-01",
+     3.6
     ],
     [
-     "2026-10-07",
-     4.0
+     "2025-04-01",
+     3.4
     ],
     [
-     "2026-10-12",
-     4.0
+     "2025-05-01",
+     3.4
     ],
     [
-     "2026-10-17",
-     4.0
+     "2025-06-01",
+     3.2
     ],
     [
-     "2026-10-22",
-     4.0
+     "2025-07-01",
+     3.3
     ],
     [
-     "2026-10-27",
-     4.0
+     "2025-08-01",
+     3.2
     ],
     [
-     "2026-11-01",
-     4.0
+     "2025-09-01",
+     3.3
     ],
     [
-     "2026-11-06",
-     4.0
+     "2025-10-01",
+     3.5
     ],
     [
-     "2026-11-11",
-     4.0
+     "2025-11-01",
+     3.6
     ],
     [
-     "2026-11-16",
-     4.0
+     "2025-12-01",
+     3.4
     ],
     [
-     "2026-11-21",
-     4.0
+     "2026-01-01",
+     3.3
     ],
     [
-     "2026-11-26",
-     4.0
+     "2026-02-01",
+     3.9
     ],
     [
-     "2026-11-30",
-     4.0
+     "2026-03-01",
+     4.7
+    ],
+    [
+     "2026-04-01",
+     4.5
+    ],
+    [
+     "2026-05-01",
+     3.0
+    ],
+    [
+     "2026-06-01",
+     3.3
+    ],
+    [
+     "2026-07-01",
+     2.8
+    ],
+    [
+     "2026-08-01",
+     2.0
+    ],
+    [
+     "2026-09-01",
+     2.3
+    ],
+    [
+     "2026-10-01",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "ca_sahm",
+   "country": "CA",
+   "category": "Labour",
+   "pillar": "labour",
+   "subcategory": "unemployment",
+   "cycle": "coincident",
+   "name": "Sahm-style indicator",
+   "units": "pp",
+   "freq": "M",
+   "release": null,
+   "signal": "green",
+   "source": "derived",
+   "source_url": null,
+   "source_title": "Derived: sahm of ca_unrate",
+   "last_updated": null,
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "Green below 0.3, amber between 0.3 and 0.5, red otherwise.",
+   "date": "2026-10-01",
+   "value": 0.1,
+   "prior_date": "2026-09-01",
+   "prior_value": 0.0,
+   "change": 0.1,
+   "year_ago_value": 0.47,
+   "spark": [
+    [
+     "2023-11-01",
+     0.63
+    ],
+    [
+     "2023-12-01",
+     0.73
+    ],
+    [
+     "2024-01-01",
+     0.73
+    ],
+    [
+     "2024-02-01",
+     0.7
+    ],
+    [
+     "2024-03-01",
+     0.77
+    ],
+    [
+     "2024-04-01",
+     0.93
+    ],
+    [
+     "2024-05-01",
+     1.07
+    ],
+    [
+     "2024-06-01",
+     1.07
+    ],
+    [
+     "2024-07-01",
+     1.03
+    ],
+    [
+     "2024-08-01",
+     1.07
+    ],
+    [
+     "2024-09-01",
+     1.07
+    ],
+    [
+     "2024-10-01",
+     1.03
+    ],
+    [
+     "2024-11-01",
+     1.03
+    ],
+    [
+     "2024-12-01",
+     1.0
+    ],
+    [
+     "2025-01-01",
+     1.03
+    ],
+    [
+     "2025-02-01",
+     0.87
+    ],
+    [
+     "2025-03-01",
+     0.8
+    ],
+    [
+     "2025-04-01",
+     0.7
+    ],
+    [
+     "2025-05-01",
+     0.7
+    ],
+    [
+     "2025-06-01",
+     0.63
+    ],
+    [
+     "2025-07-01",
+     0.57
+    ],
+    [
+     "2025-08-01",
+     0.5
+    ],
+    [
+     "2025-09-01",
+     0.53
+    ],
+    [
+     "2025-10-01",
+     0.47
+    ],
+    [
+     "2025-11-01",
+     0.2
+    ],
+    [
+     "2025-12-01",
+     0.1
+    ],
+    [
+     "2026-01-01",
+     -0.03
+    ],
+    [
+     "2026-02-01",
+     0.03
+    ],
+    [
+     "2026-03-01",
+     0.0
+    ],
+    [
+     "2026-04-01",
+     0.13
+    ],
+    [
+     "2026-05-01",
+     0.1
+    ],
+    [
+     "2026-06-01",
+     0.03
+    ],
+    [
+     "2026-07-01",
+     -0.13
+    ],
+    [
+     "2026-08-01",
+     -0.07
+    ],
+    [
+     "2026-09-01",
+     0.0
+    ],
+    [
+     "2026-10-01",
+     0.1
     ]
    ]
   },
   {
    "id": "us_2y",
    "country": "US",
-   "category": "Policy & Markets",
+   "category": "Markets",
+   "pillar": "markets",
+   "subcategory": "rates",
+   "cycle": null,
    "name": "2-year Treasury yield",
    "units": "%",
    "freq": "D",
@@ -3024,7 +4819,10 @@
   {
    "id": "us_10y",
    "country": "US",
-   "category": "Policy & Markets",
+   "category": "Markets",
+   "pillar": "markets",
+   "subcategory": "rates",
+   "cycle": null,
    "name": "10-year Treasury yield",
    "units": "%",
    "freq": "D",
@@ -3261,7 +5059,10 @@
   {
    "id": "us_curve",
    "country": "US",
-   "category": "Policy & Markets",
+   "category": "Markets",
+   "pillar": "markets",
+   "subcategory": "curves",
+   "cycle": "leading",
    "name": "Yield curve (10y-2y)",
    "units": "pp",
    "freq": "D",
@@ -3496,2194 +5297,12 @@
    ]
   },
   {
-   "id": "ca_gdp",
-   "country": "CA",
-   "category": "Growth",
-   "name": "Real GDP (quarterly)",
-   "units": "% q/q ann.",
-   "freq": "Q",
-   "release": "GDP (quarterly)",
-   "signal": "green",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401",
-   "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Gross domestic product at market prices",
-   "last_updated": "2026-11-30T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green above 1.5, amber between 0 and 1.5, red otherwise.",
-   "date": "2026-07-01",
-   "value": 2.2,
-   "prior_date": "2026-04-01",
-   "prior_value": 4.1,
-   "change": -1.9,
-   "year_ago_value": 1.3,
-   "spark": [
-    [
-     "2022-10-01",
-     0.3
-    ],
-    [
-     "2023-01-01",
-     4.2
-    ],
-    [
-     "2023-04-01",
-     0.9
-    ],
-    [
-     "2023-07-01",
-     0.2
-    ],
-    [
-     "2023-10-01",
-     0.2
-    ],
-    [
-     "2024-01-01",
-     3.3
-    ],
-    [
-     "2024-04-01",
-     2.5
-    ],
-    [
-     "2024-07-01",
-     3.7
-    ],
-    [
-     "2024-10-01",
-     2.9
-    ],
-    [
-     "2025-01-01",
-     3.7
-    ],
-    [
-     "2025-04-01",
-     -1.5
-    ],
-    [
-     "2025-07-01",
-     1.3
-    ],
-    [
-     "2025-10-01",
-     -0.6
-    ],
-    [
-     "2026-01-01",
-     0.9
-    ],
-    [
-     "2026-04-01",
-     4.1
-    ],
-    [
-     "2026-07-01",
-     2.2
-    ]
-   ]
-  },
-  {
-   "id": "ca_gdp_m",
-   "country": "CA",
-   "category": "Growth",
-   "name": "Real GDP (monthly, by industry)",
-   "units": "% m/m",
-   "freq": "M",
-   "release": "GDP by industry",
-   "signal": "amber",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043401",
-   "source_title": "Canada;Seasonally adjusted at annual rates;Chained (2017) dollars;All industries",
-   "last_updated": "2026-11-30T08:30",
-   "decimals": 2,
-   "note": null,
-   "signal_rule": "Judged on the average of the last 3 months. Green above 0.1, amber between -0.1 and 0.1, red otherwise. Current 3-period average: -0.08.",
-   "date": "2026-09-01",
-   "value": -0.28,
-   "prior_date": "2026-08-01",
-   "prior_value": 0.03,
-   "change": -0.31,
-   "year_ago_value": 0.29,
-   "spark": [
-    [
-     "2023-10-01",
-     0.07
-    ],
-    [
-     "2023-11-01",
-     0.23
-    ],
-    [
-     "2023-12-01",
-     -0.14
-    ],
-    [
-     "2024-01-01",
-     0.42
-    ],
-    [
-     "2024-02-01",
-     0.57
-    ],
-    [
-     "2024-03-01",
-     -0.05
-    ],
-    [
-     "2024-04-01",
-     0.39
-    ],
-    [
-     "2024-05-01",
-     0.08
-    ],
-    [
-     "2024-06-01",
-     0.23
-    ],
-    [
-     "2024-07-01",
-     0.23
-    ],
-    [
-     "2024-08-01",
-     0.25
-    ],
-    [
-     "2024-09-01",
-     0.34
-    ],
-    [
-     "2024-10-01",
-     0.42
-    ],
-    [
-     "2024-11-01",
-     -0.12
-    ],
-    [
-     "2024-12-01",
-     0.24
-    ],
-    [
-     "2025-01-01",
-     0.68
-    ],
-    [
-     "2025-02-01",
-     0.02
-    ],
-    [
-     "2025-03-01",
-     0.03
-    ],
-    [
-     "2025-04-01",
-     -0.06
-    ],
-    [
-     "2025-05-01",
-     -0.23
-    ],
-    [
-     "2025-06-01",
-     -0.09
-    ],
-    [
-     "2025-07-01",
-     0.54
-    ],
-    [
-     "2025-08-01",
-     -0.12
-    ],
-    [
-     "2025-09-01",
-     0.29
-    ],
-    [
-     "2025-10-01",
-     -0.25
-    ],
-    [
-     "2025-11-01",
-     0.11
-    ],
-    [
-     "2025-12-01",
-     0.09
-    ],
-    [
-     "2026-01-01",
-     0.03
-    ],
-    [
-     "2026-02-01",
-     0.19
-    ],
-    [
-     "2026-03-01",
-     -0.12
-    ],
-    [
-     "2026-04-01",
-     0.64
-    ],
-    [
-     "2026-05-01",
-     0.41
-    ],
-    [
-     "2026-06-01",
-     0.47
-    ],
-    [
-     "2026-07-01",
-     0.0
-    ],
-    [
-     "2026-08-01",
-     0.03
-    ],
-    [
-     "2026-09-01",
-     -0.28
-    ]
-   ]
-  },
-  {
-   "id": "ca_retail",
-   "country": "CA",
-   "category": "Consumer",
-   "name": "Retail sales",
-   "units": "% m/m",
-   "freq": "M",
-   "release": "Retail Trade",
-   "signal": "green",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010005601",
-   "source_title": "Canada;Retail trade;Total retail sales;Seasonally adjusted",
-   "last_updated": "2026-11-20T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green between 0.2 and 1.5, amber between -0.3 and 3, red otherwise.",
-   "date": "2026-09-01",
-   "value": 0.8,
-   "prior_date": "2026-08-01",
-   "prior_value": 1.4,
-   "change": -0.6,
-   "year_ago_value": -1.0,
-   "spark": [
-    [
-     "2023-10-01",
-     -0.1
-    ],
-    [
-     "2023-11-01",
-     -0.3
-    ],
-    [
-     "2023-12-01",
-     -0.2
-    ],
-    [
-     "2024-01-01",
-     1.2
-    ],
-    [
-     "2024-02-01",
-     0.1
-    ],
-    [
-     "2024-03-01",
-     -0.8
-    ],
-    [
-     "2024-04-01",
-     0.9
-    ],
-    [
-     "2024-05-01",
-     -0.5
-    ],
-    [
-     "2024-06-01",
-     -0.7
-    ],
-    [
-     "2024-07-01",
-     2.0
-    ],
-    [
-     "2024-08-01",
-     -0.3
-    ],
-    [
-     "2024-09-01",
-     1.1
-    ],
-    [
-     "2024-10-01",
-     1.1
-    ],
-    [
-     "2024-11-01",
-     0.0
-    ],
-    [
-     "2024-12-01",
-     2.6
-    ],
-    [
-     "2025-01-01",
-     -0.4
-    ],
-    [
-     "2025-02-01",
-     -1.7
-    ],
-    [
-     "2025-03-01",
-     1.3
-    ],
-    [
-     "2025-04-01",
-     0.2
-    ],
-    [
-     "2025-05-01",
-     -1.1
-    ],
-    [
-     "2025-06-01",
-     1.4
-    ],
-    [
-     "2025-07-01",
-     -0.6
-    ],
-    [
-     "2025-08-01",
-     0.9
-    ],
-    [
-     "2025-09-01",
-     -1.0
-    ],
-    [
-     "2025-10-01",
-     0.1
-    ],
-    [
-     "2025-11-01",
-     1.2
-    ],
-    [
-     "2025-12-01",
-     -0.4
-    ],
-    [
-     "2026-01-01",
-     1.3
-    ],
-    [
-     "2026-02-01",
-     0.6
-    ],
-    [
-     "2026-03-01",
-     0.9
-    ],
-    [
-     "2026-04-01",
-     0.4
-    ],
-    [
-     "2026-05-01",
-     1.1
-    ],
-    [
-     "2026-06-01",
-     0.7
-    ],
-    [
-     "2026-07-01",
-     -0.9
-    ],
-    [
-     "2026-08-01",
-     1.4
-    ],
-    [
-     "2026-09-01",
-     0.8
-    ]
-   ]
-  },
-  {
-   "id": "ca_housing",
-   "country": "CA",
-   "category": "Consumer",
-   "name": "Housing starts",
-   "units": "k, SAAR",
-   "freq": "M",
-   "release": "Housing Starts (CMHC)",
-   "signal": "amber",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015801",
-   "source_title": "Canada",
-   "last_updated": "2026-11-18T08:30",
-   "decimals": 0,
-   "note": null,
-   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when rising, amber when roughly flat (within 10), red when moving the wrong way.",
-   "date": "2026-10-01",
-   "value": 245.0,
-   "prior_date": "2026-09-01",
-   "prior_value": 250.0,
-   "change": -6.0,
-   "year_ago_value": 231.0,
-   "spark": [
-    [
-     "2023-11-01",
-     208.0
-    ],
-    [
-     "2023-12-01",
-     254.0
-    ],
-    [
-     "2024-01-01",
-     229.0
-    ],
-    [
-     "2024-02-01",
-     264.0
-    ],
-    [
-     "2024-03-01",
-     243.0
-    ],
-    [
-     "2024-04-01",
-     240.0
-    ],
-    [
-     "2024-05-01",
-     258.0
-    ],
-    [
-     "2024-06-01",
-     246.0
-    ],
-    [
-     "2024-07-01",
-     276.0
-    ],
-    [
-     "2024-08-01",
-     215.0
-    ],
-    [
-     "2024-09-01",
-     227.0
-    ],
-    [
-     "2024-10-01",
-     244.0
-    ],
-    [
-     "2024-11-01",
-     263.0
-    ],
-    [
-     "2024-12-01",
-     233.0
-    ],
-    [
-     "2025-01-01",
-     234.0
-    ],
-    [
-     "2025-02-01",
-     222.0
-    ],
-    [
-     "2025-03-01",
-     214.0
-    ],
-    [
-     "2025-04-01",
-     282.0
-    ],
-    [
-     "2025-05-01",
-     279.0
-    ],
-    [
-     "2025-06-01",
-     284.0
-    ],
-    [
-     "2025-07-01",
-     294.0
-    ],
-    [
-     "2025-08-01",
-     244.0
-    ],
-    [
-     "2025-09-01",
-     281.0
-    ],
-    [
-     "2025-10-01",
-     231.0
-    ],
-    [
-     "2025-11-01",
-     253.0
-    ],
-    [
-     "2025-12-01",
-     282.0
-    ],
-    [
-     "2026-01-01",
-     237.0
-    ],
-    [
-     "2026-02-01",
-     249.0
-    ],
-    [
-     "2026-03-01",
-     240.0
-    ],
-    [
-     "2026-04-01",
-     271.0
-    ],
-    [
-     "2026-05-01",
-     254.0
-    ],
-    [
-     "2026-06-01",
-     240.0
-    ],
-    [
-     "2026-07-01",
-     246.0
-    ],
-    [
-     "2026-08-01",
-     242.0
-    ],
-    [
-     "2026-09-01",
-     250.0
-    ],
-    [
-     "2026-10-01",
-     245.0
-    ]
-   ]
-  },
-  {
-   "id": "ca_employment",
-   "country": "CA",
-   "category": "Labour",
-   "name": "Employment change",
-   "units": "k, m/m",
-   "freq": "M",
-   "release": "Labour Force Survey",
-   "signal": "amber",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
-   "source_title": "Canada;Employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
-   "last_updated": "2026-11-06T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green above 10, amber between -10 and 10, red otherwise.",
-   "date": "2026-10-01",
-   "value": -4.7,
-   "prior_date": "2026-09-01",
-   "prior_value": -68.3,
-   "change": 63.6,
-   "year_ago_value": 73.7,
-   "spark": [
-    [
-     "2023-11-01",
-     20.4
-    ],
-    [
-     "2023-12-01",
-     8.4
-    ],
-    [
-     "2024-01-01",
-     21.5
-    ],
-    [
-     "2024-02-01",
-     41.7
-    ],
-    [
-     "2024-03-01",
-     27.0
-    ],
-    [
-     "2024-04-01",
-     54.1
-    ],
-    [
-     "2024-05-01",
-     32.3
-    ],
-    [
-     "2024-06-01",
-     0.9
-    ],
-    [
-     "2024-07-01",
-     17.0
-    ],
-    [
-     "2024-08-01",
-     35.3
-    ],
-    [
-     "2024-09-01",
-     35.6
-    ],
-    [
-     "2024-10-01",
-     8.9
-    ],
-    [
-     "2024-11-01",
-     37.1
-    ],
-    [
-     "2024-12-01",
-     92.7
-    ],
-    [
-     "2025-01-01",
-     52.2
-    ],
-    [
-     "2025-02-01",
-     -1.4
-    ],
-    [
-     "2025-03-01",
-     -21.2
-    ],
-    [
-     "2025-04-01",
-     2.4
-    ],
-    [
-     "2025-05-01",
-     7.7
-    ],
-    [
-     "2025-06-01",
-     66.3
-    ],
-    [
-     "2025-07-01",
-     -22.4
-    ],
-    [
-     "2025-08-01",
-     -61.7
-    ],
-    [
-     "2025-09-01",
-     53.3
-    ],
-    [
-     "2025-10-01",
-     73.7
-    ],
-    [
-     "2025-11-01",
-     52.3
-    ],
-    [
-     "2025-12-01",
-     10.1
-    ],
-    [
-     "2026-01-01",
-     -24.8
-    ],
-    [
-     "2026-02-01",
-     -83.9
-    ],
-    [
-     "2026-03-01",
-     14.1
-    ],
-    [
-     "2026-04-01",
-     -17.7
-    ],
-    [
-     "2026-05-01",
-     87.8
-    ],
-    [
-     "2026-06-01",
-     18.2
-    ],
-    [
-     "2026-07-01",
-     75.1
-    ],
-    [
-     "2026-08-01",
-     -41.7
-    ],
-    [
-     "2026-09-01",
-     -68.3
-    ],
-    [
-     "2026-10-01",
-     -4.7
-    ]
-   ]
-  },
-  {
-   "id": "ca_unrate",
-   "country": "CA",
-   "category": "Labour",
-   "name": "Unemployment rate",
-   "units": "%",
-   "freq": "M",
-   "release": "Labour Force Survey",
-   "signal": "green",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
-   "source_title": "Canada;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
-   "last_updated": "2026-11-06T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Compares the average of the last 3 months with the 12 before. Green when falling, amber when roughly flat (within 0.1), red when moving the wrong way.",
-   "date": "2026-10-01",
-   "value": 6.7,
-   "prior_date": "2026-09-01",
-   "prior_value": 6.5,
-   "change": 0.2,
-   "year_ago_value": 6.9,
-   "spark": [
-    [
-     "2023-11-01",
-     5.8
-    ],
-    [
-     "2023-12-01",
-     5.8
-    ],
-    [
-     "2024-01-01",
-     5.7
-    ],
-    [
-     "2024-02-01",
-     5.9
-    ],
-    [
-     "2024-03-01",
-     6.1
-    ],
-    [
-     "2024-04-01",
-     6.2
-    ],
-    [
-     "2024-05-01",
-     6.3
-    ],
-    [
-     "2024-06-01",
-     6.4
-    ],
-    [
-     "2024-07-01",
-     6.4
-    ],
-    [
-     "2024-08-01",
-     6.6
-    ],
-    [
-     "2024-09-01",
-     6.5
-    ],
-    [
-     "2024-10-01",
-     6.6
-    ],
-    [
-     "2024-11-01",
-     7.0
-    ],
-    [
-     "2024-12-01",
-     6.7
-    ],
-    [
-     "2025-01-01",
-     6.7
-    ],
-    [
-     "2025-02-01",
-     6.6
-    ],
-    [
-     "2025-03-01",
-     6.8
-    ],
-    [
-     "2025-04-01",
-     6.9
-    ],
-    [
-     "2025-05-01",
-     7.0
-    ],
-    [
-     "2025-06-01",
-     6.9
-    ],
-    [
-     "2025-07-01",
-     6.9
-    ],
-    [
-     "2025-08-01",
-     7.1
-    ],
-    [
-     "2025-09-01",
-     7.1
-    ],
-    [
-     "2025-10-01",
-     6.9
-    ],
-    [
-     "2025-11-01",
-     6.6
-    ],
-    [
-     "2025-12-01",
-     6.8
-    ],
-    [
-     "2026-01-01",
-     6.5
-    ],
-    [
-     "2026-02-01",
-     6.7
-    ],
-    [
-     "2026-03-01",
-     6.7
-    ],
-    [
-     "2026-04-01",
-     6.9
-    ],
-    [
-     "2026-05-01",
-     6.6
-    ],
-    [
-     "2026-06-01",
-     6.5
-    ],
-    [
-     "2026-07-01",
-     6.4
-    ],
-    [
-     "2026-08-01",
-     6.4
-    ],
-    [
-     "2026-09-01",
-     6.5
-    ],
-    [
-     "2026-10-01",
-     6.7
-    ]
-   ]
-  },
-  {
-   "id": "ca_wages",
-   "country": "CA",
-   "category": "Labour",
-   "name": "Average hourly wages",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "Labour Force Survey",
-   "signal": "red",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006301",
-   "source_title": "Canada;Average hourly wage rate;Both full- and part-time employees;Total employees, all industries;Total - Gender;15 years and over",
-   "last_updated": "2026-11-06T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Judged after inflation: growth minus CPI inflation. Green when that real gain is above 0.5 points, amber down to -0.5, red below. Right now: 2.2% minus 3.1% inflation = -0.8 points.",
-   "date": "2026-10-01",
-   "value": 2.2,
-   "prior_date": "2026-09-01",
-   "prior_value": 2.3,
-   "change": -0.1,
-   "year_ago_value": 3.5,
-   "spark": [
-    [
-     "2023-11-01",
-     4.8
-    ],
-    [
-     "2023-12-01",
-     5.4
-    ],
-    [
-     "2024-01-01",
-     5.2
-    ],
-    [
-     "2024-02-01",
-     5.0
-    ],
-    [
-     "2024-03-01",
-     5.1
-    ],
-    [
-     "2024-04-01",
-     4.7
-    ],
-    [
-     "2024-05-01",
-     5.1
-    ],
-    [
-     "2024-06-01",
-     5.4
-    ],
-    [
-     "2024-07-01",
-     5.2
-    ],
-    [
-     "2024-08-01",
-     5.0
-    ],
-    [
-     "2024-09-01",
-     4.6
-    ],
-    [
-     "2024-10-01",
-     5.0
-    ],
-    [
-     "2024-11-01",
-     4.2
-    ],
-    [
-     "2024-12-01",
-     4.0
-    ],
-    [
-     "2025-01-01",
-     3.5
-    ],
-    [
-     "2025-02-01",
-     3.8
-    ],
-    [
-     "2025-03-01",
-     3.6
-    ],
-    [
-     "2025-04-01",
-     3.4
-    ],
-    [
-     "2025-05-01",
-     3.4
-    ],
-    [
-     "2025-06-01",
-     3.2
-    ],
-    [
-     "2025-07-01",
-     3.3
-    ],
-    [
-     "2025-08-01",
-     3.2
-    ],
-    [
-     "2025-09-01",
-     3.3
-    ],
-    [
-     "2025-10-01",
-     3.5
-    ],
-    [
-     "2025-11-01",
-     3.6
-    ],
-    [
-     "2025-12-01",
-     3.4
-    ],
-    [
-     "2026-01-01",
-     3.3
-    ],
-    [
-     "2026-02-01",
-     3.9
-    ],
-    [
-     "2026-03-01",
-     4.7
-    ],
-    [
-     "2026-04-01",
-     4.5
-    ],
-    [
-     "2026-05-01",
-     3.0
-    ],
-    [
-     "2026-06-01",
-     3.3
-    ],
-    [
-     "2026-07-01",
-     2.8
-    ],
-    [
-     "2026-08-01",
-     2.0
-    ],
-    [
-     "2026-09-01",
-     2.3
-    ],
-    [
-     "2026-10-01",
-     2.2
-    ]
-   ]
-  },
-  {
-   "id": "ca_sahm",
-   "country": "CA",
-   "category": "Labour",
-   "name": "Sahm-style indicator",
-   "units": "pp",
-   "freq": "M",
-   "release": null,
-   "signal": "green",
-   "source": "derived",
-   "source_url": null,
-   "source_title": "Derived: sahm of ca_unrate",
-   "last_updated": null,
-   "decimals": 2,
-   "note": null,
-   "signal_rule": "Green below 0.3, amber between 0.3 and 0.5, red otherwise.",
-   "date": "2026-10-01",
-   "value": 0.1,
-   "prior_date": "2026-09-01",
-   "prior_value": 0.0,
-   "change": 0.1,
-   "year_ago_value": 0.47,
-   "spark": [
-    [
-     "2023-11-01",
-     0.63
-    ],
-    [
-     "2023-12-01",
-     0.73
-    ],
-    [
-     "2024-01-01",
-     0.73
-    ],
-    [
-     "2024-02-01",
-     0.7
-    ],
-    [
-     "2024-03-01",
-     0.77
-    ],
-    [
-     "2024-04-01",
-     0.93
-    ],
-    [
-     "2024-05-01",
-     1.07
-    ],
-    [
-     "2024-06-01",
-     1.07
-    ],
-    [
-     "2024-07-01",
-     1.03
-    ],
-    [
-     "2024-08-01",
-     1.07
-    ],
-    [
-     "2024-09-01",
-     1.07
-    ],
-    [
-     "2024-10-01",
-     1.03
-    ],
-    [
-     "2024-11-01",
-     1.03
-    ],
-    [
-     "2024-12-01",
-     1.0
-    ],
-    [
-     "2025-01-01",
-     1.03
-    ],
-    [
-     "2025-02-01",
-     0.87
-    ],
-    [
-     "2025-03-01",
-     0.8
-    ],
-    [
-     "2025-04-01",
-     0.7
-    ],
-    [
-     "2025-05-01",
-     0.7
-    ],
-    [
-     "2025-06-01",
-     0.63
-    ],
-    [
-     "2025-07-01",
-     0.57
-    ],
-    [
-     "2025-08-01",
-     0.5
-    ],
-    [
-     "2025-09-01",
-     0.53
-    ],
-    [
-     "2025-10-01",
-     0.47
-    ],
-    [
-     "2025-11-01",
-     0.2
-    ],
-    [
-     "2025-12-01",
-     0.1
-    ],
-    [
-     "2026-01-01",
-     -0.03
-    ],
-    [
-     "2026-02-01",
-     0.03
-    ],
-    [
-     "2026-03-01",
-     0.0
-    ],
-    [
-     "2026-04-01",
-     0.13
-    ],
-    [
-     "2026-05-01",
-     0.1
-    ],
-    [
-     "2026-06-01",
-     0.03
-    ],
-    [
-     "2026-07-01",
-     -0.13
-    ],
-    [
-     "2026-08-01",
-     -0.07
-    ],
-    [
-     "2026-09-01",
-     0.0
-    ],
-    [
-     "2026-10-01",
-     0.1
-    ]
-   ]
-  },
-  {
-   "id": "ca_cpi",
-   "country": "CA",
-   "category": "Inflation",
-   "name": "CPI (headline)",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "CPI",
-   "signal": "red",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
-   "source_title": "Canada;All-items",
-   "last_updated": "2026-11-16T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
-   "date": "2026-10-01",
-   "value": 3.1,
-   "prior_date": "2026-09-01",
-   "prior_value": 3.1,
-   "change": 0.0,
-   "year_ago_value": 2.2,
-   "spark": [
-    [
-     "2023-11-01",
-     3.1
-    ],
-    [
-     "2023-12-01",
-     3.4
-    ],
-    [
-     "2024-01-01",
-     2.9
-    ],
-    [
-     "2024-02-01",
-     2.8
-    ],
-    [
-     "2024-03-01",
-     2.9
-    ],
-    [
-     "2024-04-01",
-     2.7
-    ],
-    [
-     "2024-05-01",
-     2.9
-    ],
-    [
-     "2024-06-01",
-     2.7
-    ],
-    [
-     "2024-07-01",
-     2.5
-    ],
-    [
-     "2024-08-01",
-     2.0
-    ],
-    [
-     "2024-09-01",
-     1.6
-    ],
-    [
-     "2024-10-01",
-     2.0
-    ],
-    [
-     "2024-11-01",
-     1.9
-    ],
-    [
-     "2024-12-01",
-     1.8
-    ],
-    [
-     "2025-01-01",
-     1.9
-    ],
-    [
-     "2025-02-01",
-     2.6
-    ],
-    [
-     "2025-03-01",
-     2.3
-    ],
-    [
-     "2025-04-01",
-     1.7
-    ],
-    [
-     "2025-05-01",
-     1.7
-    ],
-    [
-     "2025-06-01",
-     1.9
-    ],
-    [
-     "2025-07-01",
-     1.7
-    ],
-    [
-     "2025-08-01",
-     1.9
-    ],
-    [
-     "2025-09-01",
-     2.4
-    ],
-    [
-     "2025-10-01",
-     2.2
-    ],
-    [
-     "2025-11-01",
-     2.2
-    ],
-    [
-     "2025-12-01",
-     2.4
-    ],
-    [
-     "2026-01-01",
-     2.3
-    ],
-    [
-     "2026-02-01",
-     1.8
-    ],
-    [
-     "2026-03-01",
-     2.4
-    ],
-    [
-     "2026-04-01",
-     2.8
-    ],
-    [
-     "2026-05-01",
-     3.2
-    ],
-    [
-     "2026-06-01",
-     2.8
-    ],
-    [
-     "2026-07-01",
-     3.0
-    ],
-    [
-     "2026-08-01",
-     3.0
-    ],
-    [
-     "2026-09-01",
-     3.1
-    ],
-    [
-     "2026-10-01",
-     3.1
-    ]
-   ]
-  },
-  {
-   "id": "ca_cpi_trim",
-   "country": "CA",
-   "category": "Inflation",
-   "name": "CPI-trim (BoC core)",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "CPI",
-   "signal": "green",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
-   "source_title": "Canada;Measure of core inflation based on a trimmed mean approach, CPI-trim (year-over-year percent change)",
-   "last_updated": "2026-11-16T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
-   "date": "2026-10-01",
-   "value": 1.8,
-   "prior_date": "2026-09-01",
-   "prior_value": 1.9,
-   "change": -0.1,
-   "year_ago_value": 3.0,
-   "spark": [
-    [
-     "2023-11-01",
-     3.5
-    ],
-    [
-     "2023-12-01",
-     3.7
-    ],
-    [
-     "2024-01-01",
-     3.4
-    ],
-    [
-     "2024-02-01",
-     3.2
-    ],
-    [
-     "2024-03-01",
-     3.2
-    ],
-    [
-     "2024-04-01",
-     2.9
-    ],
-    [
-     "2024-05-01",
-     3.1
-    ],
-    [
-     "2024-06-01",
-     3.0
-    ],
-    [
-     "2024-07-01",
-     2.8
-    ],
-    [
-     "2024-08-01",
-     2.6
-    ],
-    [
-     "2024-09-01",
-     2.6
-    ],
-    [
-     "2024-10-01",
-     2.8
-    ],
-    [
-     "2024-11-01",
-     2.7
-    ],
-    [
-     "2024-12-01",
-     2.5
-    ],
-    [
-     "2025-01-01",
-     2.8
-    ],
-    [
-     "2025-02-01",
-     2.9
-    ],
-    [
-     "2025-03-01",
-     2.9
-    ],
-    [
-     "2025-04-01",
-     3.1
-    ],
-    [
-     "2025-05-01",
-     3.0
-    ],
-    [
-     "2025-06-01",
-     3.1
-    ],
-    [
-     "2025-07-01",
-     3.1
-    ],
-    [
-     "2025-08-01",
-     3.0
-    ],
-    [
-     "2025-09-01",
-     3.1
-    ],
-    [
-     "2025-10-01",
-     3.0
-    ],
-    [
-     "2025-11-01",
-     2.9
-    ],
-    [
-     "2025-12-01",
-     2.7
-    ],
-    [
-     "2026-01-01",
-     2.4
-    ],
-    [
-     "2026-02-01",
-     2.3
-    ],
-    [
-     "2026-03-01",
-     2.2
-    ],
-    [
-     "2026-04-01",
-     2.0
-    ],
-    [
-     "2026-05-01",
-     2.0
-    ],
-    [
-     "2026-06-01",
-     1.9
-    ],
-    [
-     "2026-07-01",
-     1.9
-    ],
-    [
-     "2026-08-01",
-     1.9
-    ],
-    [
-     "2026-09-01",
-     1.9
-    ],
-    [
-     "2026-10-01",
-     1.8
-    ]
-   ]
-  },
-  {
-   "id": "ca_cpi_median",
-   "country": "CA",
-   "category": "Inflation",
-   "name": "CPI-median (BoC core)",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "CPI",
-   "signal": "green",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810025601",
-   "source_title": "Canada;Measure of core inflation based on a weighted median approach, CPI-median (year-over-year percent change)",
-   "last_updated": "2026-11-16T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
-   "date": "2026-10-01",
-   "value": 2.0,
-   "prior_date": "2026-09-01",
-   "prior_value": 2.0,
-   "change": 0.0,
-   "year_ago_value": 2.9,
-   "spark": [
-    [
-     "2023-11-01",
-     3.7
-    ],
-    [
-     "2023-12-01",
-     3.8
-    ],
-    [
-     "2024-01-01",
-     3.7
-    ],
-    [
-     "2024-02-01",
-     3.4
-    ],
-    [
-     "2024-03-01",
-     3.3
-    ],
-    [
-     "2024-04-01",
-     3.0
-    ],
-    [
-     "2024-05-01",
-     3.2
-    ],
-    [
-     "2024-06-01",
-     3.1
-    ],
-    [
-     "2024-07-01",
-     2.8
-    ],
-    [
-     "2024-08-01",
-     2.6
-    ],
-    [
-     "2024-09-01",
-     2.5
-    ],
-    [
-     "2024-10-01",
-     2.7
-    ],
-    [
-     "2024-11-01",
-     2.6
-    ],
-    [
-     "2024-12-01",
-     2.4
-    ],
-    [
-     "2025-01-01",
-     2.5
-    ],
-    [
-     "2025-02-01",
-     2.7
-    ],
-    [
-     "2025-03-01",
-     2.7
-    ],
-    [
-     "2025-04-01",
-     3.1
-    ],
-    [
-     "2025-05-01",
-     2.9
-    ],
-    [
-     "2025-06-01",
-     2.9
-    ],
-    [
-     "2025-07-01",
-     3.0
-    ],
-    [
-     "2025-08-01",
-     3.0
-    ],
-    [
-     "2025-09-01",
-     3.1
-    ],
-    [
-     "2025-10-01",
-     2.9
-    ],
-    [
-     "2025-11-01",
-     2.8
-    ],
-    [
-     "2025-12-01",
-     2.6
-    ],
-    [
-     "2026-01-01",
-     2.5
-    ],
-    [
-     "2026-02-01",
-     2.3
-    ],
-    [
-     "2026-03-01",
-     2.3
-    ],
-    [
-     "2026-04-01",
-     2.1
-    ],
-    [
-     "2026-05-01",
-     2.1
-    ],
-    [
-     "2026-06-01",
-     1.9
-    ],
-    [
-     "2026-07-01",
-     2.0
-    ],
-    [
-     "2026-08-01",
-     2.0
-    ],
-    [
-     "2026-09-01",
-     2.0
-    ],
-    [
-     "2026-10-01",
-     2.0
-    ]
-   ]
-  },
-  {
-   "id": "ca_ippi",
-   "country": "CA",
-   "category": "Inflation",
-   "name": "Industrial product price index",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "IPPI/RMPI",
-   "signal": "red",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810026601",
-   "source_title": "Canada;Total, Industrial product price index (IPPI)",
-   "last_updated": "2026-11-19T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green within 1 points of the 2% target, amber within 2.5, red beyond that.",
-   "date": "2026-10-01",
-   "value": 12.6,
-   "prior_date": "2026-09-01",
-   "prior_value": 13.9,
-   "change": -1.3,
-   "year_ago_value": 5.0,
-   "spark": [
-    [
-     "2023-11-01",
-     -2.3
-    ],
-    [
-     "2023-12-01",
-     -3.0
-    ],
-    [
-     "2024-01-01",
-     -3.0
-    ],
-    [
-     "2024-02-01",
-     -1.4
-    ],
-    [
-     "2024-03-01",
-     -0.4
-    ],
-    [
-     "2024-04-01",
-     1.4
-    ],
-    [
-     "2024-05-01",
-     2.2
-    ],
-    [
-     "2024-06-01",
-     2.9
-    ],
-    [
-     "2024-07-01",
-     2.9
-    ],
-    [
-     "2024-08-01",
-     0.2
-    ],
-    [
-     "2024-09-01",
-     -1.1
-    ],
-    [
-     "2024-10-01",
-     1.0
-    ],
-    [
-     "2024-11-01",
-     2.0
-    ],
-    [
-     "2024-12-01",
-     4.1
-    ],
-    [
-     "2025-01-01",
-     5.7
-    ],
-    [
-     "2025-02-01",
-     5.2
-    ],
-    [
-     "2025-03-01",
-     4.5
-    ],
-    [
-     "2025-04-01",
-     2.1
-    ],
-    [
-     "2025-05-01",
-     0.9
-    ],
-    [
-     "2025-06-01",
-     1.3
-    ],
-    [
-     "2025-07-01",
-     1.9
-    ],
-    [
-     "2025-08-01",
-     3.1
-    ],
-    [
-     "2025-09-01",
-     4.8
-    ],
-    [
-     "2025-10-01",
-     5.0
-    ],
-    [
-     "2025-11-01",
-     5.3
-    ],
-    [
-     "2025-12-01",
-     4.1
-    ],
-    [
-     "2026-01-01",
-     5.7
-    ],
-    [
-     "2026-02-01",
-     5.7
-    ],
-    [
-     "2026-03-01",
-     8.5
-    ],
-    [
-     "2026-04-01",
-     11.5
-    ],
-    [
-     "2026-05-01",
-     14.0
-    ],
-    [
-     "2026-06-01",
-     12.5
-    ],
-    [
-     "2026-07-01",
-     12.1
-    ],
-    [
-     "2026-08-01",
-     13.1
-    ],
-    [
-     "2026-09-01",
-     13.9
-    ],
-    [
-     "2026-10-01",
-     12.6
-    ]
-   ]
-  },
-  {
-   "id": "ca_policy",
-   "country": "CA",
-   "category": "Policy & Markets",
-   "name": "BoC overnight rate target",
-   "units": "%",
-   "freq": "D",
-   "release": "BoC rate decision",
-   "signal": null,
-   "source": "boc",
-   "source_url": "https://www.bankofcanada.ca/valet/observations/V39079/json",
-   "source_title": "Target for the overnight rate (business daily)",
-   "last_updated": "2026-11-27",
-   "decimals": 2,
-   "note": null,
-   "signal_rule": "No health rule: shown for context.",
-   "date": "2026-11-27",
-   "value": 2.5,
-   "prior_date": "2026-11-26",
-   "prior_value": 2.5,
-   "change": 0.0,
-   "year_ago_value": 2.25,
-   "spark": [
-    [
-     "2025-11-26",
-     2.25
-    ],
-    [
-     "2025-12-03",
-     2.25
-    ],
-    [
-     "2025-12-10",
-     2.25
-    ],
-    [
-     "2025-12-17",
-     2.25
-    ],
-    [
-     "2025-12-24",
-     2.25
-    ],
-    [
-     "2026-01-02",
-     2.25
-    ],
-    [
-     "2026-01-09",
-     2.25
-    ],
-    [
-     "2026-01-16",
-     2.25
-    ],
-    [
-     "2026-01-23",
-     2.25
-    ],
-    [
-     "2026-01-30",
-     2.25
-    ],
-    [
-     "2026-02-06",
-     2.25
-    ],
-    [
-     "2026-02-13",
-     2.25
-    ],
-    [
-     "2026-02-20",
-     2.25
-    ],
-    [
-     "2026-02-27",
-     2.25
-    ],
-    [
-     "2026-03-06",
-     2.25
-    ],
-    [
-     "2026-03-13",
-     2.25
-    ],
-    [
-     "2026-03-20",
-     2.25
-    ],
-    [
-     "2026-03-27",
-     2.25
-    ],
-    [
-     "2026-04-03",
-     2.25
-    ],
-    [
-     "2026-04-10",
-     2.25
-    ],
-    [
-     "2026-04-17",
-     2.25
-    ],
-    [
-     "2026-04-27",
-     2.25
-    ],
-    [
-     "2026-05-04",
-     2.25
-    ],
-    [
-     "2026-05-11",
-     2.25
-    ],
-    [
-     "2026-05-18",
-     2.25
-    ],
-    [
-     "2026-05-25",
-     2.25
-    ],
-    [
-     "2026-06-01",
-     2.25
-    ],
-    [
-     "2026-06-08",
-     2.25
-    ],
-    [
-     "2026-06-15",
-     2.25
-    ],
-    [
-     "2026-06-22",
-     2.25
-    ],
-    [
-     "2026-06-29",
-     2.25
-    ],
-    [
-     "2026-07-06",
-     2.25
-    ],
-    [
-     "2026-07-13",
-     2.25
-    ],
-    [
-     "2026-07-20",
-     2.25
-    ],
-    [
-     "2026-07-27",
-     2.25
-    ],
-    [
-     "2026-08-03",
-     2.25
-    ],
-    [
-     "2026-08-10",
-     2.25
-    ],
-    [
-     "2026-08-17",
-     2.25
-    ],
-    [
-     "2026-08-24",
-     2.25
-    ],
-    [
-     "2026-08-31",
-     2.25
-    ],
-    [
-     "2026-09-07",
-     2.25
-    ],
-    [
-     "2026-09-14",
-     2.25
-    ],
-    [
-     "2026-09-21",
-     2.25
-    ],
-    [
-     "2026-09-28",
-     2.25
-    ],
-    [
-     "2026-10-05",
-     2.25
-    ],
-    [
-     "2026-10-12",
-     2.25
-    ],
-    [
-     "2026-10-19",
-     2.25
-    ],
-    [
-     "2026-10-26",
-     2.25
-    ],
-    [
-     "2026-11-02",
-     2.5
-    ],
-    [
-     "2026-11-09",
-     2.5
-    ],
-    [
-     "2026-11-16",
-     2.5
-    ],
-    [
-     "2026-11-23",
-     2.5
-    ],
-    [
-     "2026-11-27",
-     2.5
-    ]
-   ]
-  },
-  {
    "id": "ca_2y",
    "country": "CA",
-   "category": "Policy & Markets",
+   "category": "Markets",
+   "pillar": "markets",
+   "subcategory": "rates",
+   "cycle": null,
    "name": "2-year GoC yield",
    "units": "%",
    "freq": "D",
@@ -5920,7 +5539,10 @@
   {
    "id": "ca_10y",
    "country": "CA",
-   "category": "Policy & Markets",
+   "category": "Markets",
+   "pillar": "markets",
+   "subcategory": "rates",
+   "cycle": null,
    "name": "10-year GoC yield",
    "units": "%",
    "freq": "D",
@@ -6157,7 +5779,10 @@
   {
    "id": "ca_curve",
    "country": "CA",
-   "category": "Policy & Markets",
+   "category": "Markets",
+   "pillar": "markets",
+   "subcategory": "curves",
+   "cycle": "leading",
    "name": "Yield curve (10y-2y)",
    "units": "pp",
    "freq": "D",
@@ -6390,10 +6015,994 @@
      0.42
     ]
    ]
+  },
+  {
+   "id": "us_policy",
+   "country": "US",
+   "category": "Policy",
+   "pillar": "policy",
+   "subcategory": "monetary",
+   "cycle": "lagging",
+   "name": "Fed funds target (upper)",
+   "units": "%",
+   "freq": "D",
+   "release": "FOMC rate decision",
+   "signal": null,
+   "source": "fred",
+   "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
+   "source_title": "Federal Funds Target Range - Upper Limit",
+   "last_updated": "2026-11-30 07:01:38-06",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
+   "date": "2026-11-30",
+   "value": 4.0,
+   "prior_date": "2026-11-29",
+   "prior_value": 4.0,
+   "change": 0.0,
+   "year_ago_value": 4.0,
+   "spark": [
+    [
+     "2026-03-16",
+     3.75
+    ],
+    [
+     "2026-03-21",
+     3.75
+    ],
+    [
+     "2026-03-26",
+     3.75
+    ],
+    [
+     "2026-03-31",
+     3.75
+    ],
+    [
+     "2026-04-05",
+     3.75
+    ],
+    [
+     "2026-04-10",
+     3.75
+    ],
+    [
+     "2026-04-15",
+     3.75
+    ],
+    [
+     "2026-04-20",
+     3.75
+    ],
+    [
+     "2026-04-25",
+     3.75
+    ],
+    [
+     "2026-04-30",
+     3.75
+    ],
+    [
+     "2026-05-05",
+     3.75
+    ],
+    [
+     "2026-05-10",
+     3.75
+    ],
+    [
+     "2026-05-15",
+     3.75
+    ],
+    [
+     "2026-05-20",
+     3.75
+    ],
+    [
+     "2026-05-25",
+     3.75
+    ],
+    [
+     "2026-05-30",
+     3.75
+    ],
+    [
+     "2026-06-04",
+     3.75
+    ],
+    [
+     "2026-06-09",
+     3.75
+    ],
+    [
+     "2026-06-14",
+     3.75
+    ],
+    [
+     "2026-06-19",
+     3.75
+    ],
+    [
+     "2026-06-24",
+     3.75
+    ],
+    [
+     "2026-06-29",
+     3.75
+    ],
+    [
+     "2026-07-04",
+     3.75
+    ],
+    [
+     "2026-07-09",
+     3.75
+    ],
+    [
+     "2026-07-14",
+     3.75
+    ],
+    [
+     "2026-07-19",
+     3.75
+    ],
+    [
+     "2026-07-24",
+     3.75
+    ],
+    [
+     "2026-07-29",
+     3.75
+    ],
+    [
+     "2026-08-03",
+     3.75
+    ],
+    [
+     "2026-08-08",
+     3.75
+    ],
+    [
+     "2026-08-13",
+     3.75
+    ],
+    [
+     "2026-08-18",
+     3.75
+    ],
+    [
+     "2026-08-23",
+     3.75
+    ],
+    [
+     "2026-08-28",
+     3.75
+    ],
+    [
+     "2026-09-02",
+     3.75
+    ],
+    [
+     "2026-09-07",
+     3.75
+    ],
+    [
+     "2026-09-12",
+     3.75
+    ],
+    [
+     "2026-09-17",
+     4.0
+    ],
+    [
+     "2026-09-22",
+     4.0
+    ],
+    [
+     "2026-09-27",
+     4.0
+    ],
+    [
+     "2026-10-02",
+     4.0
+    ],
+    [
+     "2026-10-07",
+     4.0
+    ],
+    [
+     "2026-10-12",
+     4.0
+    ],
+    [
+     "2026-10-17",
+     4.0
+    ],
+    [
+     "2026-10-22",
+     4.0
+    ],
+    [
+     "2026-10-27",
+     4.0
+    ],
+    [
+     "2026-11-01",
+     4.0
+    ],
+    [
+     "2026-11-06",
+     4.0
+    ],
+    [
+     "2026-11-11",
+     4.0
+    ],
+    [
+     "2026-11-16",
+     4.0
+    ],
+    [
+     "2026-11-21",
+     4.0
+    ],
+    [
+     "2026-11-26",
+     4.0
+    ],
+    [
+     "2026-11-30",
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "ca_policy",
+   "country": "CA",
+   "category": "Policy",
+   "pillar": "policy",
+   "subcategory": "monetary",
+   "cycle": "lagging",
+   "name": "BoC overnight rate target",
+   "units": "%",
+   "freq": "D",
+   "release": "BoC rate decision",
+   "signal": null,
+   "source": "boc",
+   "source_url": "https://www.bankofcanada.ca/valet/observations/V39079/json",
+   "source_title": "Target for the overnight rate (business daily)",
+   "last_updated": "2026-11-27",
+   "decimals": 2,
+   "note": null,
+   "signal_rule": "No health rule: shown for context.",
+   "date": "2026-11-27",
+   "value": 2.5,
+   "prior_date": "2026-11-26",
+   "prior_value": 2.5,
+   "change": 0.0,
+   "year_ago_value": 2.25,
+   "spark": [
+    [
+     "2025-11-26",
+     2.25
+    ],
+    [
+     "2025-12-03",
+     2.25
+    ],
+    [
+     "2025-12-10",
+     2.25
+    ],
+    [
+     "2025-12-17",
+     2.25
+    ],
+    [
+     "2025-12-24",
+     2.25
+    ],
+    [
+     "2026-01-02",
+     2.25
+    ],
+    [
+     "2026-01-09",
+     2.25
+    ],
+    [
+     "2026-01-16",
+     2.25
+    ],
+    [
+     "2026-01-23",
+     2.25
+    ],
+    [
+     "2026-01-30",
+     2.25
+    ],
+    [
+     "2026-02-06",
+     2.25
+    ],
+    [
+     "2026-02-13",
+     2.25
+    ],
+    [
+     "2026-02-20",
+     2.25
+    ],
+    [
+     "2026-02-27",
+     2.25
+    ],
+    [
+     "2026-03-06",
+     2.25
+    ],
+    [
+     "2026-03-13",
+     2.25
+    ],
+    [
+     "2026-03-20",
+     2.25
+    ],
+    [
+     "2026-03-27",
+     2.25
+    ],
+    [
+     "2026-04-03",
+     2.25
+    ],
+    [
+     "2026-04-10",
+     2.25
+    ],
+    [
+     "2026-04-17",
+     2.25
+    ],
+    [
+     "2026-04-27",
+     2.25
+    ],
+    [
+     "2026-05-04",
+     2.25
+    ],
+    [
+     "2026-05-11",
+     2.25
+    ],
+    [
+     "2026-05-18",
+     2.25
+    ],
+    [
+     "2026-05-25",
+     2.25
+    ],
+    [
+     "2026-06-01",
+     2.25
+    ],
+    [
+     "2026-06-08",
+     2.25
+    ],
+    [
+     "2026-06-15",
+     2.25
+    ],
+    [
+     "2026-06-22",
+     2.25
+    ],
+    [
+     "2026-06-29",
+     2.25
+    ],
+    [
+     "2026-07-06",
+     2.25
+    ],
+    [
+     "2026-07-13",
+     2.25
+    ],
+    [
+     "2026-07-20",
+     2.25
+    ],
+    [
+     "2026-07-27",
+     2.25
+    ],
+    [
+     "2026-08-03",
+     2.25
+    ],
+    [
+     "2026-08-10",
+     2.25
+    ],
+    [
+     "2026-08-17",
+     2.25
+    ],
+    [
+     "2026-08-24",
+     2.25
+    ],
+    [
+     "2026-08-31",
+     2.25
+    ],
+    [
+     "2026-09-07",
+     2.25
+    ],
+    [
+     "2026-09-14",
+     2.25
+    ],
+    [
+     "2026-09-21",
+     2.25
+    ],
+    [
+     "2026-09-28",
+     2.25
+    ],
+    [
+     "2026-10-05",
+     2.25
+    ],
+    [
+     "2026-10-12",
+     2.25
+    ],
+    [
+     "2026-10-19",
+     2.25
+    ],
+    [
+     "2026-10-26",
+     2.25
+    ],
+    [
+     "2026-11-02",
+     2.5
+    ],
+    [
+     "2026-11-09",
+     2.5
+    ],
+    [
+     "2026-11-16",
+     2.5
+    ],
+    [
+     "2026-11-23",
+     2.5
+    ],
+    [
+     "2026-11-27",
+     2.5
+    ]
+   ]
   }
  ],
  "errors": [],
  "unmapped": [],
+ "taxonomy": {
+  "pillars": [
+   {
+    "id": "inflation",
+    "name": "Inflation",
+    "long": "Inflation & Prices",
+    "icon": "trend",
+    "blurb": "How fast prices are rising, where the pressure comes from, and whether it is spreading.",
+    "subcategories": [
+     {
+      "id": "headline_core",
+      "name": "Headline & core inflation",
+      "phase": 8
+     },
+     {
+      "id": "goods",
+      "name": "Goods inflation",
+      "phase": 10
+     },
+     {
+      "id": "services",
+      "name": "Services inflation",
+      "phase": 10
+     },
+     {
+      "id": "shelter",
+      "name": "Shelter inflation",
+      "phase": 10
+     },
+     {
+      "id": "food_energy",
+      "name": "Food & energy prices",
+      "phase": 10
+     },
+     {
+      "id": "producer",
+      "name": "Producer prices",
+      "phase": 8
+     },
+     {
+      "id": "trade_prices",
+      "name": "Import & export prices",
+      "phase": 10
+     },
+     {
+      "id": "expectations",
+      "name": "Inflation expectations",
+      "phase": 10
+     },
+     {
+      "id": "breadth",
+      "name": "Inflation breadth & contributions",
+      "phase": 10
+     },
+     {
+      "id": "momentum",
+      "name": "Inflation momentum",
+      "phase": 10
+     }
+    ]
+   },
+   {
+    "id": "growth",
+    "name": "Growth",
+    "long": "Growth & Activity",
+    "icon": "bars",
+    "blurb": "How much the economy is producing, and which parts are driving it.",
+    "subcategories": [
+     {
+      "id": "gdp",
+      "name": "GDP & aggregate output",
+      "phase": 8
+     },
+     {
+      "id": "domestic_demand",
+      "name": "Domestic demand",
+      "phase": 11
+     },
+     {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "phase": 11
+     },
+     {
+      "id": "services_activity",
+      "name": "Services",
+      "phase": 11
+     },
+     {
+      "id": "industrial_production",
+      "name": "Industrial production",
+      "phase": 11
+     },
+     {
+      "id": "business_investment",
+      "name": "Business investment",
+      "phase": 11
+     },
+     {
+      "id": "business_formation",
+      "name": "Business formation",
+      "phase": 11
+     },
+     {
+      "id": "construction",
+      "name": "Construction",
+      "phase": 11
+     },
+     {
+      "id": "trade",
+      "name": "International trade",
+      "phase": 11
+     },
+     {
+      "id": "inventories",
+      "name": "Inventories",
+      "phase": 11
+     },
+     {
+      "id": "supply_chains",
+      "name": "Supply chains",
+      "phase": 11
+     },
+     {
+      "id": "productivity",
+      "name": "Productivity",
+      "phase": 11
+     },
+     {
+      "id": "business_sentiment",
+      "name": "Business sentiment",
+      "phase": 11
+     },
+     {
+      "id": "nowcasting",
+      "name": "Economic nowcasting",
+      "phase": 14
+     }
+    ]
+   },
+   {
+    "id": "labour",
+    "name": "Labour",
+    "long": "Labour Market",
+    "icon": "people",
+    "blurb": "Jobs, unemployment, wages and how tight the labour market is.",
+    "subcategories": [
+     {
+      "id": "employment",
+      "name": "Employment",
+      "phase": 8
+     },
+     {
+      "id": "unemployment",
+      "name": "Unemployment",
+      "phase": 8
+     },
+     {
+      "id": "participation",
+      "name": "Labour force participation",
+      "phase": 10
+     },
+     {
+      "id": "supply",
+      "name": "Labour supply",
+      "phase": 10
+     },
+     {
+      "id": "demand",
+      "name": "Labour demand",
+      "phase": 10
+     },
+     {
+      "id": "vacancies",
+      "name": "Job vacancies",
+      "phase": 8
+     },
+     {
+      "id": "hiring_layoffs",
+      "name": "Hiring & layoffs",
+      "phase": 8
+     },
+     {
+      "id": "wages",
+      "name": "Wages & compensation",
+      "phase": 8
+     },
+     {
+      "id": "hours",
+      "name": "Hours worked",
+      "phase": 10
+     },
+     {
+      "id": "composition",
+      "name": "Employment composition",
+      "phase": 10
+     },
+     {
+      "id": "tightness",
+      "name": "Labour market tightness",
+      "phase": 10
+     },
+     {
+      "id": "demographics",
+      "name": "Demographics & immigration",
+      "phase": 10
+     }
+    ]
+   },
+   {
+    "id": "consumer",
+    "name": "Consumer",
+    "long": "Consumer & Households",
+    "icon": "cart",
+    "blurb": "Household spending, income, balance sheets and housing.",
+    "subcategories": [
+     {
+      "id": "spending",
+      "name": "Consumer spending",
+      "phase": 11
+     },
+     {
+      "id": "retail",
+      "name": "Retail sales",
+      "phase": 8
+     },
+     {
+      "id": "income",
+      "name": "Household income",
+      "phase": 11
+     },
+     {
+      "id": "savings",
+      "name": "Household savings",
+      "phase": 11
+     },
+     {
+      "id": "wealth",
+      "name": "Household wealth",
+      "phase": 11
+     },
+     {
+      "id": "confidence",
+      "name": "Consumer confidence",
+      "phase": 8
+     },
+     {
+      "id": "credit",
+      "name": "Consumer credit",
+      "phase": 11
+     },
+     {
+      "id": "debt",
+      "name": "Household debt",
+      "phase": 11
+     },
+     {
+      "id": "debt_service",
+      "name": "Debt servicing",
+      "phase": 11
+     },
+     {
+      "id": "delinquencies",
+      "name": "Delinquencies & insolvencies",
+      "phase": 11
+     },
+     {
+      "id": "housing",
+      "name": "Housing market",
+      "phase": 8
+     },
+     {
+      "id": "mortgages",
+      "name": "Mortgage activity",
+      "phase": 11
+     },
+     {
+      "id": "affordability",
+      "name": "Housing affordability",
+      "phase": 11
+     }
+    ]
+   },
+   {
+    "id": "policy",
+    "name": "Policy",
+    "long": "Economic Policy",
+    "icon": "bank",
+    "blurb": "Where central banks and governments stand, and what they are signalling.",
+    "subcategories": [
+     {
+      "id": "monetary",
+      "name": "Monetary policy",
+      "phase": 8
+     },
+     {
+      "id": "fiscal",
+      "name": "Fiscal policy",
+      "phase": 9
+     },
+     {
+      "id": "communications",
+      "name": "Central bank communications",
+      "phase": 16
+     },
+     {
+      "id": "projections",
+      "name": "Central bank projections",
+      "phase": 9
+     },
+     {
+      "id": "neutral",
+      "name": "Neutral interest rates",
+      "phase": 9
+     },
+     {
+      "id": "transmission",
+      "name": "Monetary policy transmission",
+      "phase": 9
+     },
+     {
+      "id": "balance_sheets",
+      "name": "Central bank balance sheets",
+      "phase": 9
+     },
+     {
+      "id": "gov_spending",
+      "name": "Government spending",
+      "phase": 9
+     },
+     {
+      "id": "taxation",
+      "name": "Taxation",
+      "phase": 9
+     },
+     {
+      "id": "gov_debt",
+      "name": "Government debt",
+      "phase": 9
+     },
+     {
+      "id": "issuance",
+      "name": "Government issuance",
+      "phase": 9
+     },
+     {
+      "id": "trade_policy",
+      "name": "Trade policy",
+      "phase": 9,
+      "note": "Qualitative; kept as written notes rather than a data series."
+     },
+     {
+      "id": "regulatory",
+      "name": "Regulatory policy",
+      "phase": 9,
+      "note": "Qualitative; kept as written notes rather than a data series."
+     }
+    ]
+   },
+   {
+    "id": "markets",
+    "name": "Markets",
+    "long": "Financial Markets & Conditions",
+    "icon": "candles",
+    "blurb": "Rates, curves, money markets, risk assets and overall financial conditions.",
+    "subcategories": [
+     {
+      "id": "rates",
+      "name": "Interest rates",
+      "phase": 8
+     },
+     {
+      "id": "curves",
+      "name": "Yield curves",
+      "phase": 8
+     },
+     {
+      "id": "policy_pricing",
+      "name": "Monetary policy pricing",
+      "phase": 16
+     },
+     {
+      "id": "fixed_income",
+      "name": "Fixed income markets",
+      "phase": 9
+     },
+     {
+      "id": "equities",
+      "name": "Equity markets",
+      "phase": 9
+     },
+     {
+      "id": "fx",
+      "name": "Foreign exchange",
+      "phase": 9
+     },
+     {
+      "id": "commodities",
+      "name": "Commodities",
+      "phase": 9
+     },
+     {
+      "id": "credit_spreads",
+      "name": "Credit spreads",
+      "phase": 9
+     },
+     {
+      "id": "banking",
+      "name": "Banking conditions",
+      "phase": 9
+     },
+     {
+      "id": "lending",
+      "name": "Lending standards",
+      "phase": 9
+     },
+     {
+      "id": "liquidity",
+      "name": "Liquidity & reserves",
+      "phase": 9
+     },
+     {
+      "id": "money_markets",
+      "name": "Repo & money markets",
+      "phase": 9
+     },
+     {
+      "id": "volatility",
+      "name": "Volatility",
+      "phase": 9
+     },
+     {
+      "id": "positioning",
+      "name": "Market positioning",
+      "phase": 9
+     },
+     {
+      "id": "fci",
+      "name": "Financial conditions indices",
+      "phase": 9
+     }
+    ]
+   }
+  ],
+  "cycle_roles": [
+   {
+    "id": "leading",
+    "name": "Leading",
+    "blurb": "Forward-looking; tends to turn before the economy."
+   },
+   {
+    "id": "coincident",
+    "name": "Coincident",
+    "blurb": "Current activity; moves with the economy."
+   },
+   {
+    "id": "lagging",
+    "name": "Lagging",
+    "blurb": "Confirmation; turns after the economy."
+   }
+  ],
+  "tools": [
+   {
+    "id": "monitor",
+    "name": "Live Data Monitor",
+    "phase": 7
+   },
+   {
+    "id": "calendar",
+    "name": "Economic Calendar",
+    "phase": 5
+   },
+   {
+    "id": "heatmap",
+    "name": "Economic Heatmap",
+    "phase": 13
+   },
+   {
+    "id": "surprises",
+    "name": "Economic Surprises",
+    "phase": 14
+   },
+   {
+    "id": "chart",
+    "name": "Chart Builder",
+    "phase": 13
+   },
+   {
+    "id": "divergence",
+    "name": "Country Divergence",
+    "phase": 13
+   },
+   {
+    "id": "nowcasting",
+    "name": "Nowcasting",
+    "phase": 14
+   },
+   {
+    "id": "cycles",
+    "name": "Historical Cycles",
+    "phase": 15
+   }
+  ]
+ },
  "breakdowns": {
   "us_cpi": "us_cpi",
   "us_core_cpi": "us_cpi",
@@ -6408,5 +7017,5 @@
   "us_ppi": "us_ppi",
   "ca_ippi": "ca_ippi"
  },
- "generated_at": "2026-11-30T15:33:06+00:00"
+ "generated_at": "2026-11-30T19:36:30+00:00"
 }

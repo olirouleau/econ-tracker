@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 
 KNOWN_FIELDS = {"id", "subcategory", "cycle", "country", "name", "source", "series", "freq", "transform", "units",
                 "decimals", "release", "signal", "formula", "inputs", "table", "verify", "scale", "search",
-                "field", "horizon"}
+                "field", "horizon", "groups", "threshold"}
 
 
 def load_taxonomy():
@@ -110,7 +110,7 @@ def projection_fields(ind, meta, dec):
                            "latest": [[d, x] for d, x in proj["latest"]], "previous": [[d, x] for d, x in proj["previous"]]}}
 
 
-def build(cfg, fetch=fetch_raw):
+def build(cfg, fetch=fetch_raw, bds=None):
     years = cfg.get("defaults", {}).get("history_years", 15)
     display, metas, errors, skipped = {}, {}, [], []
 
@@ -122,7 +122,14 @@ def build(cfg, fetch=fetch_raw):
             skipped.append(ind["id"])
             continue
         try:
-            raw, meta = fetch(ind, years)
+            if ind["source"] == "breadth":   # computed from a breakdown built earlier in this run
+                import breakdowns as B
+                if not bds or ind["series"] not in bds:
+                    raise RuntimeError(f"breakdown {ind['series']} not available")
+                raw, n = B.breadth_series(bds[ind["series"]], ind["groups"], ind["threshold"])
+                meta = {"title": f"Share of {n} CPI components above {ind['threshold']}% y/y (calculated)"}
+            else:
+                raw, meta = fetch(ind, years)
             if ind.get("scale"):   # unit conversion only, e.g. 0.001 turns $ millions into $ billions
                 raw = [(d, v * ind["scale"]) for d, v in raw]
             estimated = set()
@@ -210,13 +217,13 @@ def write_if_changed(path, payload, stamp_key=None):
 def main():
     cfg = load_config()
     print("Fetching indicators...")
-    latest, series = build(cfg)
     bds = {}
-    try:
+    try:   # breakdowns first: some indicators (inflation breadth) are calculated from them
         import breakdowns
         bds = breakdowns.build_all(fetch_raw)
     except Exception as e:  # breakdowns must never block the data update
         print(f"  Breakdowns failed: {e}")
+    latest, series = build(cfg, bds=bds)
     latest["breakdowns"] = {card: key for key, b in bds.items() for card in b["show_on"]}
     (DATA / "series").mkdir(parents=True, exist_ok=True)
     (DATA / "breakdowns").mkdir(parents=True, exist_ok=True)

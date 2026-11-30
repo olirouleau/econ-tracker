@@ -60,6 +60,15 @@ def apply_transform(points, transform, freq, estimated=None):
             if prev:
                 out.append((dt, (v / prev - 1) * 100))
         return out
+    if transform in ("ann3", "ann6"):
+        # annualized change over the last 3 or 6 months: ((v_t / v_{t-k}) ** (12 / k) - 1) * 100
+        k = 3 if transform == "ann3" else 6
+        lookup = dict(points)
+        for dt, v in points:
+            base = lookup.get(_shift_month(dt, -k))
+            if base:
+                out.append((dt, ((v / base) ** (12 / k) - 1) * 100))
+        return out
     for (d0, v0), (d1, v1) in zip(points, points[1:]):
         if transform == "mom" and v0:
             out.append((d1, (v1 / v0 - 1) * 100))

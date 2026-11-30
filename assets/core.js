@@ -59,7 +59,7 @@ function kind(c) {
   if (c.units === "pp" && (c.freq === "D" || c.freq === "W")) return "curve";   // market spreads: shown in bp
   if ((c.freq === "D" || c.freq === "W") && c.units === "%") return "rate";
   if (/^\$(bn|tn)/.test(c.units)) return "money";
-  if (/^% of /.test(c.units)) return "pctof";                                  // e.g. "% of GDP", "% of competitive"
+  if (/^% (of |\dm ann)/.test(c.units)) return "pctof";                       // "% of GDP", "% of components", "% 3m ann."
   if (/^\$\//.test(c.units)) return "price";
   if (c.units === "claims") return "claims";
   if (/^k/.test(c.units)) return /m\/m/.test(c.units) ? "kchg" : "klevel";

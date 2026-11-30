@@ -165,3 +165,19 @@ def build_all(fetch, years=HISTORY_YEARS + 2):
         if b:
             out[key] = b
     return out
+
+
+def breadth_series(b, groups, threshold, min_share=0.8):
+    """Monthly share (%) of the components in `groups` whose y/y rate exceeds `threshold`.
+    A month counts only if at least `min_share` of the components have data for it."""
+    items = [i["id"] for g in b["groups"] if g["name"] in groups for i in g["items"]]
+    if not items:
+        raise RuntimeError(f"no components in groups {groups}")
+    hist = {i: dict(map(tuple, b["series"].get(i, []))) for i in items}
+    dates = sorted({d for h in hist.values() for d in h})
+    out = []
+    for d in dates:
+        vals = [h[d] for h in hist.values() if d in h]
+        if len(vals) >= min_share * len(items):
+            out.append((d, 100 * sum(v > threshold for v in vals) / len(vals)))
+    return out, len(items)

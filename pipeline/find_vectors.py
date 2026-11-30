@@ -33,9 +33,8 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    # Canadian fiscal data (Statistics Canada)
-    ("CA central government debt (monthly)", "10-10-0002-01", [], {}),
-    ("CA government finance statistics, federal (quarterly)", "10-10-0015-01", ["federal"], {}),
+    # Seasonally adjusted CPI (for 3- and 6-month annualized momentum)
+    ("CA CPI, seasonally adjusted", "18-10-0006-01", [], {}),
 ]
 
 

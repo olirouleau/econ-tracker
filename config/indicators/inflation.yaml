@@ -31,3 +31,38 @@ indicators:
   - {id: us_be10, subcategory: expectations, country: US, name: 10-year breakeven inflation, source: fred, series: T10YIE, freq: D, transform: level, units: "%", decimals: 2}
   - {id: us_5y5y, subcategory: expectations, country: US, name: 5y5y forward inflation expectation, source: fred, series: T5YIFR, freq: D, transform: level, units: "%", decimals: 2}
   - {id: ca_breakeven, subcategory: expectations, country: CA, name: Breakeven inflation (long bond minus RRB), source: derived, formula: spread, inputs: [ca_long, ca_rrb], freq: D, units: "%", decimals: 2}
+
+  # ---------------------------------------------------------------- Phase 10a
+  # Momentum: annualized change over the last 3 or 6 months (seasonally adjusted series only)
+  - {id: us_cpi_3m, subcategory: momentum, country: US, name: CPI 3-month annualized, source: fred, series: CPIAUCSL, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
+  - {id: us_core_cpi_3m, subcategory: momentum, country: US, name: Core CPI 3-month annualized, source: fred, series: CPILFESL, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
+  - {id: us_core_cpi_6m, subcategory: momentum, country: US, name: Core CPI 6-month annualized, source: fred, series: CPILFESL, freq: M, transform: ann6, units: "% 6m ann.", decimals: 1,
+     signal: {type: target, target: 2.0, green: 0.75, amber: 1.5}}
+  - {id: us_core_pce_3m, subcategory: momentum, country: US, name: Core PCE 3-month annualized, source: fred, series: PCEPILFE, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
+  - {id: us_core_pce_6m, subcategory: momentum, country: US, name: Core PCE 6-month annualized, source: fred, series: PCEPILFE, freq: M, transform: ann6, units: "% 6m ann.", decimals: 1,
+     signal: {type: target, target: 2.0, green: 0.75, amber: 1.5}}
+  - {id: ca_cpi_sa_3m, subcategory: momentum, country: CA, name: CPI 3-month annualized (SA), source: statcan, series: null, table: 18-10-0006-01, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
+  - {id: ca_core_sa_3m, subcategory: momentum, country: CA, name: CPI ex food & energy 3-month annualized (SA), source: statcan, series: null, table: 18-10-0006-01, freq: M, transform: ann3, units: "% 3m ann.", decimals: 1}
+  - {id: ca_core_sa_6m, subcategory: momentum, country: CA, name: CPI ex food & energy 6-month annualized (SA), source: statcan, series: null, table: 18-10-0006-01, freq: M, transform: ann6, units: "% 6m ann.", decimals: 1,
+     signal: {type: target, target: 2.0, green: 0.75, amber: 1.5}}
+
+  # Breadth: share of CPI components running above 3% y/y (calculated from the CPI breakdowns)
+  - {id: us_cpi_breadth, subcategory: breadth, country: US, name: "CPI breadth: share of tracked components above 3%", source: breadth, series: us_cpi, groups: [Details], threshold: 3, freq: M, transform: level, units: "% of components", decimals: 0}
+  - {id: ca_cpi_breadth, subcategory: breadth, country: CA, name: "CPI breadth: share of major components above 3%", source: breadth, series: ca_cpi, groups: [Major components], threshold: 3, freq: M, transform: level, units: "% of components", decimals: 0}
+
+  # Goods, services, shelter, food and energy inflation (y/y), alongside the CPI breakdown
+  - {id: us_cpi_goods, subcategory: goods, country: US, name: Core goods CPI, source: fred, series: CUSR0000SACL1E, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_cpi_services, subcategory: services, country: US, name: Services ex energy CPI, source: fred, series: CUSR0000SASLE, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_cpi_svc_ex_rent, subcategory: services, country: US, name: Services ex rent of shelter CPI, source: fred, series: CUSR0000SASL2RS, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_cpi_shelter, subcategory: shelter, country: US, name: Shelter CPI, source: fred, series: CUSR0000SAH1, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_cpi_rent, subcategory: shelter, country: US, name: Rent of primary residence, source: fred, series: CUSR0000SEHA, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_cpi_oer, subcategory: shelter, country: US, name: Owners' equivalent rent, source: fred, series: CUSR0000SEHC, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_cpi_food, subcategory: food_energy, country: US, name: Food CPI, source: fred, series: CPIUFDSL, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_cpi_energy, subcategory: food_energy, country: US, name: Energy CPI, source: fred, series: CPIENGSL, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_cpi_goods, subcategory: goods, country: CA, name: Goods CPI, source: statcan, series: 41691222, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_cpi_services, subcategory: services, country: CA, name: Services CPI, source: statcan, series: 41691230, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_cpi_shelter, subcategory: shelter, country: CA, name: Shelter CPI, source: statcan, series: 41691050, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_cpi_rent, subcategory: shelter, country: CA, name: Rent CPI, source: statcan, series: 41691052, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_cpi_mortgage, subcategory: shelter, country: CA, name: Mortgage interest cost, source: statcan, series: 41691056, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_cpi_food, subcategory: food_energy, country: CA, name: Food CPI, source: statcan, series: 41690974, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_cpi_energy, subcategory: food_energy, country: CA, name: Energy CPI, source: statcan, series: 41691239, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}

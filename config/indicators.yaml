@@ -68,38 +68,38 @@ indicators:
 
   # -------------------------------- CANADA ---------------------------------
   # Growth
-  - {id: ca_gdp, country: CA, category: Growth, name: Real GDP (quarterly), source: statcan, series: 62305752, verify: true, freq: Q, transform: qoq_ann, units: "% q/q ann.", release: GDP (quarterly),
+  - {id: ca_gdp, country: CA, category: Growth, name: Real GDP (quarterly), source: statcan, series: 1594571783, freq: Q, transform: level, units: "% q/q ann.", release: GDP (quarterly),
      signal: {type: range, green: [1.5, 3.5], amber: [0, 5]}}
-  - {id: ca_gdp_m, country: CA, category: Growth, name: Real GDP (monthly, by industry), source: statcan, series: 65201210, verify: true, freq: M, transform: mom, units: "% m/m", decimals: 2, release: GDP by industry,
+  - {id: ca_gdp_m, country: CA, category: Growth, name: Real GDP (monthly, by industry), source: statcan, series: 65201210, freq: M, transform: mom, units: "% m/m", decimals: 2, release: GDP by industry,
      signal: {type: range, green: [0.1, 1], amber: [-0.1, 2]}}
-  - {id: ca_retail, country: CA, category: Consumer, name: Retail sales, source: statcan, series: null, table: 20-10-0008-01, freq: M, transform: mom, units: "% m/m", release: Retail Trade,
+  - {id: ca_retail, country: CA, category: Consumer, name: Retail sales, source: statcan, series: null, table: 20-10-0056-01, freq: M, transform: mom, units: "% m/m", release: Retail Trade,
      signal: {type: range, green: [0.2, 1.5], amber: [-0.3, 3]}}
-  - {id: ca_housing, country: CA, category: Consumer, name: Housing starts, source: statcan, series: null, table: 34-10-0158-01, freq: M, transform: level, units: "k, SAAR", decimals: 0, release: Housing Starts (CMHC),
+  - {id: ca_housing, country: CA, category: Consumer, name: Housing starts, source: statcan, series: 52300157, verify: true, table: 34-10-0158-01, freq: M, transform: level, units: "k, SAAR", decimals: 0, release: Housing Starts (CMHC),
      signal: {type: trend, good: up, short: 3, long: 12, tol: 10}}
 
   # Labour
-  - {id: ca_employment, country: CA, category: Labour, name: Employment change, source: statcan, series: 2062811, verify: true, freq: M, transform: diff, units: "k, m/m", decimals: 1, release: Labour Force Survey,
+  - {id: ca_employment, country: CA, category: Labour, name: Employment change, source: statcan, series: 2062811, freq: M, transform: diff, units: "k, m/m", decimals: 1, release: Labour Force Survey,
      signal: {type: range, green: [10, 100], amber: [-10, 200]}}
-  - {id: ca_unrate, country: CA, category: Labour, name: Unemployment rate, source: statcan, series: 2062815, verify: true, freq: M, transform: level, units: "%", release: Labour Force Survey,
+  - {id: ca_unrate, country: CA, category: Labour, name: Unemployment rate, source: statcan, series: 2062815, freq: M, transform: level, units: "%", release: Labour Force Survey,
      signal: {type: trend, good: down, short: 3, long: 12, tol: 0.1}}
-  - {id: ca_wages, country: CA, category: Labour, name: Average hourly wages, source: statcan, series: null, table: 14-10-0063-01, freq: M, transform: yoy, units: "% y/y", release: Labour Force Survey,
+  - {id: ca_wages, country: CA, category: Labour, name: Average hourly wages, source: statcan, series: 2132579, table: 14-10-0063-01, freq: M, transform: yoy, units: "% y/y", release: Labour Force Survey,
      signal: {type: range, green: [3, 4.5], amber: [2, 5.5]}}
   - {id: ca_sahm, country: CA, category: Labour, name: Sahm-style indicator, source: derived, formula: sahm, inputs: [ca_unrate], freq: M, units: "pp", decimals: 2,
      signal: {type: range, green: [-10, 0.3], amber: [0.3, 0.5]}}
 
   # Inflation
-  - {id: ca_cpi, country: CA, category: Inflation, name: CPI (headline), source: statcan, series: 41690973, verify: true, freq: M, transform: yoy, units: "% y/y", release: CPI,
+  - {id: ca_cpi, country: CA, category: Inflation, name: CPI (headline), source: statcan, series: 41690973, freq: M, transform: yoy, units: "% y/y", release: CPI,
      signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
-  - {id: ca_cpi_trim, country: CA, category: Inflation, name: CPI-trim (BoC core), source: statcan, series: 108785713, verify: true, freq: M, transform: level, units: "% y/y", release: CPI,
+  - {id: ca_cpi_trim, country: CA, category: Inflation, name: CPI-trim (BoC core), source: statcan, series: 108785713, freq: M, transform: level, units: "% y/y", release: CPI,
      signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
-  - {id: ca_cpi_median, country: CA, category: Inflation, name: CPI-median (BoC core), source: statcan, series: 108785714, verify: true, freq: M, transform: level, units: "% y/y", release: CPI,
+  - {id: ca_cpi_median, country: CA, category: Inflation, name: CPI-median (BoC core), source: statcan, series: 108785714, freq: M, transform: level, units: "% y/y", release: CPI,
      signal: {type: target, target: 2.0, green: 0.5, amber: 1.0}}
-  - {id: ca_ippi, country: CA, category: Inflation, name: Industrial product price index, source: statcan, series: null, table: 18-10-0266-01, freq: M, transform: yoy, units: "% y/y", release: IPPI/RMPI,
+  - {id: ca_ippi, country: CA, category: Inflation, name: Industrial product price index, source: statcan, series: 1230996007, table: 18-10-0266-01, freq: M, transform: yoy, units: "% y/y", release: IPPI/RMPI,
      signal: {type: target, target: 2.0, green: 1.0, amber: 2.5}}
 
   # Policy & markets
   - {id: ca_policy, country: CA, category: Policy & Markets, name: BoC overnight rate target, source: boc, series: V39079, freq: D, transform: level, units: "%", decimals: 2, release: BoC rate decision}
-  - {id: ca_2y, country: CA, category: Policy & Markets, name: 2-year GoC yield, source: boc, series: BD.CDN.2YR.DQ.YLD, verify: true, freq: D, transform: level, units: "%", decimals: 2}
-  - {id: ca_10y, country: CA, category: Policy & Markets, name: 10-year GoC yield, source: boc, series: BD.CDN.10YR.DQ.YLD, verify: true, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_2y, country: CA, category: Policy & Markets, name: 2-year GoC yield, source: boc, series: BD.CDN.2YR.DQ.YLD, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: ca_10y, country: CA, category: Policy & Markets, name: 10-year GoC yield, source: boc, series: BD.CDN.10YR.DQ.YLD, freq: D, transform: level, units: "%", decimals: 2}
   - {id: ca_curve, country: CA, category: Policy & Markets, name: Yield curve (10y-2y), source: derived, formula: spread, inputs: [ca_10y, ca_2y], freq: D, units: "pp", decimals: 2,
      signal: {type: range, green: [0.25, 10], amber: [0, 0.25]}}

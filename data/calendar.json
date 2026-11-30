@@ -637,6 +637,24 @@
    "period": null
   },
   {
+   "id": "CA-ca_policy-2026-12-09",
+   "date": "2026-12-09",
+   "time_et": "09:45",
+   "when_utc": "2026-12-09T14:45Z",
+   "country": "CA",
+   "name": "BoC rate decision",
+   "importance": 3,
+   "primary": "ca_policy",
+   "units": "%",
+   "decimals": 2,
+   "also": [],
+   "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+   "status": "upcoming",
+   "actual": null,
+   "previous": 2.5,
+   "period": null
+  },
+  {
    "id": "US-us_policy-2026-12-09",
    "date": "2026-12-09",
    "time_et": "14:00",
@@ -1281,8 +1299,85 @@
    "actual": null,
    "previous": null,
    "period": null
+  },
+  {
+   "id": "CA-ca_policy-2027-01-27",
+   "date": "2027-01-27",
+   "time_et": "09:45",
+   "when_utc": "2027-01-27T14:45Z",
+   "country": "CA",
+   "name": "BoC rate decision",
+   "importance": 3,
+   "primary": "ca_policy",
+   "units": "%",
+   "decimals": 2,
+   "also": [],
+   "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+   "status": "upcoming",
+   "actual": null,
+   "previous": null,
+   "period": "with Monetary Policy Report"
+  },
+  {
+   "id": "US-us_policy-2027-01-27",
+   "date": "2027-01-27",
+   "time_et": "14:00",
+   "when_utc": "2027-01-27T19:00Z",
+   "country": "US",
+   "name": "FOMC rate decision",
+   "importance": 3,
+   "primary": "us_policy",
+   "units": "%",
+   "decimals": 2,
+   "also": [],
+   "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "status": "upcoming",
+   "actual": null,
+   "previous": null,
+   "period": null
+  },
+  {
+   "id": "CA-ca_policy-2027-03-03",
+   "date": "2027-03-03",
+   "time_et": "09:45",
+   "when_utc": "2027-03-03T14:45Z",
+   "country": "CA",
+   "name": "BoC rate decision",
+   "importance": 3,
+   "primary": "ca_policy",
+   "units": "%",
+   "decimals": 2,
+   "also": [],
+   "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+   "status": "upcoming",
+   "actual": null,
+   "previous": null,
+   "period": null
+  },
+  {
+   "id": "US-us_policy-2027-03-17",
+   "date": "2027-03-17",
+   "time_et": "14:00",
+   "when_utc": "2027-03-17T18:00Z",
+   "country": "US",
+   "name": "FOMC rate decision",
+   "importance": 3,
+   "primary": "us_policy",
+   "units": "%",
+   "decimals": 2,
+   "also": [],
+   "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "status": "upcoming",
+   "actual": null,
+   "previous": null,
+   "period": null
   }
  ],
- "errors": [],
- "generated_at": "2026-11-30T13:54:16+00:00"
+ "errors": [
+  {
+   "source": "Statistics Canada schedule",
+   "error": "StatCan schedule: date range heading not found"
+  }
+ ],
+ "generated_at": "2026-11-30T14:06:51+00:00"
 }

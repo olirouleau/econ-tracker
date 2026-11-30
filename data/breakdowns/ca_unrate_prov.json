@@ -7,6 +7,7 @@
  "metric": "level",
  "units": "%",
  "decimals": 1,
+ "freq": "M",
  "source_note": "Statistics Canada Labour Force Survey, table 14-10-0287-01, seasonally adjusted.",
  "mom": false,
  "date": "2026-10-01",

@@ -7,6 +7,7 @@
  "metric": "change",
  "units": "k",
  "decimals": 0,
+ "freq": "M",
  "source_note": "BLS Current Employment Statistics, seasonally adjusted, thousands of jobs, via FRED.",
  "mom": false,
  "date": "2026-10-01",

@@ -9,6 +9,7 @@
  "metric": "yoy",
  "units": null,
  "decimals": 1,
+ "freq": "M",
  "source_note": "Statistics Canada table 18-10-0004-01, not seasonally adjusted.",
  "mom": false,
  "date": "2026-10-01",

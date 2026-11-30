@@ -8,6 +8,7 @@
  "metric": "yoy",
  "units": null,
  "decimals": 1,
+ "freq": "M",
  "source_note": "BLS CPI-U components, seasonally adjusted, via FRED.",
  "mom": true,
  "date": "2026-10-01",

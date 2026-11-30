@@ -222,6 +222,28 @@ ca_gdp_industries:
   source_note: Statistics Canada table 36-10-0434-01, chained (2017) dollars, seasonally adjusted at annual rates. Contributions are approximate because chained dollars don't add up exactly.
   groups:
     - name: Sectors
-      items: []         # filled in after the vector lookup
+      items:
+        - {id: ca_gdp_goods, name: Goods-producing industries, source: statcan, series: 65201211, table: 36-10-0434-01}
+        - {id: ca_gdp_services, name: Services-producing industries, source: statcan, series: 65201212, table: 36-10-0434-01}
     - name: Industries
-      items: []
+      items:
+        - {id: ca_gdp_agri, name: "Agriculture, forestry, fishing and hunting", source: statcan, series: 65201229, table: 36-10-0434-01}
+        - {id: ca_gdp_mining, name: "Mining, quarrying, and oil and gas", source: statcan, series: 65201236, table: 36-10-0434-01}
+        - {id: ca_gdp_utilities, name: Utilities, source: statcan, series: 65201254, table: 36-10-0434-01}
+        - {id: ca_gdp_construction, name: Construction, source: statcan, series: 65201258, table: 36-10-0434-01}
+        - {id: ca_gdp_manufacturing, name: Manufacturing, source: statcan, series: 65201263, table: 36-10-0434-01}
+        - {id: ca_gdp_wholesale, name: Wholesale trade, source: statcan, series: 65201358, table: 36-10-0434-01}
+        - {id: ca_gdp_retail, name: Retail trade, source: statcan, series: 65201368, table: 36-10-0434-01}
+        - {id: ca_gdp_transport, name: Transportation and warehousing, source: statcan, series: 65201381, table: 36-10-0434-01}
+        - {id: ca_gdp_info, name: Information and cultural industries, source: statcan, series: 65201398, table: 36-10-0434-01}
+        - {id: ca_gdp_finance, name: Finance and insurance, source: statcan, series: 65201407, table: 36-10-0434-01}
+        - {id: ca_gdp_realestate, name: Real estate and rental and leasing, source: statcan, series: 65201419, table: 36-10-0434-01}
+        - {id: ca_gdp_professional, name: "Professional, scientific and technical services", source: statcan, series: 65201429, table: 36-10-0434-01}
+        - {id: ca_gdp_management, name: Management of companies and enterprises, source: statcan, series: 65201441, table: 36-10-0434-01}
+        - {id: ca_gdp_admin, name: "Administrative, support and waste management", source: statcan, series: 65201442, table: 36-10-0434-01}
+        - {id: ca_gdp_education, name: Educational services, source: statcan, series: 65201452, table: 36-10-0434-01}
+        - {id: ca_gdp_health, name: Health care and social assistance, source: statcan, series: 65201457, table: 36-10-0434-01}
+        - {id: ca_gdp_arts, name: "Arts, entertainment and recreation", source: statcan, series: 65201463, table: 36-10-0434-01}
+        - {id: ca_gdp_accommodation, name: Accommodation and food services, source: statcan, series: 65201468, table: 36-10-0434-01}
+        - {id: ca_gdp_other, name: Other services, source: statcan, series: 65201471, table: 36-10-0434-01}
+        - {id: ca_gdp_public, name: Public administration, source: statcan, series: 65201476, table: 36-10-0434-01}

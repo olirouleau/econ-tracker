@@ -61,4 +61,14 @@ indicators:
   - {id: us_auct_30y_dlr, subcategory: issuance, country: US, name: 30-year auction dealer takedown, source: ust_auction, series: 30-Year, field: dealer, freq: M, transform: level, units: "% of competitive", decimals: 1}
 
   # Canada fiscal (Statistics Canada; IDs from the lookup)
-  - {id: ca_fed_debt, subcategory: gov_debt, country: CA, name: Federal government debt, source: statcan, series: null, table: 10-10-0002-01, freq: M, transform: level, units: "$bn", decimals: 0}
+  # monthly debt figures ($ millions -> $ billions)
+  - {id: ca_fed_debt, subcategory: gov_debt, country: CA, name: Federal debt (accumulated deficit), source: statcan, series: 86822802, table: 10-10-0002-01, freq: M, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: ca_market_debt, subcategory: gov_debt, country: CA, name: Federal market debt outstanding, source: statcan, series: 86822827, table: 10-10-0002-01, freq: M, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: ca_tbills_out, subcategory: issuance, country: CA, name: Treasury bills outstanding, source: statcan, series: 86822810, table: 10-10-0002-01, freq: M, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  - {id: ca_bonds_out, subcategory: issuance, country: CA, name: Marketable bonds outstanding, source: statcan, series: 86822809, table: 10-10-0002-01, freq: M, transform: level, scale: 0.001, units: "$bn", decimals: 0}
+  # quarterly government finance statistics, federal government (not seasonally adjusted: compare with a year earlier)
+  - {id: ca_fed_balance, subcategory: fiscal, country: CA, name: "Federal net lending (+) / borrowing (−), quarterly", source: statcan, series: 52531076, table: 10-10-0015-01, freq: Q, transform: level, scale: 0.001, units: "$bn", decimals: 1}
+  - {id: ca_fed_revenue, subcategory: taxation, country: CA, name: Federal revenue (quarterly), source: statcan, series: 52531053, table: 10-10-0015-01, freq: Q, transform: level, scale: 0.001, units: "$bn", decimals: 1}
+  - {id: ca_fed_taxes, subcategory: taxation, country: CA, name: Federal tax revenue (quarterly), source: statcan, series: 52531054, table: 10-10-0015-01, freq: Q, transform: level, scale: 0.001, units: "$bn", decimals: 1}
+  - {id: ca_fed_expense, subcategory: gov_spending, country: CA, name: Federal expense (quarterly), source: statcan, series: 52531064, table: 10-10-0015-01, freq: Q, transform: level, scale: 0.001, units: "$bn", decimals: 1}
+  - {id: ca_fed_interest, subcategory: gov_debt, country: CA, name: Federal interest expense (quarterly), source: statcan, series: 52531068, table: 10-10-0015-01, freq: Q, transform: level, scale: 0.001, units: "$bn", decimals: 1}

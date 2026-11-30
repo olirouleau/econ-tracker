@@ -1,9 +1,14 @@
 """Build data/breakdowns/<key>.json from config/breakdowns.yaml.
 
-Each file holds, per component: latest y/y, prior y/y, latest m/m (optional),
-plus the y/y history (last 10 years) so the dashboard can chart it.
+Three kinds of breakdown (spec "metric"):
+  yoy     (default) each component's y/y % change, prior y/y, optional m/m. Charted as y/y.
+  change  each component's change in level vs the prior month (e.g. jobs added),
+          its 3-month average and y/y % growth. Charted as monthly changes.
+  level   each component's value (e.g. an unemployment rate), change vs prior month and
+          vs a year earlier. Charted as the level.
 """
 from datetime import date
+from statistics import mean
 from pathlib import Path
 
 import yaml
@@ -29,8 +34,38 @@ def _r(v, d=1):
     return None if v is None else round(v, d) + 0.0
 
 
+def _year_ago(points):
+    """Value from about a year before the last point (same month), if present."""
+    last = date.fromisoformat(points[-1][0])
+    target = last.replace(year=last.year - 1).isoformat()
+    return next((v for d, v in points if d == target), None)
+
+
+def _item_change(c, raw, dec):
+    diff = T.apply_transform(raw, "diff", "M")
+    yoy = T.apply_transform(raw, "yoy", "M")
+    if len(diff) < 3:
+        return None, None
+    item = {"id": c["id"], "name": c["name"], "date": diff[-1][0],
+            "change": _r(diff[-1][1], dec), "change_prior": _r(diff[-2][1], dec),
+            "avg3": _r(mean(v for _, v in diff[-3:]), dec),
+            "yoy": _r(yoy[-1][1]) if yoy and yoy[-1][0] == diff[-1][0] else None}
+    return item, [[d, round(v, 2)] for d, v in diff]
+
+
+def _item_level(c, raw, dec):
+    if len(raw) < 2:
+        return None, None
+    ya = _year_ago(raw)
+    item = {"id": c["id"], "name": c["name"], "date": raw[-1][0], "value": _r(raw[-1][1], dec),
+            "change": _r(raw[-1][1] - raw[-2][1], dec),
+            "change_yoy": _r(raw[-1][1] - ya, dec) if ya is not None else None}
+    return item, [[d, round(v, 3)] for d, v in raw]
+
+
 def build_one(key, spec, fetch, years):
     groups, series, errors, notes = [], {}, [], set()
+    metric, dec = spec.get("metric", "yoy"), spec.get("decimals", 1)
     for g in spec.get("groups", []):
         items = []
         for c in g.get("items") or []:
@@ -43,6 +78,15 @@ def build_one(key, spec, fetch, years):
             except Exception as e:
                 errors.append({"id": c["id"], "error": str(e)[:200]})
                 print(f"  FAIL breakdown {c['id']}: {e}")
+                continue
+            if metric in ("change", "level"):
+                item, hist = (_item_change if metric == "change" else _item_level)(c, raw, dec)
+                if not item:
+                    errors.append({"id": c["id"], "error": "not enough history"})
+                    continue
+                items.append(item)
+                cutoff = f"{int(item['date'][:4]) - HISTORY_YEARS}{item['date'][4:]}"
+                series[c["id"]] = [p for p in hist if p[0] >= cutoff]
                 continue
             est = set()
             yoy = T.apply_transform(raw, "yoy", "M", est)
@@ -70,6 +114,7 @@ def build_one(key, spec, fetch, years):
                 f"depend on it use an estimate from the neighbouring months.")
     latest = max(i["date"] for g in groups for i in g["items"])
     return {"key": key, "title": spec.get("title"), "show_on": spec.get("show_on", []),
+            "metric": metric, "units": spec.get("units"), "decimals": dec,
             "source_note": spec.get("source_note"), "mom": bool(spec.get("mom")),
             "date": latest, "note": note, "groups": groups, "series": series, "errors": errors}
 

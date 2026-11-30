@@ -32,18 +32,27 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    ("CA CPI components (Canada)", "18-10-0004-01", [], {"exact": CPI_PRODUCTS}),
-    ("CA CPI all-items by province", "18-10-0004-01", [], {"exact": ["All-items"], "geo": None}),
+    ("CA employment by industry", "14-10-0355-01", ["estimate", "seasonally adjusted"], {}),
+    ("CA employment by province", "14-10-0287-01", ["total - gender", "15 years and over", "estimate", "seasonally adjusted"],
+     {"exact": ["Employment"], "geo": None}),
+    ("CA unemployment rate by province", "14-10-0287-01", ["total - gender", "15 years and over", "estimate", "seasonally adjusted"],
+     {"exact": ["Unemployment rate"], "geo": None}),
 ]
 
 
+_cache = {}
+
+
 def download_table(table):
+    if table in _cache:
+        return zipfile.ZipFile(io.BytesIO(_cache[table][0])), _cache[table][1]
     pid = table.replace("-", "")[:8]
     r = requests.get(WDS.format(pid=pid), timeout=60, headers={"User-Agent": "econ-tracker/1.0"})
     r.raise_for_status()
     zip_url = r.json()["object"]
     z = requests.get(zip_url, timeout=600, headers={"User-Agent": "econ-tracker/1.0"})
     z.raise_for_status()
+    _cache[table] = (z.content, pid)
     return zipfile.ZipFile(io.BytesIO(z.content)), pid
 
 

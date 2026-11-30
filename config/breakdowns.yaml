@@ -81,3 +81,60 @@ ca_cpi:
         - {id: ca_cpi_yt, name: "Whitehorse, Yukon", source: statcan, series: 41692598, table: 18-10-0004-01}
         - {id: ca_cpi_nt, name: "Yellowknife, Northwest Territories", source: statcan, series: 41692722, table: 18-10-0004-01}
         - {id: ca_cpi_nu, name: "Iqaluit, Nunavut", source: statcan, series: 41713432, table: 18-10-0004-01}
+
+# ------------------------------------------------------------------ jobs
+# metric: change  -> monthly change in the level (e.g. jobs, in thousands), 3-month average, y/y %
+# metric: level   -> the value itself (e.g. an unemployment rate), change vs prior month and year
+us_jobs:
+  title: Where the jobs came from
+  show_on: [us_payrolls]
+  metric: change
+  units: k
+  decimals: 0
+  source_note: BLS Current Employment Statistics, seasonally adjusted, thousands of jobs, via FRED.
+  groups:
+    - name: Sectors
+      items:
+        - {id: us_jobs_mining, name: Mining and logging, source: fred, series: USMINE}
+        - {id: us_jobs_construction, name: Construction, source: fred, series: USCONS}
+        - {id: us_jobs_manufacturing, name: Manufacturing, source: fred, series: MANEMP}
+        - {id: us_jobs_ttu, name: "Trade, transportation and utilities", source: fred, series: USTPU}
+        - {id: us_jobs_information, name: Information, source: fred, series: USINFO}
+        - {id: us_jobs_financial, name: Financial activities, source: fred, series: USFIRE}
+        - {id: us_jobs_pbs, name: Professional and business services, source: fred, series: USPBS}
+        - {id: us_jobs_eduhealth, name: Education and health services, source: fred, series: USEHS}
+        - {id: us_jobs_leisure, name: Leisure and hospitality, source: fred, series: USLAH}
+        - {id: us_jobs_other, name: Other services, source: fred, series: USSERV}
+        - {id: us_jobs_government, name: Government, source: fred, series: USGOVT}
+    - name: Selected industries
+      items:
+        - {id: us_jobs_retail, name: Retail trade, source: fred, series: USTRADE}
+        - {id: us_jobs_healthcare, name: Health care, source: fred, series: CES6562000101}
+        - {id: us_jobs_temphelp, name: Temporary help services, source: fred, series: TEMPHELPS}
+        - {id: us_jobs_federal, name: Federal government, source: fred, series: CES9091000001}
+        - {id: us_jobs_state, name: State government, source: fred, series: CES9092000001}
+        - {id: us_jobs_local, name: Local government, source: fred, series: CES9093000001}
+
+ca_jobs:
+  title: Where the jobs came from
+  show_on: [ca_employment]
+  metric: change
+  units: k
+  decimals: 1
+  source_note: Statistics Canada Labour Force Survey, seasonally adjusted, thousands of people employed.
+  groups:
+    - name: Industries
+      items: []         # filled in after the vector lookup
+    - name: Provinces
+      items: []
+
+ca_unrate_prov:
+  title: Unemployment rate by province
+  show_on: [ca_unrate]
+  metric: level
+  units: "%"
+  decimals: 1
+  source_note: Statistics Canada Labour Force Survey, table 14-10-0287-01, seasonally adjusted.
+  groups:
+    - name: Provinces
+      items: []         # filled in after the vector lookup

@@ -403,46 +403,70 @@ async function renderBreakdown(key, c, setCompare) {
   const b = await loadBreakdown(key);
   const box = $("#d-bd");
   if (!box) return;
-  // Headline reference: the y/y of this card when it is a y/y measure, else the first breakdown's headline.
-  const headline = /y\/y/.test(c.units) ? c.value : null;
+  const metric = b.metric || "yoy", dec = b.decimals ?? 1, u = b.units || "";
+  const when = fmtDate(b.date, "M"), prevMon = MONTHS[(parseISO(b.date).getUTCMonth() + 11) % 12];
+  const sign = (v, d = 1) => v === null || v === undefined ? "–" : fmtNum(v, d, true);
+  const pct = v => v === null || v === undefined ? "–" : fmtNum(v, 1) + "%";
+  const amt = v => v === null || v === undefined ? "–" : sign(v, dec) + (u === "k" ? "k" : "");
+  const pts = (a, z) => a === null || a === undefined || z === null || z === undefined ? "–" : sign(a - z) + " pts";
+  const views = {
+    yoy: {
+      bar: i => i.yoy, hl: /y\/y/.test(c.units) ? c.value : null,
+      cols: [["y/y", i => pct(i.yoy)], [`vs ${prevMon}`, i => pts(i.yoy, i.yoy_prior)]]
+        .concat(b.mom ? [["m/m", i => i.mom === null ? "–" : sign(i.mom) + "%"]] : []),
+      intro: hl => `Year-over-year change by component, ${when}. ` + (hl !== null ? `<span class="bd-key"><i></i>marks ${esc(c.name)} at ${fmtNum(hl, 1)}%</span>; solid bars are running hotter than it, faded bars cooler. ` : ""),
+      label: i => i.name,
+    },
+    change: {
+      bar: i => i.change, hl: null,
+      cols: [["Change", i => amt(i.change)], ["3-mo avg", i => amt(i.avg3)], ["y/y", i => i.yoy === null ? "–" : sign(i.yoy) + "%"]],
+      intro: () => `Change from ${prevMon} to ${when}, ${u === "k" ? "in thousands" : u}. Bars to the right added jobs, bars to the left lost them; the 3-month average smooths out monthly noise. `,
+      label: i => `${i.name} (monthly change)`,
+    },
+    level: {
+      bar: i => i.value, hl: c.value,
+      cols: [[u === "%" ? "Rate" : "Value", i => fmtNum(i.value, dec) + (u === "%" ? "%" : "")],
+             [`vs ${prevMon}`, i => i.change === null ? "–" : sign(i.change, dec) + " pts"],
+             ["12-mo chg", i => i.change_yoy === null ? "–" : sign(i.change_yoy, dec) + " pts"]],
+      intro: hl => `${when}. <span class="bd-key"><i></i>marks the national rate of ${fmtNum(hl, dec)}${u === "%" ? "%" : ""}</span>; solid bars are above it. `,
+      label: i => i.name,
+    },
+  };
+  const V = views[metric] || views.yoy;
+  const headline = V.hl;
   // Each group gets its own scale, so one outlier (e.g. gasoline) doesn't flatten the rest.
   const scaleFor = items => {
-    const vals = items.map(i => i.yoy).concat(headline ?? []).filter(v => v !== null);
+    const vals = items.map(V.bar).concat(headline ?? []).filter(v => v !== null && v !== undefined);
     const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = hi - lo || 1;
     return v => ((v - lo) / span * 100).toFixed(2) + "%";
   };
   const bar = (v, pos) => {
-    if (v === null) return "";
+    if (v === null || v === undefined) return `<span class="bd-bar"></span>`;
     const a = Math.min(v, 0), z = Math.max(v, 0);
+    const solid = headline !== null ? v > headline : v > 0;
     return `<span class="bd-bar"><span class="axis0" style="left:${pos(0)}"></span>
-      <span class="fill ${headline !== null && v > headline ? "above" : ""}" style="left:${pos(a)};width:calc(${pos(z)} - ${pos(a)})"></span>
+      <span class="fill ${solid ? "above" : ""}" style="left:${pos(a)};width:calc(${pos(z)} - ${pos(a)})"></span>
       ${headline !== null ? `<span class="hl" style="left:${pos(headline)}"></span>` : ""}</span>`;
   };
-  const sign = v => v === null || v === undefined ? "–" : fmtNum(v, 1, true);
-  const mom = b.mom ? " mom" : "";
-  const when = fmtDate(b.date, "M");
+  const wide = V.cols.length > 2 ? " mom" : "";
   box.innerHTML = `<section class="bd" aria-label="${esc(b.title)}">
     <h4>${esc(b.title)}</h4>
-    <p class="bd-intro">Year-over-year change by component, ${when}.
-      ${headline !== null ? `<span class="bd-key"><i></i>marks ${esc(c.name)} at ${fmtNum(headline, 1)}%</span>; solid bars are running hotter than it, faded bars cooler.` : ""}
-      Select a component to compare it on the chart.</p>
+    <p class="bd-intro">${V.intro(headline)}Select a row to compare it on the chart.</p>
     ${b.groups.map(g => { const pos = scaleFor(g.items); return `<div class="bd-group"><h5>${esc(g.name)}</h5>
-      <div class="bd-row bd-head${mom}" aria-hidden="true"><span></span><span></span><span class="bd-val">y/y</span>
-        <span class="bd-sub">vs ${MONTHS[(parseISO(b.date).getUTCMonth() + 11) % 12]}</span>${b.mom ? `<span class="bd-sub">m/m</span>` : ""}</div>
-      ${g.items.slice().sort((p, q) => (q.yoy ?? -1e9) - (p.yoy ?? -1e9)).map(i => `
-        <button type="button" class="bd-row${mom}" data-cmp="${i.id}" aria-pressed="false"
-          aria-label="${esc(i.name)}: ${fmtNum(i.yoy, 1)}% year over year. Compare on chart">
-          <span class="bd-name">${esc(i.name)}</span>${bar(i.yoy, pos)}
-          <span class="bd-val">${fmtNum(i.yoy, 1)}%</span>
-          <span class="bd-sub" title="Change in the year-over-year rate since the previous month">${i.yoy !== null && i.yoy_prior !== null ? sign(i.yoy - i.yoy_prior) + " pts" : "–"}</span>
-          ${b.mom ? `<span class="bd-sub">${sign(i.mom)}%</span>` : ""}
+      <div class="bd-row bd-head${wide}" aria-hidden="true"><span></span><span></span>
+        ${V.cols.map(([h], k) => `<span class="${k ? "bd-sub" : "bd-val"}">${h}</span>`).join("")}</div>
+      ${g.items.slice().sort((p, q) => (V.bar(q) ?? -1e9) - (V.bar(p) ?? -1e9)).map(i => `
+        <button type="button" class="bd-row${wide}" data-cmp="${i.id}" aria-pressed="false"
+          aria-label="${esc(i.name)}: ${V.cols.map(([h, f]) => `${h} ${f(i)}`).join(", ")}. Compare on chart">
+          <span class="bd-name">${esc(i.name)}</span>${bar(V.bar(i), pos)}
+          ${V.cols.map(([, f], k) => `<span class="${k ? "bd-sub" : "bd-val"}">${f(i)}</span>`).join("")}
         </button>`).join("")}</div>`; }).join("")}
     ${b.note ? `<p class="note">${esc(b.note)}</p>` : ""}
     <p class="note">${esc(b.source_note || "")}</p>
   </section>`;
   box.querySelectorAll(".bd-row[data-cmp]").forEach(r => r.addEventListener("click", () => {
     const item = b.groups.flatMap(g => g.items).find(i => i.id === r.dataset.cmp);
-    setCompare({ id: item.id, name: item.name, points: b.series[item.id] || [] });
+    setCompare({ id: item.id, name: V.label(item), points: b.series[item.id] || [] });
   }));
 }
 

@@ -26,12 +26,18 @@ cfg = load_config()
 for ind in cfg["indicators"]:
     if ind["source"] == "derived":
         continue
+    if ind["source"] == "breadth":
+        rows.append(f"| {ind['name']} ({ind['country']}) | breadth | {ind['series']} | calculated during the update from the "
+                    f"{ind['series']} breakdown (groups: {', '.join(ind['groups'])}) | | | |")
+        continue
     if not ind.get("series"):
         rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | — | not mapped yet (table {ind.get('table', '?')}) | | | TODO |")
         continue
     try:
         raw, meta = fetch_raw(ind, 2)
         last = raw[-1] if raw else ("-", "-")
+        if meta.get("projection"):   # SEP: show the latest SEP date, not the last projection year
+            last = (f"SEP {meta['projection']['latest_date']}", f"path {', '.join(str(v) for _, v in raw)}")
         flag = "check" if ind.get("verify") else ""
         units = f" [{meta['source_units']}]" if meta.get("source_units") else ""
         rows.append(f"| {ind['name']} ({ind['country']}) | {ind['source']} | {ind['series']} | "

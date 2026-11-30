@@ -34,8 +34,28 @@ def _redact(text):
     return text.replace(key, "***") if key else text
 
 
+_fred_last_call = [0.0]
+_fred_cache = {}
+FRED_MIN_INTERVAL = 0.6   # seconds between calls: stays under FRED's limit of about 120 requests a minute
+
+
 def _fred_get(endpoint, params):
-    """GET a FRED endpoint; errors carry FRED's own message but never the URL or key."""
+    """GET a FRED endpoint, paced to FRED's rate limit and cached within a run (several
+    indicators can share one series). Errors carry FRED's own message, never the URL or key."""
+    import time
+    key = (endpoint, tuple(sorted(params.items())))
+    if key in _fred_cache:
+        return _fred_cache[key]
+    wait = FRED_MIN_INTERVAL - (time.monotonic() - _fred_last_call[0])
+    if wait > 0:
+        time.sleep(wait)
+    _fred_last_call[0] = time.monotonic()
+    result = _fred_get_uncached(endpoint, params)
+    _fred_cache[key] = result
+    return result
+
+
+def _fred_get_uncached(endpoint, params):
     params = dict(params, api_key=_fred_key(), file_type="json")
     try:
         r = _session.get(FRED_BASE + endpoint, params=params, timeout=TIMEOUT)

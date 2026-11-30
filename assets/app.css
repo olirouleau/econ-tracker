@@ -203,8 +203,7 @@ dialog#detail::backdrop { background: rgba(5, 8, 11, 0.45); }
 .chart .series { fill: none; stroke: var(--line); stroke-width: 1.7; stroke-linejoin: round; }
 .chart .cmp { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round; }
 .chart .cross { stroke: var(--faint); stroke-width: 1; }
-.chart-legend { position: absolute; top: 4px; left: 54px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted);
-  background: var(--surface); padding: 2px 6px; border-radius: 4px; z-index: 1; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted); padding: 2px 0 6px 46px; }
 .chart-legend:empty { display: none; }
 .chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .chart-legend i { width: 14px; height: 2px; background: var(--line); display: inline-block; }
@@ -401,3 +400,10 @@ a.tool:hover { border-color: var(--rule-strong); background: var(--surface2); }
   .csw-top button { padding: 4px 9px; }
   .jump { display: none; }
 }
+
+/* Phase 9b: SEP projection table in the drawer */
+table.proj { border-collapse: collapse; margin-top: 8px; min-width: 360px; }
+.proj th { font-size: 11px; font-weight: 500; color: var(--muted); text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--rule-strong); }
+.proj th.num { text-align: right; }
+.proj td { padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); }
+.proj tr.cur td { background: var(--accent-soft); }

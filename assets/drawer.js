@@ -123,6 +123,20 @@ async function renderBreakdown(key, c, setCompare) {
   }));
 }
 
+function projectionHTML(c) {
+  const p = c.projection, prev = Object.fromEntries(p.previous);
+  const rows = p.latest.map(([d, v]) => {
+    const pv = prev[d], ch = pv === undefined ? null : v - pv;
+    return `<tr${+d.slice(0, 4) === p.year ? ' class="cur"' : ""}><td>${d.slice(0, 4)}</td><td class="num"><b>${fmtNum(v, 2)}%</b></td>
+      <td class="num">${pv === undefined ? "–" : fmtNum(pv, 2) + "%"}</td><td class="num">${ch === null ? "–" : fmtNum(ch * 100, 0, true) + " bp"}</td></tr>`;
+  }).join("");
+  return `<section class="bd"><h4>Projection path</h4>
+    <p class="bd-intro">FOMC median from the ${fmtDate(p.latest_date, "D")} Summary of Economic Projections, against the previous one (${fmtDate(p.previous_date, "D")}).
+      The chart shows both paths: the previous SEP is the blue line.</p>
+    <table class="proj"><thead><tr><th>Year-end</th><th class="num">Latest SEP</th><th class="num">Previous SEP</th><th class="num">Change</th></tr></thead>
+      <tbody>${rows}</tbody></table></section>`;
+}
+
 function defaultRange(freq) { return freq === "D" || freq === "W" ? "2Y" : "10Y"; }
 
 function drawChart(el, pts, c, range, cmp) {
@@ -154,7 +168,8 @@ function drawChart(el, pts, c, range, cmp) {
   const dec = step < 1 ? (step < 0.1 ? 2 : 1) : 0;
   const y0 = new Date(xs[0]).getUTCFullYear(), y1 = new Date(xs[xs.length - 1]).getUTCFullYear();
   const every = Math.max(1, Math.ceil((y1 - y0 + 1) / (W < 500 ? 4 : 8)));
-  const xt = []; for (let yr = y0 + 1; yr <= y1; yr += every) xt.push(yr);
+  const startsJan1 = new Date(xs[0]).getUTCMonth() === 0 && new Date(xs[0]).getUTCDate() === 1;
+  const xt = []; for (let yr = startsJan1 ? y0 : y0 + 1; yr <= y1; yr += every) xt.push(yr);
   const path = data.map((p, i) => `${i ? "L" : "M"}${x(xs[i]).toFixed(1)},${y(p[1] * sc).toFixed(1)}`).join("");
   const unitNote = kind(c) === "curve" ? "bp" : kind(c) === "claims" ? "thousands" : "";
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.name)} history chart">
@@ -206,7 +221,8 @@ async function openDetail(id) {
       <button class="ibtn close" type="button" title="Close (Esc)">Close</button></div>
     <h3 class="d-title" id="d-title">${esc(c.name)}${isNew ? `<span class="tag">NEW, released ${fmtDay(evTime(isNew))} ${fmtClock(evTime(isNew))} ${tzLabel()}</span>` : ""}${wait ? `<span class="tag wait">DUE: ${esc(wait.name)}${wait.period ? " " + esc(wait.period) : ""}, data not in yet</span>` : ""}</h3>
     <div class="d-main">
-      <div class="d-value">${fmtVal(c)}<small>${kind(c) === "curve" ? "bp (published in pp)" : kind(c) === "claims" ? "thousands (published as claims)" : esc(c.units)}, ${fmtDate(c.date, c.freq)}</small></div>
+      <div class="d-value">${fmtVal(c)}<small>${c.projection ? `FOMC median for end-${c.projection.year}, SEP of ${fmtDate(c.date, "D")}`
+        : `${kind(c) === "curve" ? "bp (published in pp)" : kind(c) === "claims" ? "thousands (published as claims)" : esc(c.units)}, ${fmtDate(c.date, c.freq)}`}</small></div>
       <dl class="stats">
         <div><dt>Previous (${fmtDate(c.prior_date || c.date, c.freq, true)})</dt><dd>${fmtVal(c, c.prior_value)}</dd></div>
         <div><dt>Change</dt><dd>${fmtChg(c)}</dd></div>
@@ -219,6 +235,7 @@ async function openDetail(id) {
       `<button type="button" data-range="${r}">${r}<kbd>${k + 1}</kbd></button>`).join(" ")}</span></div>
     <div class="chart" id="d-chart"><div class="chart-legend" id="d-legend"></div><div id="d-plot"><p class="note">Loading history…</p></div></div>
     ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+    ${c.projection ? projectionHTML(c) : ""}
     <div id="d-bd"></div>
     <div class="src">Source: ${c.source_url ? `<a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_title || c.source)}</a>` : esc(c.source_title || c.source)}${c.release ? `. Release: ${esc(c.release)}` : ""}.</div>
   </div>`;
@@ -230,9 +247,11 @@ async function openDetail(id) {
   try {
     const pts = await loadSeries(id);
     const last10 = pts.filter(p => parseISO(p[0]) >= new Date(parseISO(c.date).getTime() - 10 * 365.25 * 864e5)).map(p => p[1]);
-    $("#d-hilo").innerHTML = `<dt>10-year range</dt><dd>${fmtVal(c, Math.min(...last10))} to ${fmtVal(c, Math.max(...last10))}</dd>`;
+    $("#d-hilo").innerHTML = `<dt>${c.projection ? "Range of path" : "10-year range"}</dt><dd>${fmtVal(c, Math.min(...last10))} to ${fmtVal(c, Math.max(...last10))}</dd>`;
     const plot = $("#d-plot");
-    let range = defaultRange(c.freq), cmp = null;
+    let range = c.projection ? "All" : defaultRange(c.freq), cmp = null;
+    if (c.projection && c.projection.previous.length > 1)   // a dot plot is read against the previous SEP
+      cmp = { id: "prev-sep", name: `Previous SEP (${fmtDate(c.projection.previous_date, "D")})`, points: c.projection.previous };
     const redraw = () => {
       dlg.querySelectorAll("[data-range]").forEach(b => b.setAttribute("aria-pressed", b.dataset.range === range));
       $("#d-legend").innerHTML = cmp ? `<span><i></i>${esc(c.name)}</span><span><i class="cmp"></i>${esc(cmp.name)}</span>

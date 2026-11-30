@@ -24,7 +24,8 @@ DATA = ROOT / "data"
 
 
 KNOWN_FIELDS = {"id", "subcategory", "cycle", "country", "name", "source", "series", "freq", "transform", "units",
-                "decimals", "release", "signal", "formula", "inputs", "table", "verify", "scale", "search"}
+                "decimals", "release", "signal", "formula", "inputs", "table", "verify", "scale", "search",
+                "field", "horizon"}
 
 
 def load_taxonomy():
@@ -81,7 +82,32 @@ def fetch_raw(ind, history_years):
         return sources.statcan_series(sid, n, ind.get("table"))
     if src == "boc":
         return sources.boc_series(sid, start)
+    if src == "fred_sep":
+        return sources.fred_sep(sid)
+    if src == "cftc":
+        return sources.cftc_series(sid, ind["field"], start, ind.get("search"))
+    if src == "ust_auction":
+        return sources.ust_auction(sid, ind["field"], start)
     raise ValueError(f"Unknown source {src}")
+
+
+def projection_fields(ind, meta, dec):
+    """For SEP series: the card shows the median for one projection year (this year + horizon),
+    compared with the same year in the previous SEP; the full paths travel with the card."""
+    proj = meta.get("projection")
+    if not proj:
+        return {}
+    year = date.today().year + int(ind.get("horizon", 0))
+    key = f"{year}-01-01"
+    latest, previous = dict(proj["latest"]), dict(proj["previous"])
+    if key not in latest and proj["latest"]:   # e.g. early in a year, before the first SEP that includes it
+        key = proj["latest"][0][0]; year = int(key[:4])
+    v, pv = latest.get(key), previous.get(key)
+    r = lambda x: None if x is None else round(x, dec) + 0.0
+    return {"value": r(v), "prior_value": r(pv), "change": r(v - pv) if v is not None and pv is not None else None,
+            "date": proj["latest_date"], "prior_date": proj["previous_date"], "year_ago_value": None,
+            "projection": {"year": year, "latest_date": proj["latest_date"], "previous_date": proj["previous_date"],
+                           "latest": [[d, x] for d, x in proj["latest"]], "previous": [[d, x] for d, x in proj["previous"]]}}
 
 
 def build(cfg, fetch=fetch_raw):
@@ -143,6 +169,7 @@ def build(cfg, fetch=fetch_raw):
             n = rule["smooth"]
             rule_text += f" Current {n}-period average: {mean(v for _, v in pts[-n:]):+.2f}."
         meta = metas.get(ind["id"], {})
+        proj = projection_fields(ind, meta, dec)
         cards.append({
             "id": ind["id"], "country": ind["country"], "category": ind["category"],
             "pillar": ind.get("pillar"), "subcategory": ind.get("subcategory"), "cycle": ind.get("cycle"),
@@ -153,6 +180,7 @@ def build(cfg, fetch=fetch_raw):
             "decimals": dec, "note": meta.get("note"),
             "signal_rule": rule_text,
             **T.summarize(pts, ind["freq"], dec),
+            **proj,
         })
         by_country.setdefault(ind["country"], []).append((ind["category"], signal))
 

@@ -95,6 +95,104 @@ def fred_release_dates(release_id, start, end):
     return sorted({d["date"] for d in j.get("release_dates", [])})
 
 
+def fred_sep(series_id):
+    """Fed Summary of Economic Projections: the median path from the latest SEP and the one before.
+    FRED dates each value by projection year; each SEP meeting is a new vintage."""
+    vint = _fred_get("series/vintagedates", {"series_id": series_id, "sort_order": "desc", "limit": 2}).get("vintage_dates", [])
+    if not vint:
+        raise RuntimeError(f"no SEP vintages for {series_id}")
+
+    def path(v):
+        obs = _fred_get("series/observations", {"series_id": series_id, "realtime_start": v, "realtime_end": v})["observations"]
+        return [(o["date"], float(o["value"])) for o in obs if o["value"] not in (".", "")]
+
+    latest = path(vint[0])
+    previous = path(vint[1]) if len(vint) > 1 else []
+    meta = fred_info(series_id)
+    meta["url"] = f"https://fred.stlouisfed.org/series/{series_id}"
+    meta["projection"] = {"latest_date": vint[0], "previous_date": vint[1] if len(vint) > 1 else None,
+                          "latest": latest, "previous": previous}
+    return latest, meta
+
+
+# ------------------------------- CFTC positioning ---------------------------
+CFTC_TFF = "https://publicreporting.cftc.gov/resource/gpe5-46if.json"   # Traders in Financial Futures, futures only
+CFTC_FIELDS = {"lev_net": ("lev_money_positions_long", "lev_money_positions_short"),
+               "am_net": ("asset_mgr_positions_long", "asset_mgr_positions_short"),
+               "dealer_net": ("dealer_positions_long_all", "dealer_positions_short_all")}
+_cftc_cache = {}
+
+
+def cftc_series(code, field, start, hint=None):
+    """Weekly net position (long minus short, contracts) for one CFTC contract code.
+    Contract names change over time, codes don't, so contracts are selected by code."""
+    if code not in _cftc_cache:
+        cols = sorted({c for pair in CFTC_FIELDS.values() for c in pair} |
+                      {"report_date_as_yyyy_mm_dd", "market_and_exchange_names", "open_interest_all"})
+        r = _session.get(CFTC_TFF, timeout=TIMEOUT, params={
+            "$select": ",".join(cols), "$order": "report_date_as_yyyy_mm_dd", "$limit": 5000,
+            "$where": f"cftc_contract_market_code = '{code}' AND report_date_as_yyyy_mm_dd >= '{start}T00:00:00'"})
+        r.raise_for_status()
+        _cftc_cache[code] = r.json()
+    rows = _cftc_cache[code]
+    if not rows:
+        names = ""
+        if hint:   # help fix a wrong code: list the contracts whose names match the hint
+            q = _session.get(CFTC_TFF, timeout=TIMEOUT, params={
+                "$select": "market_and_exchange_names,cftc_contract_market_code",
+                "$group": "market_and_exchange_names,cftc_contract_market_code",
+                "$where": f"upper(market_and_exchange_names) like '%{hint.upper()}%'", "$limit": 20})
+            names = "; ".join(f"{x.get('market_and_exchange_names')} = {x.get('cftc_contract_market_code')}" for x in q.json())
+        raise RuntimeError(f"no CFTC rows for code {code}" + (f". Contracts matching '{hint}': {names}" if names else ""))
+    long_col, short_col = CFTC_FIELDS[field]
+    points = [(x["report_date_as_yyyy_mm_dd"][:10], float(x.get(long_col) or 0) - float(x.get(short_col) or 0)) for x in rows]
+    meta = {"title": f"CFTC Traders in Financial Futures: {rows[-1].get('market_and_exchange_names')}",
+            "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm", "last_updated": points[-1][0]}
+    return points, meta
+
+
+# ------------------------------- Treasury auctions --------------------------
+UST_AUCTIONS = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query"
+_ust_cache = {}
+
+
+def ust_auction(term, field, start):
+    """One value per auction of a nominal note or bond (reopenings included; TIPS and FRNs excluded).
+    field: btc (bid-to-cover), indirect / direct / dealer (% of competitive accepted), high_yield."""
+    if term not in _ust_cache:
+        r = _session.get(UST_AUCTIONS, timeout=TIMEOUT, params={
+            "fields": "auction_date,security_type,original_security_term,high_yield,bid_to_cover_ratio,comp_accepted,"
+                      "indirect_bidder_accepted,direct_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate",
+            "filter": f"original_security_term:eq:{term},auction_date:gte:{start}", "sort": "auction_date", "page[size]": 10000})
+        r.raise_for_status()
+        rows = [x for x in r.json().get("data", [])
+                if x.get("security_type") in ("Note", "Bond") and x.get("inflation_index_security") != "Yes"
+                and x.get("floating_rate") != "Yes" and x.get("bid_to_cover_ratio") not in (None, "", "null")]
+        _ust_cache[term] = rows
+    rows = _ust_cache[term]
+    if not rows:
+        raise RuntimeError(f"no completed nominal auctions found for {term}")
+
+    def val(x):
+        if field == "btc":
+            return float(x["bid_to_cover_ratio"])
+        if field == "high_yield":
+            return float(x["high_yield"])
+        comp = float(x.get("comp_accepted") or 0)
+        col = {"indirect": "indirect_bidder_accepted", "direct": "direct_bidder_accepted", "dealer": "primary_dealer_accepted"}[field]
+        return float(x.get(col) or 0) / comp * 100 if comp else None
+
+    pts = {}
+    for x in rows:
+        v = val(x)
+        if v is not None:
+            pts[x["auction_date"]] = v      # one auction per date
+    points = sorted(pts.items())
+    meta = {"title": f"US Treasury auctions: {term} (nominal, incl. reopenings)",
+            "url": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/", "last_updated": points[-1][0]}
+    return points, meta
+
+
 # ----------------------------- Statistics Canada ---------------------------
 def statcan_series(vector_id, latest_n, table=None):
     """Fetch one StatCan vector; fall back to the full-table CSV if the API refuses."""

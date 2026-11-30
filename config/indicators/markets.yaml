@@ -61,3 +61,17 @@ indicators:
   - {id: ca_usdcad, subcategory: fx, country: CA, name: USD/CAD, source: boc, series: FXUSDCAD, freq: D, transform: level, units: "CAD per USD", decimals: 4}
   - {id: ca_ceer, subcategory: fx, country: CA, name: CAD effective exchange rate (CEER), source: boc, series: CEER_BROADN, freq: D, transform: level, units: index, decimals: 2}
   - {id: ca_bcpi, subcategory: commodities, country: CA, name: BoC commodity price index, source: boc, series: M.BCPI, freq: M, transform: level, units: index, decimals: 1}
+
+  # ---------------------------------------------------------------- Phase 9b: CFTC Traders in Financial Futures
+  # Net positions (long minus short) in thousands of contracts. `series` is the CFTC contract code;
+  # `search` helps fix a wrong code (validation then lists matching contract names and codes).
+  - {id: us_cftc_sofr_lev, subcategory: positioning, country: US, name: "SOFR futures: leveraged funds net", source: cftc, series: "134741", search: SOFR-3M, field: lev_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_sofr_am, subcategory: positioning, country: US, name: "SOFR futures: asset managers net", source: cftc, series: "134741", search: SOFR-3M, field: am_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_2y_lev, subcategory: positioning, country: US, name: "2-year note futures: leveraged funds net", source: cftc, series: "042601", search: 2-YEAR, field: lev_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_2y_am, subcategory: positioning, country: US, name: "2-year note futures: asset managers net", source: cftc, series: "042601", search: 2-YEAR, field: am_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_5y_lev, subcategory: positioning, country: US, name: "5-year note futures: leveraged funds net", source: cftc, series: "044601", search: 5-YEAR, field: lev_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_5y_am, subcategory: positioning, country: US, name: "5-year note futures: asset managers net", source: cftc, series: "044601", search: 5-YEAR, field: am_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_10y_lev, subcategory: positioning, country: US, name: "10-year note futures: leveraged funds net", source: cftc, series: "043602", search: 10-YEAR, field: lev_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_10y_am, subcategory: positioning, country: US, name: "10-year note futures: asset managers net", source: cftc, series: "043602", search: 10-YEAR, field: am_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_bond_lev, subcategory: positioning, country: US, name: "Bond futures: leveraged funds net", source: cftc, series: "020601", search: UST BOND, field: lev_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}
+  - {id: us_cftc_bond_am, subcategory: positioning, country: US, name: "Bond futures: asset managers net", source: cftc, series: "020601", search: UST BOND, field: am_net, freq: W, transform: level, scale: 0.001, units: "k contracts", decimals: 1}

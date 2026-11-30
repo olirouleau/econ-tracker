@@ -33,14 +33,9 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    # Bank of Canada Valet catalogue: (label, "boc", keywords that must all appear, {})
-    ("CA CORRA", "boc", ["corra"], {}),
-    ("CA 3-month treasury bill", "boc", ["treasury bill", "3"], {}),
-    ("CA effective exchange rate (CEER)", "boc", ["effective exchange rate"], {}),
-    ("CA commodity price index (BCPI)", "boc", ["commodity price index"], {}),
-    ("CA Bank of Canada total assets", "boc", ["total assets"], {}),
-    ("CA 5-year conventional mortgage rate", "boc", ["mortgage", "5"], {}),
-    ("CA prime rate", "boc", ["prime"], {}),
+    # Canadian fiscal data (Statistics Canada)
+    ("CA central government debt (monthly)", "10-10-0002-01", [], {}),
+    ("CA government finance statistics, federal (quarterly)", "10-10-0015-01", ["federal"], {}),
 ]
 
 

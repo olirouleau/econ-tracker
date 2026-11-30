@@ -35,3 +35,30 @@ indicators:
   - {id: ca_boc_assets, subcategory: balance_sheets, country: CA, name: BoC total assets, source: boc, series: V36610, freq: W, transform: level, scale: 0.001, units: "$bn", decimals: 0}
   - {id: ca_mortgage5, subcategory: transmission, country: CA, name: 5-year conventional mortgage rate (posted), source: boc, series: V80691335, freq: W, transform: level, units: "%", decimals: 2}
   - {id: ca_prime, subcategory: transmission, cycle: lagging, country: CA, name: Prime rate, source: boc, series: V80691311, freq: W, transform: level, units: "%", decimals: 2}
+
+  # ---------------------------------------------------------------- Phase 9b
+  # Fed Summary of Economic Projections (medians). `horizon`: 0 = end of this year, 1 = next year.
+  # The card compares that year's median with the previous SEP; the drawer shows both full paths.
+  - {id: us_dot_y0, subcategory: projections, country: US, name: Fed funds median dot (end of this year), source: fred_sep, series: FEDTARMD, horizon: 0, freq: D, units: "%", decimals: 2}
+  - {id: us_dot_y1, subcategory: projections, country: US, name: Fed funds median dot (end of next year), source: fred_sep, series: FEDTARMD, horizon: 1, freq: D, units: "%", decimals: 2}
+  - {id: us_dot_lr, subcategory: neutral, country: US, name: Fed longer-run dot (median neutral rate), source: fred, series: FEDTARMDLR, freq: D, transform: level, units: "%", decimals: 2}
+  - {id: us_sep_core_pce_y0, subcategory: projections, country: US, name: SEP core PCE inflation (this year), source: fred_sep, series: JCXFEMD, horizon: 0, freq: D, units: "%", decimals: 2}
+  - {id: us_sep_core_pce_y1, subcategory: projections, country: US, name: SEP core PCE inflation (next year), source: fred_sep, series: JCXFEMD, horizon: 1, freq: D, units: "%", decimals: 2}
+  - {id: us_sep_pce_y0, subcategory: projections, country: US, name: SEP PCE inflation (this year), source: fred_sep, series: PCECTPIMD, horizon: 0, freq: D, units: "%", decimals: 2}
+  - {id: us_sep_unrate_y0, subcategory: projections, country: US, name: SEP unemployment rate (this year), source: fred_sep, series: UNRATEMD, horizon: 0, freq: D, units: "%", decimals: 2}
+  - {id: us_sep_gdp_y0, subcategory: projections, country: US, name: SEP real GDP growth (this year), source: fred_sep, series: GDPC1MD, horizon: 0, freq: D, units: "%", decimals: 2}
+
+  # US Treasury auctions (nominal notes and bonds, reopenings included, TIPS and FRNs excluded)
+  - {id: us_auct_2y_btc, subcategory: issuance, country: US, name: 2-year auction bid-to-cover, source: ust_auction, series: 2-Year, field: btc, freq: M, transform: level, units: x, decimals: 2}
+  - {id: us_auct_2y_ind, subcategory: issuance, country: US, name: 2-year auction indirect bidders, source: ust_auction, series: 2-Year, field: indirect, freq: M, transform: level, units: "% of competitive", decimals: 1}
+  - {id: us_auct_5y_btc, subcategory: issuance, country: US, name: 5-year auction bid-to-cover, source: ust_auction, series: 5-Year, field: btc, freq: M, transform: level, units: x, decimals: 2}
+  - {id: us_auct_5y_ind, subcategory: issuance, country: US, name: 5-year auction indirect bidders, source: ust_auction, series: 5-Year, field: indirect, freq: M, transform: level, units: "% of competitive", decimals: 1}
+  - {id: us_auct_10y_btc, subcategory: issuance, country: US, name: 10-year auction bid-to-cover, source: ust_auction, series: 10-Year, field: btc, freq: M, transform: level, units: x, decimals: 2}
+  - {id: us_auct_10y_ind, subcategory: issuance, country: US, name: 10-year auction indirect bidders, source: ust_auction, series: 10-Year, field: indirect, freq: M, transform: level, units: "% of competitive", decimals: 1}
+  - {id: us_auct_10y_dlr, subcategory: issuance, country: US, name: 10-year auction dealer takedown, source: ust_auction, series: 10-Year, field: dealer, freq: M, transform: level, units: "% of competitive", decimals: 1}
+  - {id: us_auct_30y_btc, subcategory: issuance, country: US, name: 30-year auction bid-to-cover, source: ust_auction, series: 30-Year, field: btc, freq: M, transform: level, units: x, decimals: 2}
+  - {id: us_auct_30y_ind, subcategory: issuance, country: US, name: 30-year auction indirect bidders, source: ust_auction, series: 30-Year, field: indirect, freq: M, transform: level, units: "% of competitive", decimals: 1}
+  - {id: us_auct_30y_dlr, subcategory: issuance, country: US, name: 30-year auction dealer takedown, source: ust_auction, series: 30-Year, field: dealer, freq: M, transform: level, units: "% of competitive", decimals: 1}
+
+  # Canada fiscal (Statistics Canada; IDs from the lookup)
+  - {id: ca_fed_debt, subcategory: gov_debt, country: CA, name: Federal government debt, source: statcan, series: null, table: 10-10-0002-01, freq: M, transform: level, units: "$bn", decimals: 0}

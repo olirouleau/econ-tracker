@@ -59,6 +59,7 @@ function kind(c) {
   if (c.units === "pp" && (c.freq === "D" || c.freq === "W")) return "curve";   // market spreads: shown in bp
   if ((c.freq === "D" || c.freq === "W") && c.units === "%") return "rate";
   if (/^\$(bn|tn)/.test(c.units)) return "money";
+  if (/^% of /.test(c.units)) return "pctof";                                  // e.g. "% of GDP", "% of competitive"
   if (/^\$\//.test(c.units)) return "price";
   if (c.units === "claims") return "claims";
   if (/^k/.test(c.units)) return /m\/m/.test(c.units) ? "kchg" : "klevel";
@@ -78,7 +79,7 @@ function fmtVal(c, v = c.value) {
     case "kchg": return fmtNum(v, d, true) + "k";
     case "klevel": return fmtNum(v, d) + "k";
     case "growth": return fmtNum(v, d, true) + "%";
-    case "yoy": case "pct": return fmtNum(v, d) + "%";
+    case "yoy": case "pct": case "pctof": return fmtNum(v, d) + "%";
     case "pp": return fmtNum(v, d) + " pp";
     case "money": return (v < 0 ? "−" : "") + "$" + fmtNum(Math.abs(v), d) + c.units.slice(1, 3);
     case "price": return "$" + fmtNum(v, d);
@@ -92,25 +93,27 @@ function fmtChg(c, x = c.change) {
     case "rate": case "curve": return fmtNum(x * 100, 0, true) + " bp";
     case "claims": return fmtNum(x / 1000, 0, true) + "k";
     case "kchg": case "klevel": return fmtNum(x, d, true) + "k";
-    case "growth": case "yoy": case "pct": case "pp": return fmtNum(x, Math.max(d, 1), true) + " pp";
+    case "growth": case "yoy": case "pct": case "pctof": case "pp": return fmtNum(x, Math.max(d, 1), true) + " pp";
     case "money": return (x > 0 ? "+" : x < 0 ? "−" : "") + "$" + fmtNum(Math.abs(x), d) + c.units.slice(1, 3);
     case "price": return (x > 0 ? "+" : x < 0 ? "−" : "") + "$" + fmtNum(Math.abs(x), d);
     default: return fmtNum(x, d, true);
   }
 }
 function unitTag(c) {
+  if (c.projection) return `for ${c.projection.year}`;
   switch (kind(c)) {
     case "rate": case "curve": return "";
     case "claims": return "weekly";
     case "kchg": return "m/m";
-    case "klevel": return c.units.replace(/^k,?\s*/, "");
+    case "klevel": return c.units.replace(/^k,?\s*/, "");      // "k SAAR" -> "SAAR", "k contracts" -> "contracts"
     case "growth": return c.units.replace(/^%\s*/, "");
     case "yoy": return "y/y";
     case "pct": return "rate";
     case "pp": return "";
+    case "pctof": return c.units.slice(2);                   // e.g. "of GDP"
     case "money": return c.units.slice(3).trim();          // e.g. "SAAR"
     case "price": return "per " + c.units.slice(2);         // e.g. "per bbl"
-    default: return c.units === "CAD per USD" ? "CAD per USD" : c.units;
+    default: return c.units === "x" ? "times covered" : /^k contracts/.test(c.units) ? "contracts" : c.units;
   }
 }
 // Chart scale so axes match the formatting above (curve in bp, claims in thousands).

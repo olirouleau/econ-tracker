@@ -76,4 +76,5 @@ indicators:
   - {id: us_mich_1y, subcategory: expectations, country: US, name: UMich 1-year inflation expectations, source: fred, series: MICH, freq: M, transform: level, units: "%", decimals: 1}
   - {id: us_clev_1y, subcategory: expectations, country: US, name: Cleveland Fed 1-year expected inflation, source: fred, series: EXPINF1YR, freq: M, transform: level, units: "%", decimals: 2}
   - {id: us_clev_10y, subcategory: expectations, country: US, name: Cleveland Fed 10-year expected inflation, source: fred, series: EXPINF10YR, freq: M, transform: level, units: "%", decimals: 2}
-  - {id: ca_csce_1y, subcategory: expectations, country: CA, name: BoC consumer survey 1-year inflation expectations, source: boc, series: null, freq: Q, transform: level, units: "%", decimals: 1}
+  - {id: ca_csce_1y, subcategory: expectations, country: CA, name: BoC consumer survey 1-year inflation expectations, source: boc, series: CES_C1_SHORT_TERM, verify: true, freq: Q, transform: level, units: "%", decimals: 1}
+  - {id: ca_csce_5y, subcategory: expectations, country: CA, name: BoC consumer survey 5-year inflation expectations, source: boc, series: CES_C1_LONG_TERM, verify: true, freq: Q, transform: level, units: "%", decimals: 1}

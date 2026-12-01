@@ -13,3 +13,39 @@ indicators:
      signal: {type: range, green: [1.5, .inf], amber: [0, 1.5]}}
   - {id: ca_gdp_m, subcategory: gdp, cycle: coincident, country: CA, name: "Real GDP (monthly, by industry)", source: statcan, series: 65201210, table: 36-10-0434-01, freq: M, transform: mom, units: "% m/m", decimals: 2, release: GDP by industry,
      signal: {type: range, green: [0.1, .inf], amber: [-0.1, 0.1], smooth: 3}}
+
+  # ---------------------------------------------------------------- Phase 11
+  # United States
+  - {id: us_final_sales_pdp, subcategory: domestic_demand, country: US, name: Real final sales to private domestic purchasers, source: fred, series: LB0000031Q020SBEA, search: "real final sales to private domestic purchasers percent change", freq: Q, transform: level, units: "% q/q ann.", decimals: 1}
+  - {id: us_ip_mfg, subcategory: manufacturing, country: US, name: Manufacturing output, source: fred, series: IPMAN, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_durables, subcategory: manufacturing, country: US, name: Durable goods orders, source: fred, series: DGORDER, freq: M, transform: mom, units: "% m/m", decimals: 1}
+  - {id: us_dallas_services, subcategory: services_activity, country: US, name: Dallas Fed services activity, source: fred, series: TSSOSBACTUAMFRBDAL, search: "Texas Service Sector Outlook Survey general business activity", freq: M, transform: level, units: index, decimals: 1}
+  - {id: us_indpro, subcategory: industrial_production, cycle: coincident, country: US, name: Industrial production, source: fred, series: INDPRO, freq: M, transform: yoy, units: "% y/y", decimals: 1,
+     signal: {type: range, green: [0, .inf], amber: [-1.5, 0]}}
+  - {id: us_capu, subcategory: industrial_production, country: US, name: Capacity utilization, source: fred, series: TCU, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_core_capex, subcategory: business_investment, cycle: leading, country: US, name: Core capital goods orders, source: fred, series: NEWORDER, freq: M, transform: mom, units: "% m/m", decimals: 1}
+  - {id: us_real_bfi, subcategory: business_investment, country: US, name: Real business investment, source: fred, series: A008RL1Q225SBEA, search: "real private nonresidential fixed investment percent change", freq: Q, transform: level, units: "% q/q ann.", decimals: 1}
+  - {id: us_business_apps, subcategory: business_formation, country: US, name: Business applications, source: fred, series: BABATOTALSAUS, search: "business applications total", freq: M, transform: level, scale: 0.001, units: "k", decimals: 0}
+  - {id: us_construction, subcategory: construction, country: US, name: Construction spending, source: fred, series: TTLCONS, freq: M, transform: mom, units: "% m/m", decimals: 1}
+  - {id: us_permits, subcategory: construction, cycle: leading, country: US, name: Building permits, source: fred, series: PERMIT, freq: M, transform: level, units: "k, SAAR", decimals: 0}
+  - {id: us_trade_balance, subcategory: trade, country: US, name: Trade balance (goods and services), source: fred, series: BOPGSTB, freq: M, transform: level, scale: 0.001, units: "$bn", decimals: 1}
+  - {id: us_inv_sales, subcategory: inventories, country: US, name: Business inventory-to-sales ratio, source: fred, series: ISRATIO, freq: M, transform: level, units: x, decimals: 2}
+  - {id: us_cass_freight, subcategory: supply_chains, country: US, name: Cass freight shipments, source: fred, series: FRGSHPUSM649NCIS, search: "Cass Freight Index shipments", freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_productivity, subcategory: productivity, country: US, name: Labour productivity (nonfarm business), source: fred, series: OPHNFB, freq: Q, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_ulc, subcategory: productivity, country: US, name: Unit labour costs (nonfarm business), source: fred, series: ULCNFB, freq: Q, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_empire, subcategory: business_sentiment, cycle: leading, country: US, name: Empire State manufacturing survey, source: fred, series: GACDINA066MNFRBNY, freq: M, transform: level, units: index, decimals: 1,
+     signal: {type: range, green: [0, .inf], amber: [-10, 0]}}
+  - {id: us_philly, subcategory: business_sentiment, cycle: leading, country: US, name: Philly Fed manufacturing survey, source: fred, series: GACDFSA066MSFRBPHI, freq: M, transform: level, units: index, decimals: 1,
+     signal: {type: range, green: [0, .inf], amber: [-10, 0]}}
+
+  # Canada (IDs from the lookup)
+  - {id: ca_final_dom_demand, subcategory: domestic_demand, country: CA, name: Final domestic demand, source: statcan, series: null, table: 36-10-0104-01, freq: Q, transform: qoq_ann, units: "% q/q ann.", decimals: 1}
+  - {id: ca_mfg_sales, subcategory: manufacturing, country: CA, name: Manufacturing sales, source: statcan, series: null, table: 16-10-0047-01, freq: M, transform: mom, units: "% m/m", decimals: 1}
+  - {id: ca_indpro, subcategory: industrial_production, country: CA, name: Industrial production (GDP basis), source: statcan, series: null, table: 36-10-0434-01, freq: M, transform: yoy, units: "% y/y", decimals: 1,
+     signal: {type: range, green: [0, .inf], amber: [-1.5, 0]}}
+  - {id: ca_business_inv, subcategory: business_investment, country: CA, name: Business investment, source: statcan, series: null, table: 36-10-0104-01, freq: Q, transform: qoq_ann, units: "% q/q ann.", decimals: 1}
+  - {id: ca_permits, subcategory: construction, cycle: leading, country: CA, name: Building permits, source: statcan, series: null, table: 34-10-0292-01, freq: M, transform: mom, units: "% m/m", decimals: 1}
+  - {id: ca_trade_balance, subcategory: trade, country: CA, name: Merchandise trade balance, source: statcan, series: null, table: 12-10-0011-01, freq: M, transform: level, scale: 0.001, units: "$bn", decimals: 1}
+  - {id: ca_mfg_inv_sales, subcategory: inventories, country: CA, name: Manufacturing inventory-to-sales ratio, source: statcan, series: null, table: 16-10-0047-01, freq: M, transform: level, units: x, decimals: 2}
+  - {id: ca_productivity, subcategory: productivity, country: CA, name: Labour productivity (business sector), source: statcan, series: null, table: 36-10-0206-01, freq: Q, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_bos, subcategory: business_sentiment, cycle: leading, country: CA, name: BoC Business Outlook Survey indicator, source: boc, series: null, freq: Q, transform: level, units: index, decimals: 2}

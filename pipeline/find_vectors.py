@@ -33,11 +33,24 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    # Phase 10b
-    ("CA job vacancies (monthly)", "14-10-0432-01", ["total, all industries"], {}),
-    ("CA average weekly earnings (SEPH)", "14-10-0223-01", ["industrial aggregate excluding unclassified"], {}),
-    ("CA BoC consumer survey: inflation expectations", "boc", ["inflation", "one year"], {}),
-    ("CA BoC consumer survey: expected inflation (alt. wording)", "boc", ["CES", "inflation expectation"], {}),
+    # Phase 11: Growth
+    ("CA GDP by expenditure (final domestic demand, business investment, household consumption)", "36-10-0104-01",
+     ["chained (2017) dollars", "seasonally adjusted at annual rates"],
+     {"exact": ["Final domestic demand", "Business gross fixed capital formation", "Household final consumption expenditure"]}),
+    ("CA manufacturing sales and inventories", "16-10-0047-01", ["manufacturing [31-33]", "seasonally adjusted"], {}),
+    ("CA industrial production (GDP basis)", "36-10-0434-01", ["industrial production", "chained (2017) dollars", "seasonally adjusted at annual rates"], {}),
+    ("CA building permits", "34-10-0292-01", ["total residential and non-residential"], {}),
+    ("CA merchandise trade", "12-10-0011-01", ["all countries", "seasonally adjusted"], {}),
+    ("CA labour productivity", "36-10-0206-01", ["business sector", "labour productivity"], {}),
+    ("CA BoC Business Outlook Survey", "boc", ["business outlook survey", "indicator"], {}),
+    # Phase 11: Consumer
+    ("CA household saving rate", "36-10-0112-01", ["saving rate"], {}),
+    ("CA household debt to disposable income", "38-10-0235-01", ["disposable income"], {}),
+    ("CA household net worth", "38-10-0235-01", ["net worth"], {}),
+    ("CA household debt service ratio", "11-10-0065-01", ["debt service"], {}),
+    ("CA new housing price index", "18-10-0205-01", ["total (house and land)"], {}),
+    ("CA consumer credit (BoC)", "boc", ["consumer credit"], {}),
+    ("CA residential mortgage credit (BoC)", "boc", ["residential mortgage credit"], {}),
 ]
 
 

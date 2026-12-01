@@ -17,3 +17,31 @@ indicators:
      signal: {type: range, green: [0.2, 1.5], amber: [-0.3, 3]}}
   - {id: ca_housing, subcategory: housing, cycle: leading, country: CA, name: Housing starts, source: statcan, series: 52300157, table: 34-10-0158-01, freq: M, transform: level, units: "k, SAAR", decimals: 0, release: Housing Starts (CMHC),
      signal: {type: trend, good: up, short: 3, long: 12, tol: 10}}
+
+  # ---------------------------------------------------------------- Phase 11
+  # United States
+  - {id: us_real_pce, subcategory: spending, cycle: coincident, country: US, name: Real consumer spending, source: fred, series: PCEC96, freq: M, transform: yoy, units: "% y/y", decimals: 1,
+     signal: {type: range, green: [1.5, .inf], amber: [0, 1.5]}}
+  - {id: us_real_dpi, subcategory: income, cycle: coincident, country: US, name: Real disposable income, source: fred, series: DSPIC96, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_saving_rate, subcategory: savings, country: US, name: Personal saving rate, source: fred, series: PSAVERT, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_net_worth, subcategory: wealth, country: US, name: Household net worth, source: fred, series: TNWBSHNO, freq: Q, transform: level, scale: 0.001, units: "$tn", decimals: 1}
+  - {id: us_consumer_credit, subcategory: credit, country: US, name: Consumer credit outstanding, source: fred, series: TOTALSL, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_household_debt, subcategory: debt, country: US, name: Household debt, source: fred, series: CMDEBT, freq: Q, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_debt_service, subcategory: debt_service, country: US, name: Household debt service ratio, source: fred, series: TDSP, freq: Q, transform: level, units: "% of income", decimals: 1}
+  - {id: us_cc_delinq, subcategory: delinquencies, cycle: lagging, country: US, name: Credit card delinquency rate, source: fred, series: DRCCLACBS, freq: Q, transform: level, units: "%", decimals: 2,
+     signal: {type: trend, good: down, short: 2, long: 4, tol: 0.05}}
+  - {id: us_case_shiller, subcategory: housing, country: US, name: Case-Shiller home prices, source: fred, series: CSUSHPINSA, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_existing_sales, subcategory: housing, country: US, name: Existing home sales, source: fred, series: EXHOSLUSM495S, freq: M, transform: level, scale: 0.000001, units: "m, SAAR", decimals: 2}
+  - {id: us_new_home_sales, subcategory: housing, country: US, name: New home sales, source: fred, series: HSN1F, freq: M, transform: level, units: "k, SAAR", decimals: 0}
+  - {id: us_mortgage_delinq, subcategory: mortgages, country: US, name: Mortgage delinquency rate, source: fred, series: DRSFRMACBS, freq: Q, transform: level, units: "%", decimals: 2}
+  - {id: us_affordability, subcategory: affordability, country: US, name: Housing affordability index (NAR), source: fred, series: FIXHAI, search: "housing affordability index fixed", freq: M, transform: level, units: index, decimals: 1}
+
+  # Canada (IDs from the lookup)
+  - {id: ca_real_consumption, subcategory: spending, cycle: coincident, country: CA, name: Real household consumption, source: statcan, series: null, table: 36-10-0104-01, freq: Q, transform: qoq_ann, units: "% q/q ann.", decimals: 1}
+  - {id: ca_saving_rate, subcategory: savings, country: CA, name: Household saving rate, source: statcan, series: null, table: 36-10-0112-01, freq: Q, transform: level, units: "%", decimals: 1}
+  - {id: ca_net_worth, subcategory: wealth, country: CA, name: Household net worth, source: statcan, series: null, table: 38-10-0235-01, freq: Q, transform: level, units: "$bn", decimals: 0}
+  - {id: ca_debt_income, subcategory: debt, country: CA, name: Household debt to disposable income, source: statcan, series: null, table: 38-10-0235-01, freq: Q, transform: level, units: "%", decimals: 1}
+  - {id: ca_debt_service, subcategory: debt_service, country: CA, name: Household debt service ratio, source: statcan, series: null, table: 11-10-0065-01, freq: Q, transform: level, units: "% of income", decimals: 1}
+  - {id: ca_consumer_credit, subcategory: credit, country: CA, name: Consumer credit, source: boc, series: null, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_mortgage_credit, subcategory: mortgages, country: CA, name: Residential mortgage credit, source: boc, series: null, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: ca_nhpi, subcategory: housing, country: CA, name: New housing price index, source: statcan, series: null, table: 18-10-0205-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}

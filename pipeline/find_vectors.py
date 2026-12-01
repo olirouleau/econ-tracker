@@ -33,8 +33,11 @@ CPI_PRODUCTS = ["All-items", "Food", "Shelter", "Household operations, furnishin
                 "Rent", "Mortgage interest cost", "Electricity",
                 "Food purchased from stores", "Food purchased from restaurants"]
 SEARCHES = [
-    # Seasonally adjusted CPI (for 3- and 6-month annualized momentum)
-    ("CA CPI, seasonally adjusted", "18-10-0006-01", [], {}),
+    # Phase 10b
+    ("CA job vacancies (monthly)", "14-10-0432-01", ["total, all industries"], {}),
+    ("CA average weekly earnings (SEPH)", "14-10-0223-01", ["industrial aggregate excluding unclassified"], {}),
+    ("CA BoC consumer survey: inflation expectations", "boc", ["inflation", "one year"], {}),
+    ("CA BoC consumer survey: expected inflation (alt. wording)", "boc", ["CES", "inflation expectation"], {}),
 ]
 
 

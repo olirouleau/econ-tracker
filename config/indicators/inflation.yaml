@@ -66,3 +66,14 @@ indicators:
   - {id: ca_cpi_mortgage, subcategory: shelter, country: CA, name: Mortgage interest cost, source: statcan, series: 41691056, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
   - {id: ca_cpi_food, subcategory: food_energy, country: CA, name: Food CPI, source: statcan, series: 41690974, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
   - {id: ca_cpi_energy, subcategory: food_energy, country: CA, name: Energy CPI, source: statcan, series: 41691239, table: 18-10-0004-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+
+  # ---------------------------------------------------------------- Phase 10b
+  # Import and export prices (BLS, not seasonally adjusted: y/y)
+  - {id: us_import_prices, subcategory: trade_prices, country: US, name: Import prices, source: fred, series: IR, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_import_ex_fuel, subcategory: trade_prices, country: US, name: Import prices ex fuels, source: fred, series: IREXFUELS, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_export_prices, subcategory: trade_prices, country: US, name: Export prices, source: fred, series: IQ, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+  # Survey and model-based expectations
+  - {id: us_mich_1y, subcategory: expectations, country: US, name: UMich 1-year inflation expectations, source: fred, series: MICH, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_clev_1y, subcategory: expectations, country: US, name: Cleveland Fed 1-year expected inflation, source: fred, series: EXPINF1YR, freq: M, transform: level, units: "%", decimals: 2}
+  - {id: us_clev_10y, subcategory: expectations, country: US, name: Cleveland Fed 10-year expected inflation, source: fred, series: EXPINF10YR, freq: M, transform: level, units: "%", decimals: 2}
+  - {id: ca_csce_1y, subcategory: expectations, country: CA, name: BoC consumer survey 1-year inflation expectations, source: boc, series: null, freq: Q, transform: level, units: "%", decimals: 1}

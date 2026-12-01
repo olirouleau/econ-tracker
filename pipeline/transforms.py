@@ -86,6 +86,9 @@ def derive(formula, inputs):
     if formula == "spread":                       # inputs[0] - inputs[1], matched dates
         a, b = dict(inputs[0]), dict(inputs[1])
         return [(dt, a[dt] - b[dt]) for dt in sorted(a.keys() & b.keys())]
+    if formula == "ratio":                        # inputs[0] / inputs[1], matched dates
+        a, b = dict(inputs[0]), dict(inputs[1])
+        return [(dt, a[dt] / b[dt]) for dt in sorted(a.keys() & b.keys()) if b[dt]]
     if formula == "sahm":                         # 3m avg unemployment minus its prior-12m low
         u = inputs[0]
         ma3 = [(u[i][0], mean(v for _, v in u[i - 2:i + 1])) for i in range(2, len(u))]

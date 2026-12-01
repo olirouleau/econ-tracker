@@ -26,3 +26,42 @@ indicators:
      signal: {type: real, deflator: ca_cpi, green: 0.5, amber: -0.5}}
   - {id: ca_sahm, subcategory: unemployment, cycle: coincident, country: CA, name: Sahm-style indicator, source: derived, formula: sahm, inputs: [ca_unrate], freq: M, units: "pp", decimals: 2,
      signal: {type: range, green: [-.inf, 0.3], amber: [0.3, 0.5]}}
+
+  # ---------------------------------------------------------------- Phase 10b
+  # United States
+  - {id: us_u6, subcategory: unemployment, country: US, name: U-6 underemployment rate, source: fred, series: U6RATE, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_unemployed, subcategory: unemployment, country: US, name: Unemployed persons, source: fred, series: UNEMPLOY, freq: M, transform: level, units: "k", decimals: 0}
+  - {id: us_participation, subcategory: participation, country: US, name: Participation rate, source: fred, series: CIVPART, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_participation_prime, subcategory: participation, country: US, name: Prime-age participation rate (25-54), source: fred, series: LNS11300060, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_emp_pop, subcategory: employment, country: US, name: Employment-to-population ratio, source: fred, series: EMRATIO, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_emp_pop_prime, subcategory: employment, country: US, name: Prime-age employment-to-population (25-54), source: fred, series: LNS12300060, freq: M, transform: level, units: "%", decimals: 1,
+     signal: {type: trend, good: up, short: 3, long: 12, tol: 0.1}}
+  - {id: us_labor_force, subcategory: supply, country: US, name: Labour force change, source: fred, series: CLF16OV, freq: M, transform: diff, units: "k, m/m", decimals: 0}
+  - {id: us_openings_rate, subcategory: demand, country: US, name: Job openings rate, source: fred, series: JTSJOR, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_hires_rate, subcategory: hiring_layoffs, country: US, name: Hires rate, source: fred, series: JTSHIR, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_layoffs_rate, subcategory: hiring_layoffs, cycle: leading, country: US, name: Layoffs and discharges rate, source: fred, series: JTSLDR, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_cont_claims, subcategory: hiring_layoffs, country: US, name: Continuing jobless claims, source: fred, series: CCSA, freq: W, transform: level, units: claims, decimals: 0,
+     signal: {type: trend, good: down, short: 4, long: 26, tol: 15000}}
+  - {id: us_eci_wages, subcategory: wages, cycle: lagging, country: US, name: ECI wages and salaries (private), source: fred, series: ECIWAG, freq: Q, transform: yoy, units: "% y/y", decimals: 1}
+  - {id: us_atl_wage, subcategory: wages, country: US, name: Atlanta Fed wage growth tracker, source: fred, series: FRBATLWGT3MMAUMHWGO, search: "Atlanta wage growth tracker", freq: M, transform: level, units: "% y/y", decimals: 1}
+  - {id: us_weekly_hours, subcategory: hours, country: US, name: Average weekly hours (private), source: fred, series: AWHAETP, freq: M, transform: level, units: hours, decimals: 1}
+  - {id: us_pt_econ, subcategory: composition, country: US, name: Part-time for economic reasons, source: fred, series: LNS12032194, freq: M, transform: level, units: "k", decimals: 0}
+  - {id: us_quits_rate, subcategory: tightness, cycle: leading, country: US, name: Quits rate, source: fred, series: JTSQUR, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: us_openings_per_unemp, subcategory: tightness, country: US, name: Job openings per unemployed person, source: derived, formula: ratio, inputs: [us_jolts, us_unemployed], freq: M, units: x, decimals: 2,
+     signal: {type: range, green: [0.8, 1.4], amber: [0.6, 1.8]}}
+  - {id: us_population, subcategory: demographics, country: US, name: Working-age population growth, source: fred, series: CNP16OV, freq: M, transform: yoy, units: "% y/y", decimals: 1}
+
+  # Canada (Labour Force Survey table 14-10-0287-01, same family as unemployment and employment)
+  - {id: ca_unemployed, subcategory: unemployment, country: CA, name: Unemployed persons, source: statcan, series: 2062814, verify: true, table: 14-10-0287-01, freq: M, transform: level, units: "k", decimals: 0}
+  - {id: ca_participation, subcategory: participation, country: CA, name: Participation rate, source: statcan, series: 2062816, verify: true, table: 14-10-0287-01, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: ca_emp_rate, subcategory: employment, country: CA, name: Employment rate, source: statcan, series: 2062817, verify: true, table: 14-10-0287-01, freq: M, transform: level, units: "%", decimals: 1,
+     signal: {type: trend, good: up, short: 3, long: 12, tol: 0.1}}
+  - {id: ca_labour_force, subcategory: supply, country: CA, name: Labour force change, source: statcan, series: 2062810, verify: true, table: 14-10-0287-01, freq: M, transform: diff, units: "k, m/m", decimals: 1}
+  - {id: ca_fulltime, subcategory: composition, country: CA, name: Full-time employment change, source: statcan, series: 2062812, verify: true, table: 14-10-0287-01, freq: M, transform: diff, units: "k, m/m", decimals: 1}
+  - {id: ca_parttime, subcategory: composition, country: CA, name: Part-time employment change, source: statcan, series: 2062813, verify: true, table: 14-10-0287-01, freq: M, transform: diff, units: "k, m/m", decimals: 1}
+  - {id: ca_population, subcategory: demographics, country: CA, name: Population growth, source: statcan, series: 1, verify: true, table: 17-10-0009-01, freq: Q, transform: yoy, units: "% y/y", decimals: 1}
+  # Canada, from the lookup
+  - {id: ca_vacancies, subcategory: vacancies, country: CA, name: Job vacancies, source: statcan, series: null, table: 14-10-0432-01, freq: M, transform: level, scale: 0.001, units: "k", decimals: 0}
+  - {id: ca_vacancy_rate, subcategory: demand, country: CA, name: Job vacancy rate, source: statcan, series: null, table: 14-10-0432-01, freq: M, transform: level, units: "%", decimals: 1}
+  - {id: ca_vac_per_unemp, subcategory: tightness, country: CA, name: Job vacancies per unemployed person, source: derived, formula: ratio, inputs: [ca_vacancies, ca_unemployed], freq: M, units: x, decimals: 2}
+  - {id: ca_seph_earnings, subcategory: wages, country: CA, name: Average weekly earnings (SEPH), source: statcan, series: null, table: 14-10-0223-01, freq: M, transform: yoy, units: "% y/y", decimals: 1}

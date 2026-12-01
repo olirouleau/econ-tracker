@@ -113,7 +113,7 @@ function unitTag(c) {
     case "pctof": return c.units.slice(2);                   // e.g. "of GDP"
     case "money": return c.units.slice(3).trim();          // e.g. "SAAR"
     case "price": return "per " + c.units.slice(2);         // e.g. "per bbl"
-    default: return c.units === "x" ? "times covered" : /^k contracts/.test(c.units) ? "contracts" : c.units;
+    default: return c.units === "x" ? "ratio" : /^k contracts/.test(c.units) ? "contracts" : c.units;
   }
 }
 // Chart scale so axes match the formatting above (curve in bp, claims in thousands).

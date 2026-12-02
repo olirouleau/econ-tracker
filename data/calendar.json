@@ -1,24 +1,6 @@
 {
- "today": "2026-12-01",
+ "today": "2026-12-02",
  "events": [
-  {
-   "id": "US-us_retail-2026-11-17",
-   "date": "2026-11-17",
-   "time_et": "08:30",
-   "when_utc": "2026-11-17T13:30Z",
-   "country": "US",
-   "name": "Retail Sales",
-   "importance": 2,
-   "primary": "us_retail",
-   "units": "% m/m",
-   "decimals": 1,
-   "also": [],
-   "source_url": "http://www.census.gov/retail/",
-   "status": "released",
-   "actual": 0.2,
-   "previous": 0.8,
-   "period": "Oct 2026"
-  },
   {
    "id": "US-us_housing-2026-11-18",
    "date": "2026-11-18",
@@ -202,9 +184,9 @@
    "decimals": 0,
    "also": [],
    "source_url": "http://www.bls.gov/jlt/",
-   "status": "pending",
-   "actual": null,
-   "previous": 7523.0,
+   "status": "released",
+   "actual": 7739.0,
+   "previous": 7525.0,
    "period": "Oct 2026"
   },
   {
@@ -633,5 +615,5 @@
   }
  ],
  "errors": [],
- "generated_at": "2026-12-01T06:06:30+00:00"
+ "generated_at": "2026-12-02T11:28:20+00:00"
 }

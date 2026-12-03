@@ -1,24 +1,6 @@
 {
- "today": "2026-12-02",
+ "today": "2026-12-03",
  "events": [
-  {
-   "id": "US-us_housing-2026-11-18",
-   "date": "2026-11-18",
-   "time_et": "08:30",
-   "when_utc": "2026-11-18T13:30Z",
-   "country": "US",
-   "name": "Housing Starts",
-   "importance": 2,
-   "primary": "us_housing",
-   "units": "k, SAAR",
-   "decimals": 0,
-   "also": [],
-   "source_url": "http://www.census.gov/construction/nrc/",
-   "status": "released",
-   "actual": 1309.0,
-   "previous": 1191.0,
-   "period": "Oct 2026"
-  },
   {
    "id": "US-us_claims-2026-11-19",
    "date": "2026-11-19",
@@ -131,7 +113,7 @@
    "also": [],
    "source_url": "http://www.dol.gov/ui/data.pdf",
    "status": "released",
-   "actual": 189000.0,
+   "actual": 191000.0,
    "previous": 202000.0,
    "period": "week ending Nov 21"
   },
@@ -202,10 +184,10 @@
    "decimals": 0,
    "also": [],
    "source_url": "http://www.dol.gov/ui/data.pdf",
-   "status": "upcoming",
-   "actual": null,
-   "previous": 189000.0,
-   "period": null
+   "status": "released",
+   "actual": 181000.0,
+   "previous": 191000.0,
+   "period": "week ending Nov 28"
   },
   {
    "id": "US-us_payrolls-2026-12-04",
@@ -350,7 +332,7 @@
    "source_url": "http://www.dol.gov/ui/data.pdf",
    "status": "upcoming",
    "actual": null,
-   "previous": null,
+   "previous": 181000.0,
    "period": null
   },
   {
@@ -615,5 +597,5 @@
   }
  ],
  "errors": [],
- "generated_at": "2026-12-02T11:28:20+00:00"
+ "generated_at": "2026-12-03T15:27:33+00:00"
 }

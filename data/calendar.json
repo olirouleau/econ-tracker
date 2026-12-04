@@ -1,24 +1,6 @@
 {
- "today": "2026-12-03",
+ "today": "2026-12-04",
  "events": [
-  {
-   "id": "US-us_claims-2026-11-19",
-   "date": "2026-11-19",
-   "time_et": "08:30",
-   "when_utc": "2026-11-19T13:30Z",
-   "country": "US",
-   "name": "Jobless Claims",
-   "importance": 2,
-   "primary": "us_claims",
-   "units": "claims",
-   "decimals": 0,
-   "also": [],
-   "source_url": "http://www.dol.gov/ui/data.pdf",
-   "status": "released",
-   "actual": 202000.0,
-   "previous": 202000.0,
-   "period": "week ending Nov 14"
-  },
   {
    "id": "US-us_sentiment-2026-11-20",
    "date": "2026-11-20",
@@ -217,7 +199,7 @@
     }
    ],
    "source_url": "http://www.bls.gov/ces/",
-   "status": "upcoming",
+   "status": "pending",
    "actual": null,
    "previous": 165.0,
    "period": "Nov 2026"
@@ -250,7 +232,7 @@
     }
    ],
    "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
-   "status": "upcoming",
+   "status": "pending",
    "actual": null,
    "previous": -4.7,
    "period": "Nov 2026"
@@ -548,5 +530,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
   }
  ],
- "generated_at": "2026-12-03T17:33:57+00:00"
+ "generated_at": "2026-12-04T10:51:48+00:00"
 }

@@ -186,22 +186,22 @@
     {
      "id": "us_unrate",
      "name": "Unemployment rate",
-     "value": 4.1,
+     "value": 4.0,
      "units": "%",
      "decimals": 1
     },
     {
      "id": "us_ahe",
      "name": "Average hourly earnings",
-     "value": 3.1,
+     "value": 3.0,
      "units": "% y/y",
      "decimals": 1
     }
    ],
    "source_url": "http://www.bls.gov/ces/",
-   "status": "pending",
-   "actual": null,
-   "previous": 165.0,
+   "status": "released",
+   "actual": -6.0,
+   "previous": 144.0,
    "period": "Nov 2026"
   },
   {
@@ -219,21 +219,21 @@
     {
      "id": "ca_unrate",
      "name": "Unemployment rate",
-     "value": 6.7,
+     "value": 6.4,
      "units": "%",
      "decimals": 1
     },
     {
      "id": "ca_wages",
      "name": "Average hourly wages",
-     "value": 2.2,
+     "value": 2.4,
      "units": "% y/y",
      "decimals": 1
     }
    ],
    "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
-   "status": "pending",
-   "actual": null,
+   "status": "released",
+   "actual": 23.9,
    "previous": -4.7,
    "period": "Nov 2026"
   },
@@ -298,6 +298,39 @@
    "actual": null,
    "previous": 181000.0,
    "period": null
+  },
+  {
+   "id": "CA-ca_cpi-2026-12-14",
+   "date": "2026-12-14",
+   "time_et": "08:30",
+   "when_utc": "2026-12-14T13:30Z",
+   "country": "CA",
+   "name": "CPI",
+   "importance": 3,
+   "primary": "ca_cpi",
+   "units": "% y/y",
+   "decimals": 1,
+   "also": [
+    {
+     "id": "ca_cpi_trim",
+     "name": "CPI-trim (BoC core)",
+     "value": 1.8,
+     "units": "% y/y",
+     "decimals": 1
+    },
+    {
+     "id": "ca_cpi_median",
+     "name": "CPI-median (BoC core)",
+     "value": 2.0,
+     "units": "% y/y",
+     "decimals": 1
+    }
+   ],
+   "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+   "status": "upcoming",
+   "actual": null,
+   "previous": 3.1,
+   "period": "Nov 2026"
   },
   {
    "id": "US-us_ppi-2026-12-15",
@@ -370,6 +403,42 @@
    "actual": null,
    "previous": null,
    "period": null
+  },
+  {
+   "id": "CA-ca_ippi-2026-12-17",
+   "date": "2026-12-17",
+   "time_et": "08:30",
+   "when_utc": "2026-12-17T13:30Z",
+   "country": "CA",
+   "name": "Industrial product prices",
+   "importance": 1,
+   "primary": "ca_ippi",
+   "units": "% y/y",
+   "decimals": 1,
+   "also": [],
+   "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+   "status": "upcoming",
+   "actual": null,
+   "previous": 12.6,
+   "period": "Nov 2026"
+  },
+  {
+   "id": "CA-ca_retail-2026-12-18",
+   "date": "2026-12-18",
+   "time_et": "08:30",
+   "when_utc": "2026-12-18T13:30Z",
+   "country": "CA",
+   "name": "Retail Trade",
+   "importance": 2,
+   "primary": "ca_retail",
+   "units": "% m/m",
+   "decimals": 1,
+   "also": [],
+   "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+   "status": "upcoming",
+   "actual": null,
+   "previous": 0.8,
+   "period": "Oct 2026"
   },
   {
    "id": "US-us_sentiment-2026-12-18",
@@ -530,5 +599,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
   }
  ],
- "generated_at": "2026-12-04T10:51:48+00:00"
+ "generated_at": "2026-12-04T21:20:26+00:00"
 }

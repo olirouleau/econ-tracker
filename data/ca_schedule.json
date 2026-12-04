@@ -153,7 +153,7 @@
   {
    "date": "2026-12-09",
    "title": "Non-financial co-operatives in Canada",
-   "refper": "2024 (final)"
+   "refper": "2024"
   },
   {
    "date": "2026-12-10",
@@ -173,7 +173,7 @@
   {
    "date": "2026-12-10",
    "title": "Maple products",
-   "refper": "2026 (final)"
+   "refper": "2026"
   },
   {
    "date": "2026-12-11",
@@ -194,6 +194,126 @@
    "date": "2026-12-11",
    "title": "National balance sheet and financial flow accounts",
    "refper": "third quarter 2026"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Architectural services",
+   "refper": "2025"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Consumer Price Index",
+   "refper": "November 2026"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Infrastructure economic account",
+   "refper": "2025"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Monthly Survey of Manufacturing",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "New motor vehicle sales",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Business innovation and growth support",
+   "refper": "2024"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Job vacancies",
+   "refper": "third quarter 2026"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Wholesale trade",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Canada's population estimates",
+   "refper": "third quarter 2026"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Employer pension plans (trusteed pension funds)",
+   "refper": "second quarter 2026"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Employment Insurance",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Health Reports",
+   "refper": "December 2026"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Quarterly rent statistics",
+   "refper": "third quarter 2026"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Canada's international transactions in securities",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Industrial product and raw materials price indexes",
+   "refper": "November 2026"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Logging",
+   "refper": "2025"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "New motor vehicle registrations",
+   "refper": "third quarter 2026"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "New registrations, certifications and pathway indicators of registered apprentices in Canada",
+   "refper": "2025"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Environmental and Clean Technology Products Economic Account",
+   "refper": "2025"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Investment in building construction",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Monthly credit aggregates",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Provincial input-output tables",
+   "refper": "2023"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Retail trade",
+   "refper": "October 2026"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Urban public transit",
+   "refper": "October 2026"
   }
  ]
 }

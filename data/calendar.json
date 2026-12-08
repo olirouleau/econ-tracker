@@ -1,5 +1,5 @@
 {
- "today": "2026-12-07",
+ "today": "2026-12-08",
  "events": [
   {
    "id": "US-us_gdp-2026-11-25",
@@ -815,5 +815,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
   }
  ],
- "generated_at": "2026-12-08T02:44:03+00:00"
+ "generated_at": "2026-12-08T07:17:36+00:00"
 }

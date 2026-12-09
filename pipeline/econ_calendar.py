@@ -281,10 +281,34 @@ def canada_events(cards, series, today, errors):
     return events
 
 
+CB_SCHEDULE_FILE = ROOT / "data" / "cb_schedule.json"
+# Known decision dates used only until the first successful read is saved.
+CB_SEED = {"boc": [{"date": "2026-12-09", "mpr": False}], "fomc": ["2026-12-09"]}
+
+
+def _cached_schedule(key, fetch, errors, label):
+    """Fresh schedule when the page can be read (saved for later); otherwise the last saved one."""
+    import json
+    cache = _load_json(CB_SCHEDULE_FILE, {}) or {}
+    try:
+        fresh = fetch()
+        cache[key] = fresh
+        cache[key + "_checked"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+        CB_SCHEDULE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        CB_SCHEDULE_FILE.write_text(json.dumps(cache, indent=1))
+        return fresh
+    except Exception as ex:
+        saved = cache.get(key) or CB_SEED[key]
+        errors.append({"source": label, "error": f"{str(ex)[:150]}; using the schedule saved "
+                                                 f"{cache.get(key + '_checked', 'in the code')}"})
+        return saved
+
+
 def central_bank_events(cards, series, today, errors, start, end):
     events = []
     try:
-        boc = [b for b in schedules.boc_rate_dates() if start <= b["date"] <= end]
+        boc_all = _cached_schedule("boc", schedules.boc_rate_dates, errors, "Bank of Canada schedule")
+        boc = [b for b in boc_all if start <= b["date"] <= end]
         g = {"country": "CA", "name": "BoC rate decision", "time_et": "09:45", "importance": 3,
              "indicators": ["ca_policy"], "source_url": schedules.BOC_URL}
         events += build_events(g, [b["date"] for b in boc], cards, series, today,
@@ -292,7 +316,8 @@ def central_bank_events(cards, series, today, errors, start, end):
     except Exception as ex:
         errors.append({"source": "Bank of Canada schedule", "error": str(ex)[:200]})
     try:
-        fomc = [d for d in schedules.fomc_dates() if start <= d <= end]
+        fomc_all = _cached_schedule("fomc", schedules.fomc_dates, errors, "Federal Reserve calendar")
+        fomc = [d for d in fomc_all if start <= d <= end]
         g = {"country": "US", "name": "FOMC rate decision", "time_et": "14:00", "importance": 3,
              "indicators": ["us_policy"], "source_url": schedules.FED_URL}
         events += build_events(g, fomc, cards, series, today)

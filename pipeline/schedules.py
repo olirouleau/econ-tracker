@@ -10,15 +10,23 @@ from datetime import date
 
 import requests
 
-UA = {"User-Agent": "Mozilla/5.0 (econ-tracker; personal dashboard)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; econ-tracker personal dashboard; reads public release schedules)",
+      "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-CA,en;q=0.8"}
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august",
      "september", "october", "november", "december"])}
 MONTH_ABBR = {k[:3]: v for k, v in MONTHS.items()}
 
 
-def _get(url):
-    r = requests.get(url, headers=UA, timeout=45)
+def _get(url, attempts=3):
+    """A few spaced-out tries: these pages sometimes refuse one request and serve the next."""
+    import time
+    for k in range(attempts):
+        r = requests.get(url, headers=UA, timeout=45)
+        if r.status_code == 200:
+            return r.text
+        if k < attempts - 1:
+            time.sleep(10 * (k + 1))
     r.raise_for_status()
     return r.text
 

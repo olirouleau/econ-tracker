@@ -1,86 +1,6 @@
 {
- "today": "2026-12-09",
+ "today": "2026-12-10",
  "events": [
-  {
-   "id": "US-us_gdp-2026-11-25",
-   "date": "2026-11-25",
-   "time_et": "08:30",
-   "when_utc": "2026-11-25T13:30Z",
-   "country": "US",
-   "name": "GDP",
-   "importance": 3,
-   "primary": "us_gdp",
-   "units": "% q/q ann.",
-   "decimals": 1,
-   "also": [],
-   "source_url": "https://www.bea.gov/data/gdp/gross-domestic-product",
-   "status": "released",
-   "actual": 4.3,
-   "previous": 2.2,
-   "period": "Q3 2026"
-  },
-  {
-   "id": "US-us_pce-2026-11-25",
-   "date": "2026-11-25",
-   "time_et": "08:30",
-   "when_utc": "2026-11-25T13:30Z",
-   "country": "US",
-   "name": "Personal Income and Outlays",
-   "importance": 3,
-   "primary": "us_pce",
-   "units": "% y/y",
-   "decimals": 1,
-   "also": [
-    {
-     "id": "us_core_pce",
-     "name": "Core PCE",
-     "value": 3.3,
-     "units": "% y/y",
-     "decimals": 1
-    }
-   ],
-   "source_url": "https://www.bea.gov/data/income-saving/personal-income",
-   "status": "released",
-   "actual": 3.8,
-   "previous": 3.7,
-   "period": "Oct 2026"
-  },
-  {
-   "id": "US-us_housing-2026-11-25",
-   "date": "2026-11-25",
-   "time_et": "08:30",
-   "when_utc": "2026-11-25T13:30Z",
-   "country": "US",
-   "name": "Housing Starts",
-   "importance": 2,
-   "primary": "us_housing",
-   "units": "k, SAAR",
-   "decimals": 0,
-   "also": [],
-   "source_url": "http://www.census.gov/construction/nrc/",
-   "status": "pending",
-   "actual": null,
-   "previous": 1309.0,
-   "period": null
-  },
-  {
-   "id": "US-us_claims-2026-11-25",
-   "date": "2026-11-25",
-   "time_et": "08:30",
-   "when_utc": "2026-11-25T13:30Z",
-   "country": "US",
-   "name": "Jobless Claims",
-   "importance": 2,
-   "primary": "us_claims",
-   "units": "claims",
-   "decimals": 0,
-   "also": [],
-   "source_url": "http://www.dol.gov/ui/data.pdf",
-   "status": "released",
-   "actual": 191000.0,
-   "previous": 202000.0,
-   "period": "week ending Nov 21"
-  },
   {
    "id": "CA-ca_gdp-2026-11-30",
    "date": "2026-11-30",
@@ -276,7 +196,7 @@
     }
    ],
    "source_url": "http://www.bls.gov/cpi/",
-   "status": "upcoming",
+   "status": "pending",
    "actual": null,
    "previous": 3.9,
    "period": "Nov 2026"
@@ -294,7 +214,7 @@
    "decimals": 0,
    "also": [],
    "source_url": "http://www.dol.gov/ui/data.pdf",
-   "status": "upcoming",
+   "status": "pending",
    "actual": null,
    "previous": 181000.0,
    "period": null
@@ -401,7 +321,7 @@
    "source_url": "http://www.dol.gov/ui/data.pdf",
    "status": "upcoming",
    "actual": null,
-   "previous": null,
+   "previous": 181000.0,
    "period": null
   },
   {
@@ -599,5 +519,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/; using the schedule saved in the code"
   }
  ],
- "generated_at": "2026-12-09T13:39:52+00:00"
+ "generated_at": "2026-12-10T06:00:07+00:00"
 }

@@ -1,5 +1,5 @@
 {
- "today": "2026-12-11",
+ "today": "2026-12-12",
  "events": [
   {
    "id": "CA-ca_gdp-2026-11-30",
@@ -423,6 +423,24 @@
    "period": "Nov 2026"
   },
   {
+   "id": "CA-ca_gdp_m-2026-12-23",
+   "date": "2026-12-23",
+   "time_et": "08:30",
+   "when_utc": "2026-12-23T13:30Z",
+   "country": "CA",
+   "name": "GDP by industry (monthly)",
+   "importance": 2,
+   "primary": "ca_gdp_m",
+   "units": "% m/m",
+   "decimals": 2,
+   "also": [],
+   "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+   "status": "upcoming",
+   "actual": null,
+   "previous": -0.28,
+   "period": "Oct 2026"
+  },
+  {
    "id": "US-us_housing-2026-12-23",
    "date": "2026-12-23",
    "time_et": "08:30",
@@ -491,7 +509,7 @@
    "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
    "status": "upcoming",
    "actual": null,
-   "previous": 4.0,
+   "previous": 4.25,
    "period": null
   },
   {
@@ -519,5 +537,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/; using the schedule saved in the code"
   }
  ],
- "generated_at": "2026-12-11T06:19:23+00:00"
+ "generated_at": "2026-12-12T06:17:56+00:00"
 }

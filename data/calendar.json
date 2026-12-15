@@ -265,9 +265,9 @@
    "decimals": 1,
    "also": [],
    "source_url": "http://www.bls.gov/ppi/",
-   "status": "pending",
-   "actual": null,
-   "previous": 6.5,
+   "status": "released",
+   "actual": 5.7,
+   "previous": 6.3,
    "period": "Nov 2026"
   },
   {
@@ -537,5 +537,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/; using the schedule saved in the code"
   }
  ],
- "generated_at": "2026-12-15T10:27:28+00:00"
+ "generated_at": "2026-12-15T15:25:19+00:00"
 }

@@ -20,33 +20,33 @@
      "id": "us_gdp_pce",
      "name": "Consumer spending",
      "date": "2026-07-01",
-     "value": 2.78,
+     "value": 2.64,
      "prior": 2.51,
-     "avg4": 1.76
+     "avg4": 1.73
     },
     {
      "id": "us_gdp_inv",
      "name": "Private investment",
      "date": "2026-07-01",
-     "value": 3.74,
+     "value": 3.8,
      "prior": 0.82,
-     "avg4": 1.5
+     "avg4": 1.51
     },
     {
      "id": "us_gdp_netx",
      "name": "Net exports",
      "date": "2026-07-01",
-     "value": -3.21,
+     "value": -3.14,
      "prior": -1.1,
-     "avg4": -1.15
+     "avg4": -1.13
     },
     {
      "id": "us_gdp_gov",
      "name": "Government",
      "date": "2026-07-01",
-     "value": 0.97,
+     "value": 0.95,
      "prior": -0.01,
-     "avg4": 0.19
+     "avg4": 0.18
     }
    ]
   },
@@ -57,31 +57,31 @@
      "id": "us_gdp_goods",
      "name": "Consumer spending on goods",
      "date": "2026-07-01",
-     "value": 0.98,
+     "value": 0.99,
      "prior": 0.94,
-     "avg4": 0.57
+     "avg4": 0.58
     },
     {
      "id": "us_gdp_services",
      "name": "Consumer spending on services",
      "date": "2026-07-01",
-     "value": 1.8,
+     "value": 1.65,
      "prior": 1.57,
-     "avg4": 1.19
+     "avg4": 1.15
     },
     {
      "id": "us_gdp_nonres",
      "name": "Business investment",
      "date": "2026-07-01",
-     "value": 2.22,
+     "value": 2.14,
      "prior": 1.25,
-     "avg4": 1.28
+     "avg4": 1.26
     },
     {
      "id": "us_gdp_res",
      "name": "Residential investment",
      "date": "2026-07-01",
-     "value": -0.13,
+     "value": -0.16,
      "prior": 0.1,
      "avg4": -0.1
     },
@@ -89,31 +89,31 @@
      "id": "us_gdp_inventories",
      "name": "Change in inventories",
      "date": "2026-07-01",
-     "value": 1.64,
+     "value": 1.82,
      "prior": -0.53,
-     "avg4": 0.31
+     "avg4": 0.36
     },
     {
      "id": "us_gdp_exports",
      "name": "Exports",
      "date": "2026-07-01",
-     "value": -0.63,
+     "value": -0.6,
      "prior": 0.56,
-     "avg4": 0.22
+     "avg4": 0.23
     },
     {
      "id": "us_gdp_imports",
      "name": "Imports",
      "date": "2026-07-01",
-     "value": -2.58,
+     "value": -2.54,
      "prior": -1.66,
-     "avg4": -1.38
+     "avg4": -1.36
     },
     {
      "id": "us_gdp_federal",
      "name": "Federal government",
      "date": "2026-07-01",
-     "value": 0.92,
+     "value": 0.9,
      "prior": -0.15,
      "avg4": 0.08
     },
@@ -121,7 +121,7 @@
      "id": "us_gdp_statelocal",
      "name": "State and local government",
      "date": "2026-07-01",
-     "value": 0.05,
+     "value": 0.06,
      "prior": 0.13,
      "avg4": 0.1
     }
@@ -292,7 +292,7 @@
    ],
    [
     "2026-07-01",
-    2.78
+    2.64
    ]
   ],
   "us_gdp_inv": [
@@ -458,7 +458,7 @@
    ],
    [
     "2026-07-01",
-    3.74
+    3.8
    ]
   ],
   "us_gdp_netx": [
@@ -624,7 +624,7 @@
    ],
    [
     "2026-07-01",
-    -3.21
+    -3.14
    ]
   ],
   "us_gdp_gov": [
@@ -790,7 +790,7 @@
    ],
    [
     "2026-07-01",
-    0.97
+    0.95
    ]
   ],
   "us_gdp_goods": [
@@ -956,7 +956,7 @@
    ],
    [
     "2026-07-01",
-    0.98
+    0.99
    ]
   ],
   "us_gdp_services": [
@@ -1122,7 +1122,7 @@
    ],
    [
     "2026-07-01",
-    1.8
+    1.65
    ]
   ],
   "us_gdp_nonres": [
@@ -1288,7 +1288,7 @@
    ],
    [
     "2026-07-01",
-    2.22
+    2.14
    ]
   ],
   "us_gdp_res": [
@@ -1454,7 +1454,7 @@
    ],
    [
     "2026-07-01",
-    -0.13
+    -0.16
    ]
   ],
   "us_gdp_inventories": [
@@ -1620,7 +1620,7 @@
    ],
    [
     "2026-07-01",
-    1.64
+    1.82
    ]
   ],
   "us_gdp_exports": [
@@ -1786,7 +1786,7 @@
    ],
    [
     "2026-07-01",
-    -0.63
+    -0.6
    ]
   ],
   "us_gdp_imports": [
@@ -1952,7 +1952,7 @@
    ],
    [
     "2026-07-01",
-    -2.58
+    -2.54
    ]
   ],
   "us_gdp_federal": [
@@ -2118,7 +2118,7 @@
    ],
    [
     "2026-07-01",
-    0.92
+    0.9
    ]
   ],
   "us_gdp_statelocal": [
@@ -2284,7 +2284,7 @@
    ],
    [
     "2026-07-01",
-    0.05
+    0.06
    ]
   ]
  },

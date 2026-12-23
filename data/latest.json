@@ -29199,21 +29199,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: SOFR-3M - CHICAGO MERCANTILE EXCHANGE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": -2226.4,
-   "prior_date": "2026-12-14",
-   "prior_value": -2298.3,
-   "change": 71.9,
+   "date": "2026-12-21",
+   "value": -1926.7,
+   "prior_date": "2026-12-16",
+   "prior_value": -2226.4,
+   "change": 299.6,
    "year_ago_value": -318.6,
    "spark": [
-    [
-     "2025-12-30",
-     -476.6
-    ],
     [
      "2026-01-06",
      -667.4
@@ -29417,6 +29413,10 @@
     [
      "2026-12-16",
      -2226.4
+    ],
+    [
+     "2026-12-21",
+     -1926.7
     ]
    ]
   },
@@ -29435,21 +29435,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: SOFR-3M - CHICAGO MERCANTILE EXCHANGE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": 409.0,
-   "prior_date": "2026-12-14",
-   "prior_value": 400.7,
-   "change": 8.3,
+   "date": "2026-12-21",
+   "value": 271.2,
+   "prior_date": "2026-12-16",
+   "prior_value": 409.0,
+   "change": -137.8,
    "year_ago_value": 158.3,
    "spark": [
-    [
-     "2025-12-30",
-     395.0
-    ],
     [
      "2026-01-06",
      390.8
@@ -29653,6 +29649,10 @@
     [
      "2026-12-16",
      409.0
+    ],
+    [
+     "2026-12-21",
+     271.2
     ]
    ]
   },
@@ -29671,21 +29671,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST 2Y NOTE - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": -1257.9,
-   "prior_date": "2026-12-14",
-   "prior_value": -1175.1,
-   "change": -82.8,
+   "date": "2026-12-21",
+   "value": -1176.0,
+   "prior_date": "2026-12-16",
+   "prior_value": -1257.9,
+   "change": 81.9,
    "year_ago_value": -2224.1,
    "spark": [
-    [
-     "2025-12-30",
-     -2219.7
-    ],
     [
      "2026-01-06",
      -2247.3
@@ -29889,6 +29885,10 @@
     [
      "2026-12-16",
      -1257.9
+    ],
+    [
+     "2026-12-21",
+     -1176.0
     ]
    ]
   },
@@ -29907,21 +29907,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST 2Y NOTE - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": 1691.4,
-   "prior_date": "2026-12-14",
-   "prior_value": 1620.4,
-   "change": 71.0,
+   "date": "2026-12-21",
+   "value": 1593.6,
+   "prior_date": "2026-12-16",
+   "prior_value": 1691.4,
+   "change": -97.8,
    "year_ago_value": 2253.2,
    "spark": [
-    [
-     "2025-12-30",
-     2271.7
-    ],
     [
      "2026-01-06",
      2240.3
@@ -30125,6 +30121,10 @@
     [
      "2026-12-16",
      1691.4
+    ],
+    [
+     "2026-12-21",
+     1593.6
     ]
    ]
   },
@@ -30143,21 +30143,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST 5Y NOTE - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": -2318.2,
-   "prior_date": "2026-12-14",
-   "prior_value": -2295.7,
-   "change": -22.5,
+   "date": "2026-12-21",
+   "value": -2466.6,
+   "prior_date": "2026-12-16",
+   "prior_value": -2318.2,
+   "change": -148.4,
    "year_ago_value": -3377.5,
    "spark": [
-    [
-     "2025-12-30",
-     -3402.7
-    ],
     [
      "2026-01-06",
      -3377.5
@@ -30361,6 +30357,10 @@
     [
      "2026-12-16",
      -2318.2
+    ],
+    [
+     "2026-12-21",
+     -2466.6
     ]
    ]
   },
@@ -30379,21 +30379,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST 5Y NOTE - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": 3227.9,
-   "prior_date": "2026-12-14",
-   "prior_value": 3210.5,
-   "change": 17.4,
+   "date": "2026-12-21",
+   "value": 3298.7,
+   "prior_date": "2026-12-16",
+   "prior_value": 3227.9,
+   "change": 70.8,
    "year_ago_value": 3638.4,
    "spark": [
-    [
-     "2025-12-30",
-     3778.2
-    ],
     [
      "2026-01-06",
      3720.6
@@ -30597,6 +30593,10 @@
     [
      "2026-12-16",
      3227.9
+    ],
+    [
+     "2026-12-21",
+     3298.7
     ]
    ]
   },
@@ -30615,21 +30615,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST 10Y NOTE - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": -2539.2,
-   "prior_date": "2026-12-14",
-   "prior_value": -2583.1,
-   "change": 43.8,
+   "date": "2026-12-21",
+   "value": -2607.2,
+   "prior_date": "2026-12-16",
+   "prior_value": -2539.2,
+   "change": -68.0,
    "year_ago_value": -2266.0,
    "spark": [
-    [
-     "2025-12-30",
-     -2358.1
-    ],
     [
      "2026-01-06",
      -2335.7
@@ -30833,6 +30829,10 @@
     [
      "2026-12-16",
      -2539.2
+    ],
+    [
+     "2026-12-21",
+     -2607.2
     ]
    ]
   },
@@ -30851,21 +30851,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST 10Y NOTE - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": 3194.7,
-   "prior_date": "2026-12-14",
-   "prior_value": 3185.5,
-   "change": 9.1,
+   "date": "2026-12-21",
+   "value": 3242.8,
+   "prior_date": "2026-12-16",
+   "prior_value": 3194.7,
+   "change": 48.1,
    "year_ago_value": 2020.1,
    "spark": [
-    [
-     "2025-12-30",
-     2199.2
-    ],
     [
      "2026-01-06",
      2219.7
@@ -31069,6 +31065,10 @@
     [
      "2026-12-16",
      3194.7
+    ],
+    [
+     "2026-12-21",
+     3242.8
     ]
    ]
   },
@@ -31087,21 +31087,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST BOND - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": -140.2,
-   "prior_date": "2026-12-14",
-   "prior_value": -136.1,
-   "change": -4.2,
+   "date": "2026-12-21",
+   "value": -137.0,
+   "prior_date": "2026-12-16",
+   "prior_value": -140.2,
+   "change": 3.2,
    "year_ago_value": -362.7,
    "spark": [
-    [
-     "2025-12-30",
-     -339.7
-    ],
     [
      "2026-01-06",
      -373.5
@@ -31305,6 +31301,10 @@
     [
      "2026-12-16",
      -140.2
+    ],
+    [
+     "2026-12-21",
+     -137.0
     ]
    ]
   },
@@ -31323,21 +31323,17 @@
    "source": "cftc",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_title": "CFTC Traders in Financial Futures: UST BOND - CHICAGO BOARD OF TRADE",
-   "last_updated": "2026-12-16",
+   "last_updated": "2026-12-21",
    "decimals": 1,
    "note": null,
    "signal_rule": "No health rule: shown for context.",
-   "date": "2026-12-16",
-   "value": 306.8,
-   "prior_date": "2026-12-14",
-   "prior_value": 325.2,
-   "change": -18.4,
+   "date": "2026-12-21",
+   "value": 284.0,
+   "prior_date": "2026-12-16",
+   "prior_value": 306.8,
+   "change": -22.9,
    "year_ago_value": 516.2,
    "spark": [
-    [
-     "2025-12-30",
-     492.7
-    ],
     [
      "2026-01-06",
      513.6
@@ -31541,6 +31537,10 @@
     [
      "2026-12-16",
      306.8
+    ],
+    [
+     "2026-12-21",
+     284.0
     ]
    ]
   },
@@ -39774,5 +39774,5 @@
   "us_ppi": "us_ppi",
   "ca_ippi": "ca_ippi"
  },
- "generated_at": "2026-12-23T19:26:43+00:00"
+ "generated_at": "2026-12-23T20:57:44+00:00"
 }

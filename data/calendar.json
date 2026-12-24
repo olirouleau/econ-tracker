@@ -1,5 +1,5 @@
 {
- "today": "2026-12-23",
+ "today": "2026-12-24",
  "events": [
   {
    "id": "CA-ca_gdp-2026-11-30",
@@ -69,42 +69,6 @@
    "actual": 23.9,
    "previous": -4.7,
    "period": "Nov 2026"
-  },
-  {
-   "id": "CA-ca_policy-2026-12-09",
-   "date": "2026-12-09",
-   "time_et": "09:45",
-   "when_utc": "2026-12-09T14:45Z",
-   "country": "CA",
-   "name": "BoC rate decision",
-   "importance": 3,
-   "primary": "ca_policy",
-   "units": "%",
-   "decimals": 2,
-   "also": [],
-   "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
-   "status": "released",
-   "actual": 2.5,
-   "previous": 2.5,
-   "period": null
-  },
-  {
-   "id": "US-us_policy-2026-12-09",
-   "date": "2026-12-09",
-   "time_et": "14:00",
-   "when_utc": "2026-12-09T19:00Z",
-   "country": "US",
-   "name": "FOMC rate decision",
-   "importance": 3,
-   "primary": "us_policy",
-   "units": "%",
-   "decimals": 2,
-   "also": [],
-   "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "status": "released",
-   "actual": 4.0,
-   "previous": 4.0,
-   "period": null
   },
   {
    "id": "US-us_cpi-2026-12-10",
@@ -402,10 +366,10 @@
    "decimals": 0,
    "also": [],
    "source_url": "http://www.dol.gov/ui/data.pdf",
-   "status": "upcoming",
-   "actual": null,
+   "status": "released",
+   "actual": 181000.0,
    "previous": 181000.0,
-   "period": null
+   "period": "week ending Dec 19"
   },
   {
    "id": "US-us_claims-2026-12-31",
@@ -422,8 +386,41 @@
    "source_url": "http://www.dol.gov/ui/data.pdf",
    "status": "upcoming",
    "actual": null,
-   "previous": null,
+   "previous": 181000.0,
    "period": null
+  },
+  {
+   "id": "CA-ca_employment-2027-01-08",
+   "date": "2027-01-08",
+   "time_et": "08:30",
+   "when_utc": "2027-01-08T13:30Z",
+   "country": "CA",
+   "name": "Labour Force Survey",
+   "importance": 3,
+   "primary": "ca_employment",
+   "units": "k, m/m",
+   "decimals": 1,
+   "also": [
+    {
+     "id": "ca_unrate",
+     "name": "Unemployment rate",
+     "value": 6.4,
+     "units": "%",
+     "decimals": 1
+    },
+    {
+     "id": "ca_wages",
+     "name": "Average hourly wages",
+     "value": 2.4,
+     "units": "% y/y",
+     "decimals": 1
+    }
+   ],
+   "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
+   "status": "upcoming",
+   "actual": null,
+   "previous": 23.9,
+   "period": "Dec 2026"
   },
   {
    "id": "US-us_policy-2027-01-27",
@@ -468,5 +465,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/; using the schedule saved in the code"
   }
  ],
- "generated_at": "2026-12-23T19:27:29+00:00"
+ "generated_at": "2026-12-24T19:23:34+00:00"
 }

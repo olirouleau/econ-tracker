@@ -71,24 +71,17 @@
    "period": "Nov 2026"
   },
   {
-   "id": "CA-ca_cpi-2026-12-14",
+   "id": "CA-ca_cpi_trim-2026-12-14",
    "date": "2026-12-14",
    "time_et": "08:30",
    "when_utc": "2026-12-14T13:30Z",
    "country": "CA",
    "name": "CPI",
    "importance": 3,
-   "primary": "ca_cpi",
+   "primary": "ca_cpi_trim",
    "units": "% y/y",
    "decimals": 1,
    "also": [
-    {
-     "id": "ca_cpi_trim",
-     "name": "CPI-trim (BoC core)",
-     "value": 1.7,
-     "units": "% y/y",
-     "decimals": 1
-    },
     {
      "id": "ca_cpi_median",
      "name": "CPI-median (BoC core)",
@@ -99,8 +92,8 @@
    ],
    "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm",
    "status": "released",
-   "actual": 2.4,
-   "previous": 3.1,
+   "actual": 1.7,
+   "previous": 1.8,
    "period": "Nov 2026"
   },
   {
@@ -745,5 +738,5 @@
    "error": "403 Client Error: Forbidden for url: https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/; using the schedule saved in the code"
   }
  ],
- "generated_at": "2027-01-01T20:39:49+00:00"
+ "generated_at": "2027-01-02T01:58:04+00:00"
 }

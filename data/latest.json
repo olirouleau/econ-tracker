@@ -18,12 +18,12 @@
    "themes": {
     "Consumer": 25,
     "Growth": 75,
-    "Inflation": 80,
-    "Labour": 70,
+    "Inflation": 75,
+    "Labour": 75,
     "Markets": 100
    },
-   "green": 9,
-   "amber": 3,
+   "green": 8,
+   "amber": 2,
    "red": 3
   }
  },
@@ -6529,178 +6529,6 @@
     [
      "2026-11-01",
      5.7
-    ]
-   ]
-  },
-  {
-   "id": "ca_cpi",
-   "country": "CA",
-   "category": "Inflation",
-   "pillar": "inflation",
-   "subcategory": "headline_core",
-   "cycle": "lagging",
-   "name": "CPI (headline)",
-   "units": "% y/y",
-   "freq": "M",
-   "release": "CPI",
-   "signal": "green",
-   "source": "statcan",
-   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
-   "source_title": "Canada;All-items",
-   "last_updated": "2026-12-14T08:30",
-   "decimals": 1,
-   "note": null,
-   "signal_rule": "Green within 0.5 points of the 2% target, amber within 1, red beyond that.",
-   "date": "2026-11-01",
-   "value": 2.4,
-   "prior_date": "2026-10-01",
-   "prior_value": 3.1,
-   "change": -0.7,
-   "year_ago_value": 2.2,
-   "spark": [
-    [
-     "2023-12-01",
-     3.4
-    ],
-    [
-     "2024-01-01",
-     2.9
-    ],
-    [
-     "2024-02-01",
-     2.8
-    ],
-    [
-     "2024-03-01",
-     2.9
-    ],
-    [
-     "2024-04-01",
-     2.7
-    ],
-    [
-     "2024-05-01",
-     2.9
-    ],
-    [
-     "2024-06-01",
-     2.7
-    ],
-    [
-     "2024-07-01",
-     2.5
-    ],
-    [
-     "2024-08-01",
-     2.0
-    ],
-    [
-     "2024-09-01",
-     1.6
-    ],
-    [
-     "2024-10-01",
-     2.0
-    ],
-    [
-     "2024-11-01",
-     1.9
-    ],
-    [
-     "2024-12-01",
-     1.8
-    ],
-    [
-     "2025-01-01",
-     1.9
-    ],
-    [
-     "2025-02-01",
-     2.6
-    ],
-    [
-     "2025-03-01",
-     2.3
-    ],
-    [
-     "2025-04-01",
-     1.7
-    ],
-    [
-     "2025-05-01",
-     1.7
-    ],
-    [
-     "2025-06-01",
-     1.9
-    ],
-    [
-     "2025-07-01",
-     1.7
-    ],
-    [
-     "2025-08-01",
-     1.9
-    ],
-    [
-     "2025-09-01",
-     2.4
-    ],
-    [
-     "2025-10-01",
-     2.2
-    ],
-    [
-     "2025-11-01",
-     2.2
-    ],
-    [
-     "2025-12-01",
-     2.4
-    ],
-    [
-     "2026-01-01",
-     2.3
-    ],
-    [
-     "2026-02-01",
-     1.8
-    ],
-    [
-     "2026-03-01",
-     2.4
-    ],
-    [
-     "2026-04-01",
-     2.8
-    ],
-    [
-     "2026-05-01",
-     3.2
-    ],
-    [
-     "2026-06-01",
-     2.8
-    ],
-    [
-     "2026-07-01",
-     3.0
-    ],
-    [
-     "2026-08-01",
-     3.0
-    ],
-    [
-     "2026-09-01",
-     3.1
-    ],
-    [
-     "2026-10-01",
-     3.1
-    ],
-    [
-     "2026-11-01",
-     2.4
     ]
    ]
   },
@@ -15147,14 +14975,14 @@
    "units": "% y/y",
    "freq": "M",
    "release": "Labour Force Survey",
-   "signal": "amber",
+   "signal": null,
    "source": "statcan",
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006301",
    "source_title": "Canada;Average hourly wage rate;Both full- and part-time employees;Total employees, all industries;Total - Gender;15 years and over",
    "last_updated": "2026-12-04T08:30",
    "decimals": 1,
    "note": null,
-   "signal_rule": "Judged after inflation: growth minus CPI inflation. Green when that real gain is above 0.5 points, amber down to -0.5, red below. Right now: 2.4% minus 2.4% inflation = +0.0 points.",
+   "signal_rule": "Judged after inflation: growth minus CPI inflation. Green when that real gain is above 0.5 points, amber down to -0.5, red below.",
    "date": "2026-11-01",
    "value": 2.4,
    "prior_date": "2026-10-01",
@@ -39236,7 +39064,12 @@
    ]
   }
  ],
- "errors": [],
+ "errors": [
+  {
+   "id": "ca_cpi",
+   "error": "WDS: 522 Server Error: <none> for url: https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector | table CSV: 522 Server Error: <none> for url: https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/18100004/en"
+  }
+ ],
  "unmapped": [
   "ca_real_consumption",
   "ca_saving_rate",
@@ -39774,5 +39607,5 @@
   "us_ppi": "us_ppi",
   "ca_ippi": "ca_ippi"
  },
- "generated_at": "2027-01-01T20:39:03+00:00"
+ "generated_at": "2027-01-02T01:57:19+00:00"
 }
